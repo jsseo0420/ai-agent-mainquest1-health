@@ -326,6 +326,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 로우 머신",
     nameEn: "Seated Row Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/seated-row-machine.jpg",
+      alt: "의자 앞에 레버에 달린 가슴 패드가 있고, 위쪽에서 내려온 팔 끝에 손잡이 한 쌍과 옆에 무게 추가 있는 시티드 로우 머신",
+    },
     primaryMuscles: ["lats"],
     secondaryMuscles: ["traps", "rear-delt", "biceps"],
     steps: [
