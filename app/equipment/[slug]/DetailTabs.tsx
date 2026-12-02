@@ -10,7 +10,7 @@ export type DetailTab = {
   content: ReactNode;
 };
 
-// 기구 상세의 자세·자극 부위·주의사항 탭. 탭 줄은 헤더 아래에 붙어 따라온다.
+// 기구 상세의 자세·자극 부위·주의사항·TIP 탭. 탭 줄은 헤더 아래에 붙어 따라온다.
 // 내용은 서버에서 만든 그대로 받아서 보여주기만 한다.
 // 다른 탭으로 보내는 링크는 data-go-tab="탭 id" 속성을 달면 된다.
 export default function DetailTabs({ tabs }: { tabs: DetailTab[] }) {

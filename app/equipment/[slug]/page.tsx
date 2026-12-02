@@ -62,11 +62,24 @@ async function EquipmentDetail({
           </li>
         ))}
       </ol>
+      {/* TIP 탭으로 가는 버튼. 덤벨·화살표가 그려진 배경 이미지를 오른쪽에 맞춰 깔고,
+          "mapscle TIP!" 글자는 코드로 얹는다. 화면이 이미지보다 넓으면 왼쪽은 accent 색이 채운다 */}
+      <button
+        type="button"
+        data-go-tab="tips"
+        aria-label={`TIP ${equipment.tips.length}개 보기`}
+        className="mt-6 flex h-12 w-full items-center rounded-lg bg-accent bg-[url(/images/ui/tip-button.webp)] bg-[length:auto_100%] bg-right bg-no-repeat px-4 text-left text-on-accent active:opacity-90"
+      >
+        <span className="flex items-center gap-1.5 italic">
+          <span className="text-sm font-bold">mapscle</span>
+          <span className="rounded bg-night px-2 py-0.5 text-lg font-black leading-tight text-accent">TIP!</span>
+        </span>
+      </button>
       {/* 탭에 가려 주의사항을 놓치지 않게 자세 탭 끝에서 한 번 더 알려 준다 */}
       <button
         type="button"
         data-go-tab="cautions"
-        className="mt-6 flex h-12 w-full items-center justify-between rounded-lg bg-night px-4 text-left text-sm text-white"
+        className="mt-2 flex h-12 w-full items-center justify-between rounded-lg bg-night px-4 text-left text-sm text-white"
       >
         <span>
           <span className="font-bold text-accent">주의사항 {equipment.cautions.length}개</span>를 꼭 확인하세요
@@ -117,6 +130,21 @@ async function EquipmentDetail({
     </section>
   );
 
+  const tipsPanel = (
+    <section aria-label="TIP">
+      <ul className="space-y-2">
+        {equipment.tips.map((t, i) => (
+          <li key={i} className="flex gap-3 rounded-lg bg-surface p-4">
+            <span aria-hidden className="shrink-0 pt-0.5 text-xs font-black italic text-accent-strong">
+              TIP
+            </span>
+            <p className="leading-relaxed">{t}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   return (
     <main className="pb-20">
       <PageHeader title={equipment.nameKo} backHref="/equipment" backLabel="기구 목록으로" tone="dark" />
@@ -141,6 +169,7 @@ async function EquipmentDetail({
           { id: "steps", label: "자세", content: steps },
           { id: "muscles", label: "자극 부위", content: musclesPanel },
           { id: "cautions", label: "주의사항", badge: equipment.cautions.length, content: cautionsPanel },
+          { id: "tips", label: "TIP", badge: equipment.tips.length, content: tipsPanel },
         ]}
       />
 
