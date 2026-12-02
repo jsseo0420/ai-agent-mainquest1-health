@@ -444,6 +444,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "페이스 풀",
     nameEn: "Cable Face Pull",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/face-pull.jpg",
+      alt: "얼굴 높이 도르래에 끝이 매듭진 로프 손잡이가 걸린 케이블 타워",
+    },
     primaryMuscles: ["rear-delt"],
     secondaryMuscles: ["traps"],
     steps: [
@@ -463,6 +467,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "스미스 머신",
     nameEn: "Smith Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/smith-machine.jpg",
+      alt: "두 세로 레일 사이에 바벨이 고정되고 아래쪽에 안전 멈춤대가 달린 스미스 머신",
+    },
     primaryMuscles: ["quads", "glutes"],
     secondaryMuscles: ["chest", "front-delt", "hamstrings"],
     steps: [
@@ -484,6 +492,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 프레스",
     nameEn: "Leg Press",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/leg-press.jpg",
+      alt: "뒤로 기울어진 의자 앞에 비스듬한 레일을 따라 움직이는 큰 발판과 원판 거는 기둥이 달린 45도 레그 프레스",
+    },
     primaryMuscles: ["quads", "glutes"],
     secondaryMuscles: ["hamstrings", "adductors"],
     steps: [
@@ -505,6 +517,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 익스텐션",
     nameEn: "Leg Extension",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/leg-extension.jpg",
+      alt: "등받이가 있는 의자 앞쪽 아래에 레버로 연결된 발목 패드와 무게 추가 달린 레그 익스텐션 머신",
+    },
     primaryMuscles: ["quads"],
     secondaryMuscles: [],
     steps: [
@@ -524,6 +540,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 컬",
     nameEn: "Leg Curl",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/leg-curl.jpg",
+      alt: "가운데가 꺾인 엎드리는 벤치 끝에 발목 패드가 달리고 머리 쪽에 손잡이가 있는 라잉 레그 컬 머신",
+    },
     primaryMuscles: ["hamstrings"],
     secondaryMuscles: ["calves"],
     steps: [
@@ -543,6 +563,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "핵 스쿼트 머신",
     nameEn: "Hack Squat Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/hack-squat.jpg",
+      alt: "어깨 패드가 달린 비스듬한 등판이 45도 레일을 따라 움직이고 아래에 큰 발판이 있는 핵 스쿼트 머신",
+    },
     primaryMuscles: ["quads"],
     secondaryMuscles: ["glutes", "hamstrings"],
     steps: [
@@ -583,6 +607,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 어브덕션/어덕션 머신",
     nameEn: "Hip Abduction / Adduction Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/hip-abduction-adduction.jpg",
+      alt: "등받이 의자 앞에 허벅지 양옆을 받치는 패드 한 쌍이 있고 뒤쪽에 무게 추 기둥이 선 힙 어브덕션/어덕션 머신",
+    },
     primaryMuscles: ["glutes", "adductors"],
     secondaryMuscles: [],
     steps: [
@@ -602,6 +630,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "프리처 컬 머신",
     nameEn: "Preacher Curl Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/preacher-curl.jpg",
+      alt: "의자 앞에 위팔을 올리는 비스듬한 패드가 있고 그 너머에 손잡이 달린 레버와 무게 추가 있는 프리처 컬 머신",
+    },
     primaryMuscles: ["biceps"],
     secondaryMuscles: [],
     steps: [
@@ -716,6 +748,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "카프 레이즈 머신",
     nameEn: "Calf Raise Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/calf-raise.jpg",
+      alt: "어깨 높이에 패드와 손잡이 한 쌍이 있고 아래에 작은 발판이 놓인, 서서 쓰는 카프 레이즈 머신",
+    },
     primaryMuscles: ["calves"],
     secondaryMuscles: [],
     steps: [
