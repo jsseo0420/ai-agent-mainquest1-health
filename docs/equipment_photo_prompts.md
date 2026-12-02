@@ -2,7 +2,7 @@
 
 - 도구: Gemini (이미지 생성). 네거티브 칸 없음 → 비움
 - 비율: **4:3 가로** (화면의 사진 칸 비율)
-- 대상: 머신·벤치·케이블 기구 23개 (덤벨만 쓰는 운동 9개는 이번에 제외)
+- 대상: 머신·벤치·케이블 기구 27개 (덤벨만 쓰는 운동 11개는 이번에 제외). 2026-12-02에 새 머신 4개(`t-bar-row`, `seated-row-machine`, `hip-thrust-machine`, `standing-hip-abduction`)를 더했다
 - 쓰는 법: 아래 **공통 틀**의 `{EQUIPMENT}` 자리에 기구별 한 줄을 그대로 넣는다
 - 저장: 받은 이미지를 대화창에 올리고 어느 기구인지 알려 주면 `public/images/equipment/<ID>.jpg`로 넣는다
 
@@ -45,6 +45,8 @@ Studio product photograph of {EQUIPMENT}. The equipment is unbranded, with a mat
 | `lat-pulldown` | 랫풀다운 머신 | a lat pulldown machine: a seat with padded thigh rollers, a tall frame with a weight stack, and a long wide bar hanging from a cable above the seat |
 | `seated-cable-row` | 시티드 케이블 로우 | a seated cable row machine: a long low bench with angled foot plates at the front and a V-shaped handle attached to a low cable from a weight stack |
 | `assisted-pullup-dip` | 어시스트 풀업/딥스 머신 | an assisted pull-up and dip machine: a tall frame with pull-up handles at the top, parallel dip handles in the middle, a padded knee platform and a weight stack |
+| `t-bar-row` | 티바 로우 머신 | a chest-supported T-bar row machine: an angled padded chest rest above a raised foot platform, with a lever arm in front holding wide and narrow handles, and plate-loading horns |
+| `seated-row-machine` | 시티드 로우 머신 | a seated chest-supported row machine: an upright padded seat facing a vertical chest pad, with two handles on pivoting arms in front of the pad, and a weight stack |
 | `back-extension` | 백 익스텐션 벤치 | a 45-degree back extension bench: an angled frame with a padded hip support and padded ankle rollers above a foot platform |
 
 ### 어깨
@@ -64,6 +66,8 @@ Studio product photograph of {EQUIPMENT}. The equipment is unbranded, with a mat
 | `leg-curl` | 레그 컬 | a lying leg curl machine: a padded bench to lie face down on, with a padded ankle roller at the far end on a lever arm |
 | `hack-squat` | 핵 스쿼트 머신 | a hack squat machine: an angled back pad with shoulder pads on a sled that slides along a 45-degree rail, above a large foot platform |
 | `hip-abduction-adduction` | 힙 어브덕션/어덕션 머신 | a hip abduction and adduction machine: a reclined seat with two padded thigh pads on swinging arms, and a weight stack |
+| `hip-thrust-machine` | 힙 쓰러스트 머신 | a seated hip thrust machine: a low padded back rest, a padded hip pad on a lever arm across the lap, and a foot platform in front, close to the floor |
+| `standing-hip-abduction` | 스탠딩 힙 어브덕션 머신 | a standing multi-hip machine: a small standing platform beside a pivoting lever arm with a padded leg roller at knee height, a tall handle bar to hold, and a weight stack |
 | `calf-raise` | 카프 레이즈 머신 | a standing calf raise machine: two padded shoulder pads above a small raised foot block, with a weight stack |
 
 ### 팔
@@ -77,7 +81,7 @@ Studio product photograph of {EQUIPMENT}. The equipment is unbranded, with a mat
 | ID | 기구 | 넣을 문장 |
 |---|---|---|
 | `ab-crunch` | 앱도미널 크런치 머신 | a seated abdominal crunch machine: a padded seat with two overhead handles on a pivoting arm, padded foot rollers, and a weight stack |
-| `captains-chair-leg-raise` | 캡틴스 체어 레그 레이즈 | a captain's chair (vertical knee raise station): a tall upright frame with a padded backrest, two padded forearm rests with handles, and foot steps at the bottom |
+| `captains-chair-leg-raise` | 캡틴스 체어 레그레이즈 | a captain's chair (vertical knee raise station): a tall upright frame with a padded backrest, two padded forearm rests with handles, and foot steps at the bottom |
 | `cable-crunch` | 케이블 크런치 | a single cable tower with the pulley at the highest position and a rope attachment hanging down, with a small black exercise mat on the floor in front of it |
 
 ---
