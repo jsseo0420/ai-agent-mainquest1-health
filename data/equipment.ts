@@ -299,6 +299,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "티바 로우 머신",
     nameEn: "T-Bar Row Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/t-bar-row.jpg",
+      alt: "비스듬한 프레임 위에 가슴 받침 패드가 있고, 아래 레버에 넓고 좁은 손잡이와 원판 거는 봉, 뒤쪽에 발판이 달린 티바 로우 머신",
+    },
     primaryMuscles: ["lats"],
     secondaryMuscles: ["traps", "rear-delt", "biceps"],
     steps: [
@@ -322,6 +326,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 로우 머신",
     nameEn: "Seated Row Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/seated-row-machine.jpg",
+      alt: "의자 앞에 레버에 달린 가슴 패드가 있고, 위쪽에서 내려온 팔 끝에 손잡이 한 쌍과 옆에 무게 추가 있는 시티드 로우 머신",
+    },
     primaryMuscles: ["lats"],
     secondaryMuscles: ["traps", "rear-delt", "biceps"],
     steps: [
@@ -799,6 +807,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 쓰러스트 머신",
     nameEn: "Hip Thrust Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/hip-thrust-machine.jpg",
+      alt: "낮은 등받이 패드 앞에 골반을 누르는 롤러가 레버에 달리고, 앞쪽에 넓은 발판과 원판 거는 봉이 있는 힙 쓰러스트 머신",
+    },
     primaryMuscles: ["glutes"],
     secondaryMuscles: ["hamstrings"],
     steps: [
@@ -821,6 +833,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "스탠딩 힙 어브덕션 머신",
     nameEn: "Standing Hip Abduction Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/standing-hip-abduction.jpg",
+      alt: "넓은 발판 옆에 다리 바깥을 받치는 패드가 레버에 달리고, 위쪽에 손잡이 프레임과 원판 거는 봉이 있는 스탠딩 힙 어브덕션 머신",
+    },
     primaryMuscles: ["glutes"],
     secondaryMuscles: [],
     steps: [
@@ -913,6 +929,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 컬",
     nameEn: "Cable Curl",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/cable-curl.jpg",
+      alt: "무게 추 기둥 맨 아래 도르래에 짧은 일자 바가 연결되어 바닥에 놓인 케이블 타워",
+    },
     primaryMuscles: ["biceps"],
     secondaryMuscles: [],
     steps: [
@@ -935,6 +955,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 푸시다운",
     nameEn: "Cable Triceps Pushdown",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/cable-pushdown.jpg",
+      alt: "무게 추 기둥 맨 위 도르래에서 내려온 케이블 끝에 짧은 일자 바가 가슴 높이로 매달린 케이블 타워",
+    },
     primaryMuscles: ["triceps"],
     secondaryMuscles: [],
     steps: [
@@ -1005,6 +1029,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "앱도미널 크런치 머신",
     nameEn: "Abdominal Crunch Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/ab-crunch.jpg",
+      alt: "등받이 의자 위로 어깨 패드와 손잡이가 달린 레버가 있고, 아래에 발목 롤러와 옆에 무게 추 기둥이 있는 앱도미널 크런치 머신",
+    },
     primaryMuscles: ["abs"],
     secondaryMuscles: [],
     steps: [
@@ -1024,9 +1052,13 @@ export const equipmentList: Equipment[] = [
   {
     id: "captains-chair-leg-raise",
     slug: "captains-chair-leg-raise",
-    nameKo: "캡틴스 체어 레그 레이즈",
+    nameKo: "캡틴스 체어 레그레이즈",
     nameEn: "Captain's Chair Leg Raise",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/captains-chair-leg-raise.jpg",
+      alt: "키 큰 프레임에 세로 등받이와 손잡이 달린 팔꿈치 받침 한 쌍, 아래쪽 발판 두 개가 있는 캡틴스 체어",
+    },
     primaryMuscles: ["abs"],
     secondaryMuscles: [],
     steps: [
@@ -1050,6 +1082,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 크런치",
     nameEn: "Cable Crunch",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/cable-crunch.jpg",
+      alt: "무게 추 기둥 맨 위 도르래에 로프 손잡이가 매달리고 앞쪽 바닥에 운동 매트가 깔린 케이블 타워",
+    },
     primaryMuscles: ["abs"],
     secondaryMuscles: [],
     steps: [
