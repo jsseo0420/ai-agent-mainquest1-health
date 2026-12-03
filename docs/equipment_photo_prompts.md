@@ -115,18 +115,22 @@ Flat vector illustration of {EXERCISE}. The person is a simple faceless human si
 | `hammer-curl` | 해머 컬 | a standing hammer curl, elbows tucked at the sides, both forearms curled up with palms facing each other and thumbs pointing up, holding two dumbbells | the front of the upper arms (biceps) |
 | `dumbbell-overhead-extension` | 덤벨 오버헤드 익스텐션 | a seated dumbbell overhead triceps extension, sitting upright on a bench, holding one dumbbell with both hands behind the head, elbows pointing up beside the ears | the back of the upper arms (triceps) |
 
----|---|---|
-| `incline-dumbbell-press` | 인클라인 덤벨 프레스 | an incline dumbbell press, lying back on a padded bench set at about a 35-degree incline with feet flat on the floor, pressing two dumbbells straight up above the upper chest with arms almost fully extended |
-| `dumbbell-row` | 원암 덤벨 로우 | a one-arm dumbbell row, with one knee and the same-side hand resting on a flat padded bench, back flat and parallel to the floor, pulling one dumbbell up beside the hip with the elbow bent |
-| `dumbbell-shrug` | 덤벨 슈러그 | a dumbbell shrug, standing upright with arms hanging straight at the sides holding two dumbbells, shoulders raised up toward the ears |
-| `dumbbell-shoulder-press` | 덤벨 숄더 프레스 | a seated dumbbell shoulder press, sitting upright on a bench with a vertical backrest, pressing two dumbbells overhead with arms almost fully extended |
-| `dumbbell-side-lateral-raise` | 덤벨 사이드 레터럴 레이즈 | a dumbbell side lateral raise, standing upright with slightly bent elbows, both arms raised out to the sides to shoulder height holding two dumbbells |
-| `dumbbell-front-raise` | 덤벨 프론트 레이즈 | a dumbbell front raise, standing upright, both arms raised straight in front of the body to shoulder height holding two dumbbells |
-| `dumbbell-squat` | 덤벨 스쿼트 (고블릿) | a dumbbell goblet squat, holding one dumbbell vertically against the chest with both hands, feet slightly wider than shoulder width, squatting down with thighs parallel to the floor and chest up |
-| `dumbbell-romanian-deadlift` | 덤벨 루마니안 데드리프트 | a dumbbell Romanian deadlift, knees slightly bent, hips pushed back and back flat, upper body leaning forward with two dumbbells lowered along the front of the legs to mid-shin |
-| `dumbbell-curl` | 덤벨 컬 | a standing dumbbell curl, elbows tucked at the sides, both forearms curled up with palms facing up, holding two dumbbells near the shoulders |
-| `hammer-curl` | 해머 컬 | a standing hammer curl, elbows tucked at the sides, both forearms curled up with palms facing each other and thumbs pointing up, holding two dumbbells |
-| `dumbbell-overhead-extension` | 덤벨 오버헤드 익스텐션 | a seated dumbbell overhead triceps extension, sitting upright on a bench, holding one dumbbell with both hands behind the head, elbows pointing up beside the ears |
+### 어깨 운동 (2026-12-04 추가)
+
+같은 공통 틀로 만든다. 바벨 운동도 기구 사진은 서로 비슷해지므로 실루엣으로 그렸다.
+
+| ID | 운동 | 넣을 문장 (`{EXERCISE}`) | 강조할 근육 (`{MUSCLES}`) |
+|---|---|---|---|
+| `barbell-overhead-press` | 바벨 오버헤드 프레스 | a standing barbell overhead press, standing upright with feet hip-width apart, no bench, pressing a long straight barbell with weight plates straight overhead with arms almost fully extended | the rounded deltoid caps on top of both shoulders (not the armpits) |
+| `behind-neck-press` | 바벨 비하인드 넥 프레스 | a seated barbell behind-the-neck press seen from behind, sitting upright on a flat bench, a long barbell held with a wide grip BEHIND the head at ear level | the rounded deltoid caps on top of both shoulders |
+| `arnold-press` | 아놀드 프레스 | the starting position of an Arnold press, sitting on a bench with an upright backrest, two dumbbells held in front of the chin, palms facing the face so the backs of the hands face forward, elbows together in front of the chest | the rounded deltoid caps on top of both shoulders |
+| `cable-lateral-raise` | 케이블 레터럴 레이즈 | a one-arm cable lateral raise, standing beside a cable tower with the pulley at the lowest position, the far hand raising a D-handle out to the side to shoulder height, the cable crossing in front of the body | only the small rounded cap on the outer side of the raised arm's shoulder (not the upper arm) |
+| `dumbbell-rear-delt-raise` | 덤벨 리어 델트 레이즈 | a bent-over dumbbell rear delt raise seen from the side, upper body bent far forward with a flat back, both arms raised out to the sides holding two dumbbells | only the small rounded area at the back of each shoulder where the upper arm joins the torso (not the upper back or shoulder blades) |
+
+- 만들며 알게 된 점
+  - 같은 Gemini 채팅에서는 직전 그림을 계속 따라 그린다. 자세가 크게 다른 운동은 새 채팅을 열고, 가장 비슷한 완성 그림 하나만 첨부한다. 아놀드 프레스는 숄더 프레스 그림을 기준으로 해야 나왔다.
+  - 색만 고칠 때는 같은 채팅에서 "Edit the attached image. Keep everything exactly the same ... change only the orange-red color"로 요청하면 잘 된다.
+  - 배경에 옅은 무늬가 생기면 "perfectly clean plain white background with no pattern"을 붙인다.
 
 ---
 
