@@ -807,6 +807,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 쓰러스트 머신",
     nameEn: "Hip Thrust Machine",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/hip-thrust-machine.jpg",
+      alt: "낮은 등받이 패드 앞에 골반을 누르는 롤러가 레버에 달리고, 앞쪽에 넓은 발판과 원판 거는 봉이 있는 힙 쓰러스트 머신",
+    },
     primaryMuscles: ["glutes"],
     secondaryMuscles: ["hamstrings"],
     steps: [
