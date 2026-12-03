@@ -624,6 +624,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 오버헤드 프레스",
     nameEn: "Barbell Overhead Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/barbell-overhead-press.jpg",
+      alt: "선 자세의 실루엣이 바벨을 머리 위로 똑바로 밀어 올리고, 어깨 위쪽 근육이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["front-delt", "side-delt"],
     secondaryMuscles: ["triceps", "traps"],
     steps: [
@@ -647,6 +651,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 비하인드 넥 프레스",
     nameEn: "Barbell Behind-the-Neck Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/behind-neck-press.jpg",
+      alt: "평벤치에 앉은 실루엣을 뒤에서 본 모습으로, 바벨을 목 뒤에 두고 넓게 잡았으며 어깨 근육이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["front-delt", "side-delt"],
     secondaryMuscles: ["triceps", "traps"],
     steps: [
@@ -670,6 +678,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "아놀드 프레스",
     nameEn: "Arnold Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/arnold-press.jpg",
+      alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 손등이 앞을 보게 턱 앞에 든 시작 자세이고, 어깨 근육이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["front-delt", "side-delt"],
     secondaryMuscles: ["triceps"],
     steps: [
@@ -692,6 +704,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 레터럴 레이즈",
     nameEn: "Cable Lateral Raise",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/cable-lateral-raise.jpg",
+      alt: "케이블 기둥 옆에 선 실루엣이 맨 아래 도르래에서 몸 앞을 지나온 손잡이를 한 팔로 옆으로 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["side-delt"],
     secondaryMuscles: [],
     steps: [
@@ -714,6 +730,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 리어 델트 레이즈",
     nameEn: "Dumbbell Rear Delt Raise",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-rear-delt-raise.jpg",
+      alt: "상체를 깊이 숙인 실루엣이 덤벨을 든 양팔을 옆으로 벌려 들고, 어깨 뒤쪽이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["rear-delt"],
     secondaryMuscles: ["traps"],
     steps: [
