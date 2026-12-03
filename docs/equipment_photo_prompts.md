@@ -132,6 +132,17 @@ Flat vector illustration of {EXERCISE}. The person is a simple faceless human si
   - 색만 고칠 때는 같은 채팅에서 "Edit the attached image. Keep everything exactly the same ... change only the orange-red color"로 요청하면 잘 된다.
   - 배경에 옅은 무늬가 생기면 "perfectly clean plain white background with no pattern"을 붙인다.
 
+### 아랫가슴 운동 (2026-12-04 추가)
+
+| ID | 운동 | 넣을 문장 (`{EXERCISE}`) | 강조할 근육 (`{MUSCLES}`) |
+|---|---|---|---|
+| `decline-dumbbell-press` | 디클라인 덤벨 프레스 | a decline dumbbell press seen from the side, on a bench shaped like a slide going DOWNHILL toward the head: head at the low end near the floor, ankles hooked under rollers at the raised end, two dumbbells pressed straight up | the lower half of the chest, just above the ribs |
+| `chest-dips` | 체스트 딥스 | chest dips on parallel bars seen from the side, no bench and no dumbbells, body lowered between the bars, upper body leaning forward about 30 degrees, knees bent and feet off the floor | the lower half of the chest, just above the ribs (not the upper chest) |
+| `high-to-low-cable-fly` | 하이 투 로우 케이블 플라이 | a high-to-low cable fly seen from the front, two cable towers with pulleys above head height, cables running diagonally down to the hands, both hands brought together in front of the belly | the lower half of the chest, just above the ribs |
+
+- 디클라인은 첨부한 인클라인 그림을 따라 계속 머리가 높게 나왔다. 새 채팅에서 첨부 없이 "IMPORTANT: this is NOT an incline press. The HEAD must be the LOWEST point"를 맨 앞에 두고, 벤치를 미끄럼틀에 비유하니 맞게 나왔다.
+- 아랫가슴은 처음에 가슴 전체나 옆구리가 칠해지기 쉽다. 색만 고칠 때 "the lower half of the chest … the upper chest stays light gray"처럼 칠하지 않을 곳까지 적는다.
+
 ---
 
 ## 고쳐 가는 법

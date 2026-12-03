@@ -229,6 +229,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "디클라인 덤벨 프레스",
     nameEn: "Decline Dumbbell Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/decline-dumbbell-press.jpg",
+      alt: "머리 쪽이 낮게 기울어진 벤치에 누운 실루엣이 발목을 롤러에 걸고 덤벨 두 개를 가슴 위로 밀어 올리며, 아랫가슴이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["triceps", "front-delt"],
     steps: [
@@ -253,6 +257,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "체스트 딥스",
     nameEn: "Chest Dips",
     type: "bodyweight",
+    equipmentPhoto: {
+      src: "/images/equipment/chest-dips.jpg",
+      alt: "평행봉을 잡은 실루엣이 상체를 앞으로 기울이고 무릎을 굽혀 몸을 내린 자세이며, 아랫가슴이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["triceps", "front-delt"],
     steps: [
@@ -276,6 +284,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "하이 투 로우 케이블 플라이",
     nameEn: "High-to-Low Cable Fly",
     type: "machine",
+    equipmentPhoto: {
+      src: "/images/equipment/high-to-low-cable-fly.jpg",
+      alt: "양쪽 케이블 기둥 사이에 선 실루엣이 높은 도르래에서 내려온 손잡이를 몸 앞 아래쪽으로 모으고, 아랫가슴이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt"],
     steps: [
