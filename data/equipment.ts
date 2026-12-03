@@ -175,6 +175,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "인클라인 덤벨 프레스",
     nameEn: "Incline Dumbbell Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/incline-dumbbell-press.jpg",
+      alt: "비스듬히 세운 벤치에 기대 누운 실루엣이 덤벨 두 개를 가슴 위로 밀어 올리고, 윗가슴이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt", "triceps"],
     steps: [
@@ -277,6 +281,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "원암 덤벨 로우",
     nameEn: "One-Arm Dumbbell Row",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-row.jpg",
+      alt: "평평한 벤치에 한쪽 무릎과 손을 올린 실루엣이 덤벨 하나를 엉덩이 옆으로 당기고, 겨드랑이 아래 등 옆쪽 광배근이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["lats"],
     secondaryMuscles: ["traps", "rear-delt", "biceps"],
     steps: [
@@ -404,6 +412,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 슈러그",
     nameEn: "Dumbbell Shrug",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-shrug.jpg",
+      alt: "선 자세의 실루엣이 양손에 덤벨을 들고 어깨를 끌어올리고, 목과 어깨 사이 승모근이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["traps"],
     secondaryMuscles: [],
     steps: [
@@ -506,6 +518,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 숄더 프레스",
     nameEn: "Dumbbell Shoulder Press",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-shoulder-press.jpg",
+      alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 머리 위로 밀어 올리고, 어깨 근육이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["front-delt", "side-delt"],
     secondaryMuscles: ["triceps", "traps"],
     steps: [
@@ -529,6 +545,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 사이드 레터럴 레이즈",
     nameEn: "Dumbbell Side Lateral Raise",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-side-lateral-raise.jpg",
+      alt: "선 자세의 실루엣이 덤벨을 든 양팔을 옆으로 어깨 높이까지 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["side-delt"],
     secondaryMuscles: ["traps"],
     steps: [
@@ -552,6 +572,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 프론트 레이즈",
     nameEn: "Dumbbell Front Raise",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-front-raise.jpg",
+      alt: "선 자세의 실루엣이 덤벨을 든 양팔을 앞으로 어깨 높이까지 들어 올리고, 어깨 앞쪽이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["front-delt"],
     secondaryMuscles: ["side-delt"],
     steps: [
@@ -735,6 +759,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 스쿼트 (고블릿)",
     nameEn: "Dumbbell Goblet Squat",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-squat.jpg",
+      alt: "실루엣이 덤벨 하나를 가슴 앞에 세워 두 손으로 쥐고 허벅지가 바닥과 평행하게 앉았으며, 허벅지 앞쪽과 엉덩이가 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["quads", "glutes"],
     secondaryMuscles: ["hamstrings", "adductors"],
     steps: [
@@ -758,6 +786,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 루마니안 데드리프트",
     nameEn: "Dumbbell Romanian Deadlift",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-romanian-deadlift.jpg",
+      alt: "실루엣이 무릎을 살짝 굽히고 엉덩이를 뒤로 뺀 채 상체를 숙여 덤벨 두 개를 다리 앞으로 내리고, 엉덩이와 허벅지 뒤쪽이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["hamstrings", "glutes"],
     secondaryMuscles: ["erectors"],
     steps: [
@@ -885,6 +917,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 컬",
     nameEn: "Dumbbell Curl",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-curl.jpg",
+      alt: "선 자세의 실루엣이 팔꿈치를 옆구리에 붙인 채 덤벨 두 개를 손바닥이 위를 보게 들어 올리고, 이두근이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["biceps"],
     secondaryMuscles: [],
     steps: [
@@ -907,6 +943,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "해머 컬",
     nameEn: "Hammer Curl",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/hammer-curl.jpg",
+      alt: "선 자세의 실루엣이 덤벨 두 개를 망치처럼 세로로 쥐고 어깨 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["biceps"],
     secondaryMuscles: [],
     steps: [
@@ -981,6 +1021,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 오버헤드 익스텐션",
     nameEn: "Dumbbell Overhead Triceps Extension",
     type: "free-weight",
+    equipmentPhoto: {
+      src: "/images/equipment/dumbbell-overhead-extension.jpg",
+      alt: "벤치에 앉은 실루엣을 뒤에서 본 모습으로, 덤벨 하나를 두 손으로 머리 뒤에서 쥐고 팔꿈치를 위로 세웠으며 위팔 뒤쪽 삼두근이 주황색으로 강조된 그림",
+    },
     primaryMuscles: ["triceps"],
     secondaryMuscles: [],
     steps: [

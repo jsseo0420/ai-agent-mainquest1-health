@@ -86,6 +86,50 @@ Studio product photograph of {EQUIPMENT}. The equipment is unbranded, with a mat
 
 ---
 
+## 덤벨 운동: 동작 일러스트 (2026-12-03 추가)
+
+덤벨만 쓰는 운동은 기구만 찍으면 사진이 모두 "덤벨 한 쌍"으로 같아져서, 동작하는 사람을 그린다. 그림체는 온보딩 일러스트(`public/images/onboarding/`)와 같은 **얼굴 없는 실루엣 + 주황 테두리 + 회색 기구** 플랫 스타일로 맞추고, 목록에서 기구 사진과 밝기가 맞도록 배경은 흰색으로 한다. `equipmentPhoto` 자리에 넣고, 동작은 힘이 가장 많이 들어가는 순간으로 잡는다.
+
+### 공통 틀
+
+```
+Flat vector illustration of {EXERCISE}. The person is a simple faceless human silhouette with a smooth bald head, filled solid light gray (#e6e6e6) with a bold orange-red (#ff4d2e) outline and a few thin black lines for the arms and legs, no clothing details, no hair, no facial features. Only {MUSCLES} are filled orange-red (#ff4d2e) to show the target muscles; every other part of the body stays light gray. Dumbbells and bench are flat dark gray (#4a4a4a) with small orange-red accents. Side three-quarter view, the whole figure and equipment centered in a landscape 4:3 frame with generous empty space on every side. Plain pure white background, no floor line except a faint flat gray shadow under the feet. Clean minimal flat style, no gradients, no textures, no text, no logo.
+```
+
+- 근육 강조: `{MUSCLES}`에는 아래 표의 "강조할 근육"을 넣는다. 데이터의 주동근(`primaryMuscles`)과 같다. 받은 그림에서 주황색 부위가 맞는지 꼭 확인한다 (첫 숄더 프레스는 가슴이 칠해져서 다시 만들었다).
+- 화풍 맞추기: 첫 장은 온보딩 이미지(`public/images/onboarding/1.webp`)를 첨부하고 "Same illustration style as the attached image, but on a pure white background."를 앞에 붙인다. 마음에 드는 첫 장이 나오면 다음부터는 그 그림을 첨부하고 "Same figure, illustration style and background as the attached image, but a different exercise."를 앞에 붙인다.
+
+### 운동별 한 줄 (`{EXERCISE}`, `{MUSCLES}` 자리에 넣기)
+
+| ID | 운동 | 넣을 문장 (`{EXERCISE}`) | 강조할 근육 (`{MUSCLES}`) |
+|---|---|---|---|
+| `incline-dumbbell-press` | 인클라인 덤벨 프레스 | an incline dumbbell press, lying back on a padded bench set at about a 35-degree incline with feet flat on the floor, pressing two dumbbells straight up above the upper chest with arms almost fully extended | the upper chest muscles |
+| `dumbbell-row` | 원암 덤벨 로우 | a one-arm dumbbell row, with one knee and the same-side hand resting on a flat padded bench, back flat and parallel to the floor, pulling one dumbbell up beside the hip with the elbow bent | the large wing-shaped back muscles on the side of the back (latissimus dorsi) |
+| `dumbbell-shrug` | 덤벨 슈러그 | a dumbbell shrug, standing upright with arms hanging straight at the sides holding two dumbbells, shoulders raised up toward the ears | the trapezius muscles between the neck and the shoulders |
+| `dumbbell-shoulder-press` | 덤벨 숄더 프레스 | a seated dumbbell shoulder press, sitting upright on a bench with a vertical backrest, pressing two dumbbells overhead with arms almost fully extended | the shoulder muscles (the rounded deltoid caps on top of both shoulders) |
+| `dumbbell-side-lateral-raise` | 덤벨 사이드 레터럴 레이즈 | a dumbbell side lateral raise, standing upright with slightly bent elbows, both arms raised out to the sides to shoulder height holding two dumbbells | the side of the shoulder caps (lateral deltoids) |
+| `dumbbell-front-raise` | 덤벨 프론트 레이즈 | a dumbbell front raise, standing upright, both arms raised straight in front of the body to shoulder height holding two dumbbells | the front of the shoulder caps (front deltoids) |
+| `dumbbell-squat` | 덤벨 스쿼트 (고블릿) | a dumbbell goblet squat, holding one dumbbell vertically against the chest with both hands, feet slightly wider than shoulder width, squatting down with thighs parallel to the floor and chest up | the front thigh muscles (quadriceps) and the buttocks (glutes) |
+| `dumbbell-romanian-deadlift` | 덤벨 루마니안 데드리프트 | a dumbbell Romanian deadlift, knees slightly bent, hips pushed back and back flat, upper body leaning forward with two dumbbells lowered along the front of the legs to mid-shin | the back of the thighs (hamstrings) and the buttocks (glutes) |
+| `dumbbell-curl` | 덤벨 컬 | a standing dumbbell curl, elbows tucked at the sides, both forearms curled up with palms facing up, holding two dumbbells near the shoulders | the front of the upper arms (biceps) |
+| `hammer-curl` | 해머 컬 | a standing hammer curl, elbows tucked at the sides, both forearms curled up with palms facing each other and thumbs pointing up, holding two dumbbells | the front of the upper arms (biceps) |
+| `dumbbell-overhead-extension` | 덤벨 오버헤드 익스텐션 | a seated dumbbell overhead triceps extension, sitting upright on a bench, holding one dumbbell with both hands behind the head, elbows pointing up beside the ears | the back of the upper arms (triceps) |
+
+---|---|---|
+| `incline-dumbbell-press` | 인클라인 덤벨 프레스 | an incline dumbbell press, lying back on a padded bench set at about a 35-degree incline with feet flat on the floor, pressing two dumbbells straight up above the upper chest with arms almost fully extended |
+| `dumbbell-row` | 원암 덤벨 로우 | a one-arm dumbbell row, with one knee and the same-side hand resting on a flat padded bench, back flat and parallel to the floor, pulling one dumbbell up beside the hip with the elbow bent |
+| `dumbbell-shrug` | 덤벨 슈러그 | a dumbbell shrug, standing upright with arms hanging straight at the sides holding two dumbbells, shoulders raised up toward the ears |
+| `dumbbell-shoulder-press` | 덤벨 숄더 프레스 | a seated dumbbell shoulder press, sitting upright on a bench with a vertical backrest, pressing two dumbbells overhead with arms almost fully extended |
+| `dumbbell-side-lateral-raise` | 덤벨 사이드 레터럴 레이즈 | a dumbbell side lateral raise, standing upright with slightly bent elbows, both arms raised out to the sides to shoulder height holding two dumbbells |
+| `dumbbell-front-raise` | 덤벨 프론트 레이즈 | a dumbbell front raise, standing upright, both arms raised straight in front of the body to shoulder height holding two dumbbells |
+| `dumbbell-squat` | 덤벨 스쿼트 (고블릿) | a dumbbell goblet squat, holding one dumbbell vertically against the chest with both hands, feet slightly wider than shoulder width, squatting down with thighs parallel to the floor and chest up |
+| `dumbbell-romanian-deadlift` | 덤벨 루마니안 데드리프트 | a dumbbell Romanian deadlift, knees slightly bent, hips pushed back and back flat, upper body leaning forward with two dumbbells lowered along the front of the legs to mid-shin |
+| `dumbbell-curl` | 덤벨 컬 | a standing dumbbell curl, elbows tucked at the sides, both forearms curled up with palms facing up, holding two dumbbells near the shoulders |
+| `hammer-curl` | 해머 컬 | a standing hammer curl, elbows tucked at the sides, both forearms curled up with palms facing each other and thumbs pointing up, holding two dumbbells |
+| `dumbbell-overhead-extension` | 덤벨 오버헤드 익스텐션 | a seated dumbbell overhead triceps extension, sitting upright on a bench, holding one dumbbell with both hands behind the head, elbows pointing up beside the ears |
+
+---
+
 ## 고쳐 가는 법
 - **한 번에 한 칸만 바꾼다.** 예: 기구가 너무 작게 나오면 카메라 칸의 "generous white space"를 "some white space"로만 바꾼다.
 - **기구 모양이 틀리면** 기구별 한 줄만 고친다. 실제 헬스장 기구 사진을 한 장 같이 첨부하고 "same machine type as the attached photo"를 덧붙이면 더 정확해진다.
