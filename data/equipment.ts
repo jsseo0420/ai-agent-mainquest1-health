@@ -1158,10 +1158,6 @@ export function getEquipmentById(id: string): Equipment | undefined {
   return equipmentList.find((e) => e.id === id);
 }
 
-export function equipmentMuscles(e: Equipment): MuscleId[] {
-  return [...e.primaryMuscles, ...e.secondaryMuscles];
-}
-
 export function equipmentForMuscle(muscle: MuscleId): Equipment[] {
   // 주동근으로 쓰는 기구를 먼저 보여준다.
   const primary = equipmentList.filter((e) => e.primaryMuscles.includes(muscle));
@@ -1187,7 +1183,9 @@ export function filterEquipment(
     if (q && !normalize(e.nameKo).includes(q) && !normalize(e.nameEn).includes(q)) {
       return false;
     }
-    if (group && !equipmentMuscles(e).some((m) => getMuscle(m).group === group)) {
+    // 부위 칩은 주동근 기준으로 거른다. 보조근까지 넣으면 "어깨"에 체스트 프레스처럼
+    // 가슴이 주동근인 운동이 섞여 나온다 (보조근 기준 목록은 /muscles에서 따로 보여준다).
+    if (group && !e.primaryMuscles.some((m) => getMuscle(m).group === group)) {
       return false;
     }
     return true;
