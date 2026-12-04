@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import BodyMap from "@/components/BodyMap";
 import EquipmentGallery from "@/components/EquipmentGallery";
@@ -9,7 +9,12 @@ import PageHeader from "@/components/PageHeader";
 import PhotoCredit from "@/components/PhotoCredit";
 import PosturePhoto from "@/components/PosturePhoto";
 import DetailTabs from "./DetailTabs";
-import { equipmentList, equipmentTypeName, getEquipment } from "@/data/equipment";
+import {
+  equipmentList,
+  equipmentTypeName,
+  getEquipment,
+  getEquipmentByLegacySlug,
+} from "@/data/equipment";
 import { getMuscle, type MuscleId } from "@/data/muscles";
 
 export function generateStaticParams() {
@@ -47,7 +52,11 @@ async function EquipmentDetail({
 }) {
   const { slug } = await params;
   const equipment = getEquipment(slug);
-  if (!equipment) notFound();
+  if (!equipment) {
+    const moved = getEquipmentByLegacySlug(slug);
+    if (moved) permanentRedirect(`/equipment/${moved.slug}`);
+    notFound();
+  }
 
   const steps = (
     <section aria-label="운동 자세">

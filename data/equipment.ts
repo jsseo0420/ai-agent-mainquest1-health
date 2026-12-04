@@ -53,6 +53,8 @@ export type Equipment = {
   // 자세를 더 잘 하기 위한 요령. 주의사항(하지 말아야 할 것)과 달리 "이렇게 하면 더 좋다"를 쓴다.
   tips: string[];
   videoUrl?: string;
+  // 예전에 쓰던 주소. 이 주소로 들어오면 상세 화면에서 지금 주소로 넘긴다.
+  legacySlugs?: string[];
 };
 
 export const equipmentList: Equipment[] = [
@@ -62,6 +64,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "체스트 프레스 머신",
     nameEn: "Chest Press Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/chest-press-illust.jpg",
+      alt: "체스트 프레스 머신에 등을 붙이고 앉은 실루엣이 가슴 높이의 손잡이를 앞으로 밀어 팔을 뻗고, 가슴이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/chest-press.jpg",
       alt: "등받이와 앞으로 미는 손잡이가 달린 체스트 프레스 머신",
@@ -92,6 +98,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "펙덱 플라이 머신",
     nameEn: "Pec Deck Fly Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/pec-deck-illust.jpg",
+      alt: "펙덱 플라이 머신에 앉은 실루엣이 양옆의 세로 손잡이를 잡고 팔을 넓게 벌린 시작 자세이며, 가슴이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/pec-deck.jpg",
       alt: "양옆에 팔을 모으는 손잡이가 달린 펙덱 플라이 머신",
@@ -122,6 +132,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "플랫 벤치프레스",
     nameEn: "Flat Bench Press",
     type: "free-weight",
+    illustration: {
+      src: "/images/equipment/flat-bench-press-illust.jpg",
+      alt: "평평한 벤치에 누운 실루엣이 바벨을 가슴 위로 곧게 밀어 올리고, 가슴이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/flat-bench-press.jpg",
       alt: "바벨이 거치대에 걸린 플랫 벤치프레스 벤치",
@@ -154,6 +168,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "인클라인 벤치프레스",
     nameEn: "Incline Bench Press",
     type: "free-weight",
+    illustration: {
+      src: "/images/equipment/incline-bench-press-illust.jpg",
+      alt: "등받이를 비스듬히 세운 벤치에 누운 실루엣이 바벨을 윗가슴 위로 곧게 밀어 올리고, 윗가슴이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/incline-bench-press.jpg",
       alt: "비스듬히 세운 등받이 벤치와 위쪽 거치대에 바벨이 걸린 인클라인 벤치프레스",
@@ -284,6 +302,36 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "assisted-dip",
+    slug: "assisted-dip",
+    nameKo: "어시스트 딥스 머신",
+    nameEn: "Assisted Dip Machine",
+    type: "machine",
+    illustration: {
+      src: "/images/equipment/assisted-dip-illust.jpg",
+      alt: "어시스트 머신의 무릎 패드에 무릎을 올린 실루엣이 가운데 딥스 손잡이를 잡고 팔꿈치를 굽혀 몸을 내리며, 가슴이 주황색으로 강조된 그림",
+    },
+    equipmentPhoto: {
+      src: "/images/equipment/assisted-pullup-dip.jpg",
+      alt: "맨 위 풀업 손잡이, 가운데 딥스 손잡이, 무릎 패드와 발판이 달린 어시스트 풀업/딥스 머신",
+    },
+    primaryMuscles: ["chest"],
+    secondaryMuscles: ["triceps", "front-delt"],
+    steps: [
+      "보조 무게를 정한다. 보조 무게가 클수록 쉬워진다.",
+      "발판을 밟고 올라가 가운데 딥스 손잡이를 잡고, 무릎을 패드에 올린 뒤 팔을 펴서 몸을 세운다.",
+      "숨을 들이마시며 상체를 살짝 앞으로 숙인 채 팔꿈치가 90도가 될 때까지 천천히 내려간다.",
+      "숨을 내쉬며 팔을 펴서 몸을 밀어 올린다.",
+    ],
+    tips: [
+      "상체를 살짝 앞으로 숙이고 내려가면 가슴에 자극이 잘 온다. 상체를 세우면 삼두근에 힘이 더 들어간다.",
+    ],
+    cautions: [
+      "너무 깊이 내려가 어깨에 무리를 주지 않는다.",
+      "패드에서 내릴 때 발판을 먼저 밟고 내려온다.",
+    ],
+  },
+  {
     id: "high-to-low-cable-fly",
     slug: "high-to-low-cable-fly",
     nameKo: "하이 투 로우 케이블 플라이",
@@ -315,6 +363,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "랫풀다운 머신",
     nameEn: "Lat Pulldown Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/lat-pulldown-illust.jpg",
+      alt: "랫풀다운 머신에 앉은 실루엣을 뒤에서 본 모습으로, 위쪽 케이블의 긴 바를 넓게 잡고 끌어내리며, 등 양옆 광배근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/lat-pulldown.jpg",
       alt: "허벅지 고정 패드가 달린 의자와 위쪽 케이블에 긴 바가 매달린 랫풀다운 머신",
@@ -341,6 +393,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 케이블 로우",
     nameEn: "Seated Cable Row",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/seated-cable-row-illust.jpg",
+      alt: "긴 의자에 앉아 비스듬한 발판에 발을 댄 실루엣이 상체를 세운 채 V자 손잡이를 배 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/seated-cable-row.jpg",
       alt: "긴 의자 앞에 비스듬한 발판과 V자 손잡이가 달린 케이블이 있는 시티드 케이블 로우",
@@ -393,6 +449,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "티바 로우 머신",
     nameEn: "T-Bar Row Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/t-bar-row-illust.jpg",
+      alt: "티바 로우 머신 발판에 서서 비스듬한 가슴 패드에 몸을 기댄 실루엣이 원판이 걸린 레버의 손잡이를 가슴 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/t-bar-row.jpg",
       alt: "비스듬한 프레임 위에 가슴 받침 패드가 있고, 아래 레버에 넓고 좁은 손잡이와 원판 거는 봉, 뒤쪽에 발판이 달린 티바 로우 머신",
@@ -420,6 +480,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 로우 머신",
     nameEn: "Seated Row Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/seated-row-machine-illust.jpg",
+      alt: "시티드 로우 머신에 상체를 세우고 앉은 실루엣이 레버에 달린 손잡이를 몸 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/seated-row-machine.jpg",
       alt: "의자 앞에 레버에 달린 가슴 패드가 있고, 위쪽에서 내려온 팔 끝에 손잡이 한 쌍과 옆에 무게 추가 있는 시티드 로우 머신",
@@ -441,29 +505,37 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    // 예전 "어시스트 풀업/딥스 머신"을 풀업과 딥스로 나눴다. 저장된 즐겨찾기·기록이 이 id를
+    // 가리키므로 id는 그대로 두고 주소(slug)만 바꿨다. 옛 주소는 상세 화면에서 새 주소로 넘긴다.
     id: "assisted-pullup-dip",
-    slug: "assisted-pullup-dip",
-    nameKo: "어시스트 풀업/딥스 머신",
-    nameEn: "Assisted Pull-up / Dip Machine",
+    slug: "assisted-pullup",
+    legacySlugs: ["assisted-pullup-dip"],
+    nameKo: "어시스트 풀업 머신",
+    nameEn: "Assisted Pull-up Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/assisted-pullup-illust.jpg",
+      alt: "어시스트 머신의 무릎 패드에 무릎을 올린 실루엣을 뒤에서 본 모습으로, 위쪽 손잡이를 넓게 잡고 몸을 끌어올리며, 등 양옆 광배근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/assisted-pullup-dip.jpg",
       alt: "맨 위 풀업 손잡이, 가운데 딥스 손잡이, 무릎 패드와 발판이 달린 어시스트 풀업/딥스 머신",
     },
-    primaryMuscles: ["lats", "triceps"],
-    secondaryMuscles: ["biceps", "chest"],
+    primaryMuscles: ["lats"],
+    secondaryMuscles: ["biceps", "rear-delt"],
     steps: [
       "보조 무게를 정한다. 보조 무게가 클수록 쉬워진다.",
-      "풀업: 무릎을 패드에 올리고 위쪽 손잡이를 잡은 뒤 턱이 손잡이 위로 갈 때까지 몸을 당긴다.",
-      "딥스: 아래쪽 손잡이를 잡고 팔꿈치가 90도가 될 때까지 몸을 내렸다가 밀어 올린다.",
-      "내려갈 때는 천천히 버티며 내려간다.",
+      "발판을 밟고 올라가 위쪽 손잡이를 어깨보다 넓게 잡고 무릎을 패드에 올린다.",
+      "숨을 내쉬며 가슴을 펴고 턱이 손잡이 위로 갈 때까지 몸을 당긴다.",
+      "숨을 들이마시며 팔이 거의 펴질 때까지 천천히 버티며 내려간다.",
     ],
     tips: [
       "처음에는 보조 무게를 넉넉히 두고, 익숙해지면 조금씩 줄여 간다.",
+      "팔로 당기기보다 팔꿈치를 옆구리 쪽으로 끌어내린다는 느낌으로 당기면 등에 자극이 잘 온다.",
     ],
     cautions: [
       "패드에서 내릴 때 발판을 먼저 밟고 내려온다.",
-      "딥스에서 너무 깊이 내려가 어깨에 무리를 주지 않는다.",
+      "반동을 써서 몸을 흔들며 올라가지 않는다.",
     ],
   },
   {
@@ -472,6 +544,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "백 익스텐션 벤치",
     nameEn: "Back Extension Bench",
     type: "bodyweight",
+    illustration: {
+      src: "/images/equipment/back-extension-illust.jpg",
+      alt: "45도 백 익스텐션 벤치에 골반을 걸치고 발목을 고정한 실루엣이 팔짱을 낀 채 머리부터 발끝까지 일직선으로 몸을 세우고, 허리 척추기립근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/back-extension.jpg",
       alt: "비스듬한 프레임 위쪽에 골반 받침 패드, 아래쪽에 발판과 발목 고정 롤러가 달린 45도 백 익스텐션 벤치",
@@ -526,6 +602,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "숄더 프레스 머신",
     nameEn: "Shoulder Press Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/shoulder-press-illust.jpg",
+      alt: "숄더 프레스 머신에 등을 붙이고 앉은 실루엣이 어깨 높이의 손잡이를 머리 위로 밀어 올리고, 어깨가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/shoulder-press.jpg",
       alt: "세운 등받이 의자 양옆 어깨 높이에 위로 미는 손잡이가 있고 옆에 무게 추가 달린 숄더 프레스 머신",
@@ -552,6 +632,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레터럴 레이즈 머신",
     nameEn: "Lateral Raise Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/lateral-raise-illust.jpg",
+      alt: "레터럴 레이즈 머신에 앉은 실루엣을 정면에서 본 모습으로, 팔을 양옆 패드에 대고 어깨 높이까지 들어 올리며, 어깨 바깥쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/lateral-raise.jpg",
       alt: "등받이 의자 양옆에 팔을 대고 옆으로 들어 올리는 둥근 패드가 달린 레터럴 레이즈 머신",
@@ -578,6 +662,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "리버스 펙덱 플라이 머신",
     nameEn: "Reverse Pec Deck Fly Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/reverse-pec-deck-fly-illust.jpg",
+      alt: "리버스 펙덱 머신에 가슴 패드를 마주 보고 앉은 실루엣을 뒤에서 본 모습으로, 양팔을 옆으로 넓게 벌려 손잡이를 당기며, 어깨 뒤쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/reverse-pec-deck-fly.jpg",
       alt: "높은 등받이 패드가 있는 의자 양옆으로 회전하는 팔과 손잡이가 달린 리버스 펙덱 플라이 머신",
@@ -837,19 +925,25 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    // 2026-12-04 이름을 "스미스 머신 스쿼트"로 바꿨다. 저장된 즐겨찾기·기록 때문에 id는 그대로 둔다.
     id: "smith-machine",
-    slug: "smith-machine",
-    nameKo: "스미스 머신",
-    nameEn: "Smith Machine",
+    slug: "smith-machine-squat",
+    legacySlugs: ["smith-machine"],
+    nameKo: "스미스 머신 스쿼트",
+    nameEn: "Smith Machine Squat",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/smith-machine-squat-illust.jpg",
+      alt: "스미스 머신의 두 레일 사이에서 바벨을 등 위에 멘 실루엣을 뒤에서 비스듬히 본 모습으로, 허벅지가 바닥과 평행할 때까지 앉으며, 엉덩이와 허벅지 앞쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/smith-machine.jpg",
       alt: "두 세로 레일 사이에 바벨이 고정되고 아래쪽에 안전 멈춤대가 달린 스미스 머신",
     },
     primaryMuscles: ["quads", "glutes"],
-    secondaryMuscles: ["chest", "front-delt", "hamstrings"],
+    secondaryMuscles: ["hamstrings", "adductors", "erectors"],
     steps: [
-      "스쿼트 기준: 바를 어깨 높이로 맞추고 승모근 위에 올린다.",
+      "바를 어깨 높이로 맞추고 승모근 위에 올린다.",
       "바를 돌려 걸쇠를 풀고, 발을 몸보다 살짝 앞에 어깨너비로 둔다.",
       "허리를 곧게 유지하며 허벅지가 바닥과 평행할 때까지 앉는다.",
       "발바닥 전체로 밀며 일어선다.",
@@ -860,7 +954,6 @@ export const equipmentList: Equipment[] = [
     ],
     cautions: [
       "어느 높이에서든 바를 걸 수 있는 위치를 먼저 확인한다.",
-      "벤치를 두면 벤치프레스, 숄더 프레스 등 다른 운동에도 쓸 수 있다.",
       "무릎이 안쪽으로 모이지 않게 한다.",
     ],
   },
@@ -870,6 +963,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 프레스",
     nameEn: "Leg Press",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/leg-press-illust.jpg",
+      alt: "45도 레그 프레스에 등을 기대고 앉은 실루엣이 비스듬한 발판에 발을 대고 무릎을 굽혀 밀며, 허벅지와 엉덩이가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/leg-press.jpg",
       alt: "뒤로 기울어진 의자 앞에 비스듬한 레일을 따라 움직이는 큰 발판과 원판 거는 기둥이 달린 45도 레그 프레스",
@@ -898,6 +995,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 익스텐션",
     nameEn: "Leg Extension",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/leg-extension-illust.jpg",
+      alt: "레그 익스텐션 머신에 앉은 실루엣이 발목 패드를 걸고 무릎을 펴서 다리를 앞으로 뻗으며, 허벅지 앞쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/leg-extension.jpg",
       alt: "등받이가 있는 의자 앞쪽 아래에 레버로 연결된 발목 패드와 무게 추가 달린 레그 익스텐션 머신",
@@ -924,6 +1025,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 컬",
     nameEn: "Leg Curl",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/leg-curl-illust.jpg",
+      alt: "꺾인 벤치에 엎드려 앞 손잡이를 잡은 실루엣이 발목 패드를 걸고 무릎을 굽혀 발뒤꿈치를 엉덩이 쪽으로 당기며, 허벅지 뒤쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/leg-curl.jpg",
       alt: "가운데가 꺾인 엎드리는 벤치 끝에 발목 패드가 달리고 머리 쪽에 손잡이가 있는 라잉 레그 컬 머신",
@@ -950,6 +1055,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "핵 스쿼트 머신",
     nameEn: "Hack Squat Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/hack-squat-illust.jpg",
+      alt: "45도 등판에 등을 대고 어깨 패드 아래 손잡이를 잡은 실루엣이 큰 발판에 발을 올려 무릎을 굽히며 앉고, 허벅지가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/hack-squat.jpg",
       alt: "어깨 패드가 달린 비스듬한 등판이 45도 레일을 따라 움직이고 아래에 큰 발판이 있는 핵 스쿼트 머신",
@@ -1031,6 +1140,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 어브덕션/어덕션 머신",
     nameEn: "Hip Abduction / Adduction Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/hip-abduction-adduction-illust.jpg",
+      alt: "힙 어브덕션 머신에 앉은 실루엣을 정면에서 본 모습으로, 양 무릎을 바깥으로 넓게 벌리며, 엉덩이 바깥쪽이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/hip-abduction-adduction.jpg",
       alt: "등받이 의자 앞에 허벅지 양옆을 받치는 패드 한 쌍이 있고 뒤쪽에 무게 추 기둥이 선 힙 어브덕션/어덕션 머신",
@@ -1057,6 +1170,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 쓰러스트 머신",
     nameEn: "Hip Thrust Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/hip-thrust-machine-illust.jpg",
+      alt: "힙 쓰러스트 머신의 낮은 패드에 등을 기댄 실루엣이 골반 위 롤러 패드를 받치고 발판을 밀어 엉덩이를 들어 올리며, 엉덩이가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/hip-thrust-machine.jpg",
       alt: "낮은 등받이 패드 앞에 골반을 누르는 롤러가 레버에 달리고, 앞쪽에 넓은 발판과 원판 거는 봉이 있는 힙 쓰러스트 머신",
@@ -1083,6 +1200,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "스탠딩 힙 어브덕션 머신",
     nameEn: "Standing Hip Abduction Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/standing-hip-abduction-illust.jpg",
+      alt: "스탠딩 힙 어브덕션 머신의 평평한 발판에 선 실루엣을 뒤에서 비스듬히 본 모습으로, 손잡이를 잡고 무릎을 살짝 굽힌 채 다리를 넓게 벌려 허벅지 바깥의 세로 패드를 밀며, 엉덩이가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/standing-hip-abduction.jpg",
       alt: "넓은 발판 옆에 다리 바깥을 받치는 패드가 레버에 달리고, 위쪽에 손잡이 프레임과 원판 거는 봉이 있는 스탠딩 힙 어브덕션 머신",
@@ -1109,6 +1230,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "프리처 컬 머신",
     nameEn: "Preacher Curl Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/preacher-curl-illust.jpg",
+      alt: "프리처 컬 머신에 앉은 실루엣이 위팔을 비스듬한 패드에 올리고 손잡이를 어깨 쪽으로 들어 올리며, 위팔 앞쪽 이두근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/preacher-curl.jpg",
       alt: "의자 앞에 위팔을 올리는 비스듬한 패드가 있고 그 너머에 손잡이 달린 레버와 무게 추가 있는 프리처 컬 머신",
@@ -1265,6 +1390,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "카프 레이즈 머신",
     nameEn: "Calf Raise Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/calf-raise-illust.jpg",
+      alt: "카프 레이즈 머신을 마주 보고 어깨 패드 아래 선 실루엣이 손잡이를 잡고 작은 발판 끝에서 발뒤꿈치를 높이 들어 까치발을 하며, 종아리가 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/calf-raise.jpg",
       alt: "어깨 높이에 패드와 손잡이 한 쌍이 있고 아래에 작은 발판이 놓인, 서서 쓰는 카프 레이즈 머신",
@@ -1317,6 +1446,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "캡틴스 체어 레그레이즈",
     nameEn: "Captain's Chair Leg Raise",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/captains-chair-leg-raise-illust.jpg",
+      alt: "캡틴스 체어 등받이에 등을 대고 팔꿈치 받침에 팔을 올려 손잡이를 잡은 실루엣이 발을 바닥에서 떼고 무릎을 엉덩이 높이까지 들어 올리며, 복근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/captains-chair-leg-raise.jpg",
       alt: "키 큰 프레임에 세로 등받이와 손잡이 달린 팔꿈치 받침 한 쌍, 아래쪽 발판 두 개가 있는 캡틴스 체어",
@@ -1370,6 +1503,11 @@ const equipmentBySlug = new Map(equipmentList.map((e) => [e.slug, e]));
 
 export function getEquipment(slug: string): Equipment | undefined {
   return equipmentBySlug.get(slug);
+}
+
+// 예전 주소(legacySlugs)로 기구를 찾는다. 상세 화면에서 새 주소로 넘길 때 쓴다.
+export function getEquipmentByLegacySlug(slug: string): Equipment | undefined {
+  return equipmentList.find((e) => e.legacySlugs?.includes(slug));
 }
 
 export function getEquipmentById(id: string): Equipment | undefined {
