@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import BodyMap from "@/components/BodyMap";
-import EquipmentImage from "@/components/EquipmentImage";
+import EquipmentGallery from "@/components/EquipmentGallery";
 import FavoriteButton from "@/components/FavoriteButton";
 import PageHeader from "@/components/PageHeader";
 import PhotoCredit from "@/components/PhotoCredit";
@@ -150,12 +150,12 @@ async function EquipmentDetail({
       <PageHeader title={equipment.nameKo} backHref="/equipment" backLabel="기구 목록으로" tone="dark" />
 
       <figure className="-mx-4 bg-night px-4 pb-4 pt-1 text-white">
-        <EquipmentImage equipment={equipment} className="aspect-[4/3] w-full rounded-lg" priority />
+        <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-lg" />
         <figcaption className="mt-3 flex items-baseline justify-between gap-3">
           <span className="text-sm text-night-sub">
             {equipment.nameEn} · {equipmentTypeName(equipment.type)}
           </span>
-          {!equipment.equipmentPhoto && <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>}
+          {!equipment.illustration && !equipment.equipmentPhoto && <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>}
         </figcaption>
         {equipment.equipmentPhoto?.credit && (
           <div className="[&_a]:text-night-sub [&_figcaption]:text-night-sub">

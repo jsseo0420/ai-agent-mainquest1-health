@@ -11,7 +11,8 @@ type Props = {
   fit?: "contain" | "cover";
 };
 
-// 기구 사진이 없으면 주동근을 강조한 인체 그림으로 대신한다.
+// 목록 썸네일 등 그림 한 장 자리. 동작 그림(실루엣)을 먼저 쓰고, 없으면 기구 사진,
+// 둘 다 없으면 주동근을 강조한 인체 그림으로 대신한다.
 export default function EquipmentImage({
   equipment,
   className = "",
@@ -19,12 +20,13 @@ export default function EquipmentImage({
   sizes,
   fit = "contain",
 }: Props) {
-  if (equipment.equipmentPhoto) {
+  const photo = equipment.illustration ?? equipment.equipmentPhoto;
+  if (photo) {
     return (
       <div className={`relative overflow-hidden bg-white ${className}`}>
         <Image
-          src={equipment.equipmentPhoto.src}
-          alt={equipment.equipmentPhoto.alt}
+          src={photo.src}
+          alt={photo.alt}
           fill
           sizes={sizes ?? "(max-width: 640px) 100vw, 640px"}
           priority={priority}
