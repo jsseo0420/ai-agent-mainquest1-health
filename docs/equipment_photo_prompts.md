@@ -155,6 +155,48 @@ Flat vector illustration of {EXERCISE}. The person is a simple faceless human si
 | `cable-crunch` | 케이블 크런치 | a kneeling cable crunch seen from the side, kneeling on a small mat facing a cable tower with the pulley at the highest position, holding a rope beside the head, back rounded and elbows brought down toward the knees | the front of the belly (abs) |
 | `cable-crossover` | 케이블 크로스오버 | a cable crossover seen from the front, standing between two cable towers with pulleys at shoulder height, both arms swept forward and hands brought together in front of the chest with elbows slightly bent | the chest muscles |
 
+### 머신·벤치 운동 동작 그림 (2026-12-04 추가)
+
+동작 그림과 기구 사진을 나눠서(`illustration` / `equipmentPhoto`), 기구 사진이 있는 운동에도 실루엣을 더한다. 기구 사진은 그대로 두고, 그림은 `public/images/equipment/<slug>-illust.jpg`로 넣는다.
+
+공통 틀에서 기구 문장만 바꾼다.
+
+```
+Flat vector illustration of {EXERCISE}. The person is a simple faceless human silhouette with a smooth bald head, filled solid light gray (#e6e6e6) with a bold orange-red (#ff4d2e) outline and a few thin black lines for the arms and legs, no clothing details, no hair, no facial features. Only {MUSCLES} are filled orange-red (#ff4d2e) to show the target muscles; every other part of the body stays light gray. The machine is drawn simply in flat dark gray (#4a4a4a) with small orange-red accents, keeping only its main shape (seat, pads, handles, frame). The whole figure and machine centered in a landscape 4:3 frame with generous empty space on every side. Perfectly clean plain white background with no pattern, no floor line except a faint flat gray shadow. Clean minimal flat style, no gradients, no textures, no text, no logo.
+```
+
+- 첨부: 자세가 가장 비슷한 완성 실루엣 하나를 첨부하고 "Same figure and illustration style as the attached image, but a different exercise and machine."를 앞에 붙인다. 기구 모양이 틀리게 나오면 기구 사진(`<slug>.jpg`)을 두 번째로 첨부하고 "Draw the machine shape like the second image, in the flat style of the first image."를 붙인다.
+- 어시스트 풀업/딥스는 2026-12-04에 `assisted-pullup`(풀업, id는 예전 `assisted-pullup-dip`)과 `assisted-dip`(딥스)으로 나눴다. 기구 사진은 둘이 같은 `assisted-pullup-dip.jpg`를 쓴다. `hip-abduction-adduction`은 다리를 벌리는 자세로 그리고 엉덩이 바깥쪽만 칠한다.
+
+| ID | 운동 | 넣을 문장 (`{EXERCISE}`) | 강조할 근육 (`{MUSCLES}`) |
+|---|---|---|---|
+| `chest-press` | 체스트 프레스 머신 | a seated chest press machine exercise seen from the side, sitting upright with the back against the tall backrest, pressing two handles straight forward at mid-chest height with arms almost fully extended | the chest muscles |
+| `pec-deck` | 펙덱 플라이 머신 | a pec deck fly seen from the front, sitting upright against the backrest, forearms pressed against two vertical arm pads, bringing both arms together in front of the chest | the chest muscles |
+| `flat-bench-press` | 플랫 벤치프레스 | a flat barbell bench press seen from the side, lying on a flat bench under a rack with feet flat on the floor, pressing a long barbell with weight plates straight up above the chest | the chest muscles |
+| `incline-bench-press` | 인클라인 벤치프레스 | an incline barbell bench press seen from the side, lying on a bench with the backrest raised to about 30 degrees under a rack, pressing a long barbell with weight plates straight up above the upper chest | the upper chest muscles |
+| `lat-pulldown` | 랫풀다운 머신 | a lat pulldown seen from behind at a three-quarter angle, sitting with the thighs locked under the knee pads, pulling a long wide bar from the overhead cable down to the upper chest, elbows pointing down | the large wing-shaped muscles on the sides of the back (latissimus dorsi) |
+| `seated-cable-row` | 시티드 케이블 로우 | a seated cable row seen from the side, sitting on a long low bench with feet on the angled footplate and knees slightly bent, torso upright, pulling a V-handle to the belly with the elbows going back past the torso | the large wing-shaped muscles on the sides of the back (latissimus dorsi) |
+| `t-bar-row` | 티바 로우 머신 | a chest-supported T-bar row seen from the side, standing on the rear footplate and leaning forward with the chest on the angled pad, pulling the lever handles up toward the chest with the elbows going back | the large wing-shaped muscles on the sides of the back (latissimus dorsi) |
+| `seated-row-machine` | 시티드 로우 머신 | a seated row machine seen from the side, sitting upright with the chest against the vertical chest pad, pulling a pair of handles back toward the torso with the elbows going back | the large wing-shaped muscles on the sides of the back (latissimus dorsi) |
+| `assisted-pullup` | 어시스트 풀업 머신 | an assisted pull-up seen from behind at a three-quarter angle, kneeling on the assistance knee pad, gripping the top handles wide, body pulled up with the chin above the hands | the large wing-shaped muscles on the sides of the back (latissimus dorsi) |
+| `assisted-dip` | 어시스트 딥스 머신 | an assisted dip seen from the side, kneeling on the assistance knee pad, gripping the middle parallel dip handles, upper body leaning slightly forward, body lowered until the elbows are bent about 90 degrees | the lower half of the chest, just above the ribs (not the upper chest) |
+| `back-extension` | 백 익스텐션 벤치 | a 45-degree back extension seen from the side, hips resting on the upper pad, ankles locked under the rollers, body raised in a straight line from head to heels, arms crossed over the chest | the long muscles running along both sides of the spine in the lower back (erector spinae) |
+| `shoulder-press` | 숄더 프레스 머신 | a seated machine shoulder press seen from the side, sitting upright against the vertical backrest, pressing two handles overhead with arms almost fully extended | the rounded deltoid caps on top of both shoulders (not the armpits) |
+| `lateral-raise` | 레터럴 레이즈 머신 | a lateral raise machine seen from the front, sitting upright, upper arms pressed against the round side pads, both arms raised out to the sides to shoulder height | only the outer side of the shoulder caps (lateral deltoids) |
+| `reverse-pec-deck-fly` | 리버스 펙덱 플라이 머신 | a reverse pec deck fly seen from behind at a three-quarter angle, sitting facing the tall chest pad, both arms swept out wide to the sides holding the handles | only the small rounded area at the back of each shoulder (rear deltoids, not the upper back) |
+| `smith-machine-squat` | 스미스 머신 스쿼트 | a Smith machine squat seen from the side, standing between the two vertical rails with the fixed barbell across the upper back, squatting down with the thighs parallel to the floor | the front thigh muscles (quadriceps) and the buttocks (glutes) |
+| `leg-press` | 레그 프레스 | a 45-degree leg press seen from the side, reclined in the seat with the back flat against the backrest, both feet on the large angled footplate, knees bent at about 90 degrees | the front thigh muscles (quadriceps) and the buttocks (glutes) |
+| `leg-extension` | 레그 익스텐션 | a leg extension machine seen from the side, sitting upright with the ankles behind the lower roller pad, both knees straightened so the legs extend forward almost straight | the front thigh muscles (quadriceps) |
+| `leg-curl` | 레그 컬 | a lying leg curl seen from the side, lying face down on the angled bench holding the front handles, ankles under the roller pad, both knees bent so the heels curl up toward the buttocks | the back of the thighs (hamstrings) |
+| `hack-squat` | 핵 스쿼트 머신 | a hack squat machine seen from the side, back against the 45-degree back pad with shoulders under the shoulder pads, feet on the large footplate, squatting down with the knees bent about 90 degrees | the front thigh muscles (quadriceps) |
+| `hip-abduction-adduction` | 힙 어브덕션/어덕션 머신 | a hip abduction machine seen from the front, sitting upright against the backrest, outer thighs against the pads, pushing both knees out wide | only the outer side of the hips (gluteus medius) |
+| `hip-thrust-machine` | 힙 쓰러스트 머신 | a hip thrust machine seen from the side, upper back on the low pad, the roller pad across the hips, feet flat on the footplate, hips pushed up until the body is straight from shoulders to knees | the buttocks (glutes) |
+| `standing-hip-abduction` | 스탠딩 힙 어브덕션 머신 | a standing hip abduction machine seen from behind at a three-quarter angle, standing on the platform holding the top handles, one straight leg pushed out to the side against the outer pad | the buttock of the working leg (glutes) |
+| `preacher-curl` | 프리처 컬 머신 | a preacher curl machine seen from the side, sitting with the upper arms resting on the angled pad, curling the handles up toward the shoulders | the front of the upper arms (biceps) |
+| `calf-raise` | 카프 레이즈 머신 | a standing calf raise machine seen from the side, standing under the shoulder pads with the balls of the feet on the edge of the small footplate, legs straight, heels raised high onto tiptoes | the calf muscles on the back of the lower legs |
+| `ab-crunch` | 앱도미널 크런치 머신 | an abdominal crunch machine seen from the side, sitting with the ankles under the rollers, holding the handles beside the shoulders under the shoulder pads, upper body curled forward and down | the front of the belly (abs) |
+| `captains-chair-leg-raise` | 캡틴스 체어 레그레이즈 | a captain's chair leg raise seen from the side, back against the vertical back pad, forearms on the elbow pads gripping the handles, feet off the floor, knees raised up to hip height | the front of the belly (abs) |
+
 ---
 
 ## 고쳐 가는 법
