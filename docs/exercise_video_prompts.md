@@ -1,0 +1,131 @@
+# MAPSCLE 동작 영상 생성 프롬프트
+
+- 도구: Gemini 앱의 영상 만들기 (Veo). 네거티브 칸 없음 → 비움
+- 화면 칸: 상세 맨 위 **4:3 가로**. Veo는 16:9로 나오므로 아래 "변환"에서 4:3으로 자른다. 가운데에 사람과 기구가 다 들어오게 찍게 한다
+- 그림체: 온보딩·동작 그림과 같다. 얼굴 없는 밝은 회색 실루엣, 주황(#ff4d2e) 테두리, 무광 검정·회색 기구, 흰 배경, 주동근만 주황색
+- **가장 중요한 요령:** 이미 있는 동작 그림(`public/images/equipment/<ID>-illust.jpg` 또는 `<ID>.jpg`)을 **시작 이미지로 함께 올린다.** 그림체·기구 모양이 그림과 똑같이 이어져서, 상세 화면에서 영상이 끝나도 그림과 어긋나지 않는다
+- 저장: 받은 영상을 대화창에 올리고 어느 운동인지 알려 주면 변환해서 `public/videos/<ID>.mp4`로 넣고 `data/equipment.ts`의 `video`를 채운다
+
+---
+
+## 공통 틀 (영문, `{MOTION}` 자리에 운동별 한 줄)
+
+```
+Animate this illustration into a seamless looping fitness demonstration clip. Keep the exact same flat vector art style: a faceless light-gray human silhouette with a clean orange (#ff4d2e) outline, the target muscles filled solid orange, matte black and gray gym equipment, on a plain pure white background. {MOTION} Show exactly one slow, controlled repetition at a steady beginner-friendly tempo, and end in the same pose as the first frame so the clip loops smoothly. Locked-off static camera at a three-quarter side view, the whole body and equipment centered with white space on every side. No text, no logos, no other people, no camera movement, no background change, no sound.
+```
+
+### 한국어 대응
+이 그림을 끊김 없이 반복되는 운동 시범 영상으로 움직여 줘. 그림체는 그대로: 얼굴 없는 밝은 회색 실루엣에 주황 테두리, 주동근은 주황으로 채움, 무광 검정·회색 기구, 흰 배경. {동작} 입문자에게 맞는 느리고 일정한 속도로 정확히 한 번 반복하고, 첫 장면과 같은 자세로 끝나서 자연스럽게 반복되게. 카메라는 3/4 측면에 고정, 몸과 기구 전체가 가운데에 사방 여백과 함께. 글자·로고·다른 사람·카메라 움직임·배경 변화·소리 없음.
+
+| 칸 | 내용 |
+|---|---|
+| 피사체 | 동작 그림과 같은 실루엣과 기구 (시작 이미지로 고정) |
+| 동작 | 운동별 한 줄, 느린 1회 반복, 처음 자세로 끝남 |
+| 카메라 | 3/4 측면 고정, 가운데 배치 |
+| 조명·환경 | 평면 그림, 흰 배경 |
+| 스타일 | 평면 벡터 실루엣, 주황 테두리, 주동근 주황 |
+
+시작 이미지가 없는 운동은 첫 문장을 `Create a seamless looping fitness demonstration clip in a flat vector art style:`로 바꿔 쓴다.
+
+---
+
+## 운동별 한 줄 (`{MOTION}` 자리에 넣기)
+
+### 가슴
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `chest-press` | 체스트 프레스 머신 | Seated with the back flat on the pad, the figure pushes the chest-height handles straight forward until the arms are nearly straight, then slowly brings them back. |
+| `pec-deck` | 펙덱 플라이 머신 | Seated upright, the figure sweeps the two vertical handles together in front of the chest in a wide hugging arc, then slowly opens the arms back out. |
+| `flat-bench-press` | 플랫 벤치프레스 | Lying on a flat bench, the figure lowers the barbell to the middle of the chest, then presses it straight back up over the shoulders. |
+| `incline-bench-press` | 인클라인 벤치프레스 | Lying on an incline bench, the figure lowers the barbell to the upper chest, then presses it straight back up. |
+| `incline-dumbbell-press` | 인클라인 덤벨 프레스 | Lying on an incline bench, the figure lowers two dumbbells beside the upper chest, then presses them up until they nearly touch above the chest. |
+| `cable-crossover` | 케이블 크로스오버 | Standing between two cable towers with a slight forward lean, the figure pulls both shoulder-height handles together in front of the chest, then slowly lets them open back out. |
+| `decline-dumbbell-press` | 디클라인 덤벨 프레스 | Lying on a decline bench with the head lower than the hips, the figure lowers two dumbbells beside the lower chest, then presses them back up. |
+| `chest-dips` | 체스트 딥스 | Supporting the body on parallel bars with the torso leaning forward, the figure bends the elbows to lower the body, then pushes back up. |
+| `assisted-dip` | 어시스트 딥스 머신 | Kneeling on the assist pad and gripping the dip handles, the figure lowers the body by bending the elbows, then pushes back up to straight arms. |
+| `high-to-low-cable-fly` | 하이 투 로우 케이블 플라이 | Standing between two cable towers, the figure pulls both high handles down and together in front of the hips in a smooth arc, then slowly returns them up. |
+
+### 등
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `lat-pulldown` | 랫풀다운 머신 | Seated with the thighs under the pads, the figure pulls the wide overhead bar down to the upper chest, squeezing the shoulder blades, then slowly lets it rise. |
+| `seated-cable-row` | 시티드 케이블 로우 | Seated with the feet on the platform and the back upright, the figure rows the cable handle to the stomach, elbows close to the body, then slowly extends the arms. |
+| `dumbbell-row` | 원암 덤벨 로우 | With one knee and one hand on a flat bench and the back flat, the figure rows a dumbbell up to the hip with the free arm, then lowers it slowly. |
+| `t-bar-row` | 티바 로우 머신 | Standing on the platform with the chest on the pad, the figure rows the handles toward the chest, then slowly lowers them. |
+| `seated-row-machine` | 시티드 로우 머신 | Seated with the chest against the pad, the figure pulls the handles back toward the body, squeezing the shoulder blades, then slowly lets them forward. |
+| `assisted-pullup-dip` | 어시스트 풀업 머신 | Kneeling on the assist pad, the figure pulls the body up until the chin passes the handles, then lowers slowly to straight arms. |
+| `back-extension` | 백 익스텐션 벤치 | With the hips on the pad and the ankles locked under the rollers, the figure lowers the upper body forward, then raises it until the body forms a straight line. |
+| `dumbbell-shrug` | 덤벨 슈러그 | Standing tall with a dumbbell in each hand at the sides, the figure lifts the shoulders straight up toward the ears, holds briefly, then lowers them. |
+
+### 어깨
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `shoulder-press` | 숄더 프레스 머신 | Seated with the back on the pad, the figure presses the shoulder-height handles straight overhead, then slowly lowers them back to the shoulders. |
+| `lateral-raise` | 레터럴 레이즈 머신 | Seated with the arms against the side pads, the figure raises the elbows out to shoulder height, then slowly lowers them. |
+| `reverse-pec-deck-fly` | 리버스 펙덱 플라이 머신 | Seated facing the pad, the figure sweeps the handles backward in a wide arc until the arms are in line with the shoulders, then slowly returns them. |
+| `dumbbell-shoulder-press` | 덤벨 숄더 프레스 | Seated on an upright bench, the figure presses two dumbbells from shoulder height straight overhead, then lowers them back to the shoulders. |
+| `dumbbell-side-lateral-raise` | 덤벨 사이드 레터럴 레이즈 | Standing tall, the figure raises two dumbbells out to the sides up to shoulder height with slightly bent elbows, then slowly lowers them. |
+| `dumbbell-front-raise` | 덤벨 프론트 레이즈 | Standing tall, the figure raises two dumbbells straight forward to shoulder height, then slowly lowers them to the thighs. |
+| `face-pull` | 페이스 풀 | Standing facing a cable tower, the figure pulls the rope from head height toward the face, spreading the hands apart beside the ears, then slowly extends the arms. |
+| `barbell-overhead-press` | 바벨 오버헤드 프레스 | Standing tall, the figure presses the barbell from the front of the shoulders straight overhead, then lowers it back to the shoulders. |
+| `behind-neck-press` | 바벨 비하인드 넥 프레스 | Seated upright, the figure presses the barbell from behind the neck straight overhead, then slowly lowers it behind the head. |
+| `arnold-press` | 아놀드 프레스 | Seated, the figure starts with dumbbells in front of the shoulders, palms facing the body, and presses them overhead while rotating the palms forward, then reverses the motion. |
+| `cable-lateral-raise` | 케이블 레터럴 레이즈 | Standing sideways to a low cable pulley, the figure raises the handle across the body and out to shoulder height, then slowly lowers it. |
+| `dumbbell-rear-delt-raise` | 덤벨 리어 델트 레이즈 | Bent forward at the hips with a flat back, the figure raises two dumbbells out to the sides, then slowly lowers them. |
+
+### 하체
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `leg-press` | 레그 프레스 | Seated in the leg press, the figure bends the knees to lower the footplate toward the chest, then pushes it back until the legs are nearly straight. |
+| `leg-extension` | 레그 익스텐션 | Seated with the ankles behind the roller pad, the figure straightens the knees to lift the pad, then slowly lowers it. |
+| `leg-curl` | 레그 컬 | Seated with the lower legs on the roller pad, the figure bends the knees to pull the pad down and back, then slowly lets it return. |
+| `smith-machine` | 스미스 머신 스쿼트 | Standing under the smith machine bar resting on the upper back, the figure squats down with the chest up until the thighs are about parallel, then stands back up. |
+| `hack-squat` | 핵 스쿼트 머신 | Standing on the angled platform with the back against the pad, the figure bends the knees to squat down until the thighs are about parallel, then pushes back up. |
+| `dumbbell-squat` | 덤벨 스쿼트 (고블릿) | Standing and holding one dumbbell vertically at the chest, the figure squats down with the chest up until the thighs are about parallel, then stands back up. |
+| `dumbbell-romanian-deadlift` | 덤벨 루마니안 데드리프트 | Standing with a dumbbell in each hand, the figure pushes the hips back and lowers the dumbbells along the legs to mid-shin with a flat back, then stands back up. |
+| `hip-abduction-adduction` | 힙 어브덕션/어덕션 머신 | Seated in the machine with the knees against the pads, the figure presses the knees outward apart, then slowly brings them back together. |
+| `hip-thrust-machine` | 힙 쓰러스트 머신 | With the upper back on the pad and the belt across the hips, the figure drives the hips up until the body is straight from knees to shoulders, then lowers slowly. |
+| `standing-hip-abduction` | 스탠딩 힙 어브덕션 머신 | Standing sideways in the machine, the figure lifts one straight leg out to the side against the pad, then slowly lowers it. |
+| `calf-raise` | 카프 레이즈 머신 | Standing with the balls of the feet on the platform edge and shoulders under the pads, the figure rises high onto the toes, then slowly lowers the heels. |
+
+### 팔
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `preacher-curl` | 프리처 컬 머신 | Seated with the upper arms on the angled pad, the figure curls the handle up toward the shoulders, then slowly lowers it until the arms are nearly straight. |
+| `dumbbell-curl` | 덤벨 컬 | Standing tall with the elbows at the sides, the figure curls two dumbbells up toward the shoulders, palms up, then slowly lowers them. |
+| `hammer-curl` | 해머 컬 | Standing tall with the palms facing each other, the figure curls two dumbbells up toward the shoulders, then slowly lowers them. |
+| `cable-curl` | 케이블 컬 | Standing facing a low cable pulley, the figure curls the straight bar up toward the chest with the elbows fixed at the sides, then slowly lowers it. |
+| `cable-pushdown` | 케이블 푸시다운 | Standing facing a high cable pulley with the elbows at the sides, the figure pushes the bar down until the arms are straight, then lets it rise to chest height. |
+| `dumbbell-overhead-extension` | 덤벨 오버헤드 익스텐션 | Seated, holding one dumbbell overhead with both hands, the figure lowers it behind the head by bending the elbows, then extends the arms back up. |
+
+### 복근
+| ID | 운동 | 넣을 문장 |
+|---|---|---|
+| `ab-crunch` | 앱도미널 크런치 머신 | Seated with the chest against the pads, the figure curls the upper body forward and down by rounding the spine, then slowly returns upright. |
+| `captains-chair-leg-raise` | 캡틴스 체어 레그레이즈 | Supported on the forearm pads with the back against the backrest, the figure raises the bent knees up toward the chest, then slowly lowers them. |
+| `cable-crunch` | 케이블 크런치 | Kneeling below a high cable pulley holding the rope beside the head, the figure crunches the elbows down toward the knees, then slowly rises back up. |
+
+---
+
+## 변환 (Veo 영상 → 앱용 MP4)
+
+Veo 영상은 16:9, 8초, 소리 포함이라 그대로 쓰면 용량이 크다. 아래 명령으로 **4:3으로 가운데 자르기 · 앞 5초만 · 소리 빼기 · 가로 720px · 1MB 안팎**으로 바꾼다. 처음 한 번 `winget install ffmpeg`로 ffmpeg를 설치한다.
+
+```powershell
+ffmpeg -i veo.mp4 -t 5 -an -vf "crop=ih*4/3:ih,scale=720:-2:flags=lanczos,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart public/videos/<ID>.mp4
+```
+
+- 반복이 끊겨 보이면 `-t 5`를 4~6 사이에서 바꿔 첫 장면과 비슷한 자세에서 끝나게 한다
+- 1MB가 넘으면 `-crf 28`로 올린다 (숫자가 클수록 작고 흐려진다)
+
+## 데이터에 넣기
+
+```ts
+video: {
+  src: "/videos/leg-press.mp4",
+  alt: "레그 프레스에 앉은 실루엣이 발판을 가슴 쪽으로 내렸다가 다리를 펴며 밀어내는 영상",
+},
+```
+
+- `alt`는 영상에서 보이는 동작을 한 문장으로 쓴다
+- 첫 장(포스터)은 동작 그림을 자동으로 쓰므로 `poster`는 비워 둔다

@@ -7,7 +7,6 @@ import EquipmentGallery from "@/components/EquipmentGallery";
 import FavoriteButton from "@/components/FavoriteButton";
 import PageHeader from "@/components/PageHeader";
 import PhotoCredit from "@/components/PhotoCredit";
-import PosturePhoto from "@/components/PosturePhoto";
 import DetailTabs from "./DetailTabs";
 import {
   equipmentList,
@@ -60,8 +59,7 @@ async function EquipmentDetail({
 
   const steps = (
     <section aria-label="운동 자세">
-      {equipment.posturePhoto && <PosturePhoto photo={equipment.posturePhoto} />}
-      <ol className="mt-3 space-y-3">
+      <ol className="space-y-3">
         {equipment.steps.map((step, i) => (
           <li key={i} className="flex gap-3">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-black italic text-on-accent">
@@ -164,7 +162,9 @@ async function EquipmentDetail({
           <span className="text-sm text-night-sub">
             {equipment.nameEn} · {equipmentTypeName(equipment.type)}
           </span>
-          {!equipment.illustration && !equipment.equipmentPhoto && <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>}
+          {!equipment.video && !equipment.illustration && !equipment.equipmentPhoto && (
+            <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>
+          )}
         </figcaption>
         {equipment.equipmentPhoto?.credit && (
           <div className="[&_a]:text-night-sub [&_figcaption]:text-night-sub">
