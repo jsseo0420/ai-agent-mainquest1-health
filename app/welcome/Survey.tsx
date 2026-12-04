@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useEffectEvent, useState } from "react";
 import GymEquipmentPicker from "@/components/GymEquipmentPicker";
+import HoldButton from "@/components/HoldButton";
 import { equipmentList } from "@/data/equipment";
 import type { Sex } from "@/lib/routine/types";
 import { bodyTypes, LIMITS, saveMe, useMe, type BodyType, type Experience, type Me, type MePatch } from "@/lib/storage/me";
@@ -613,13 +614,13 @@ function Done({
         <p className="mt-3 text-center text-xs text-night-sub">내 정보와 헬스장은 언제든 바꿀 수 있어요.</p>
       </main>
       <footer className="mx-auto w-full max-w-xl shrink-0 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
-        <button
-          type="button"
-          onClick={onFinish}
-          className="flex h-14 w-full items-center justify-center rounded-full bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover"
-        >
-          시작할게요!
-        </button>
+        <HoldButton
+          onComplete={onFinish}
+          idleLabel="시작할게요!"
+          holdingLabel="조금만 더…"
+          doneLabel="시작해요!"
+          hint="길게 눌러 주세요"
+        />
       </footer>
     </>
   );
