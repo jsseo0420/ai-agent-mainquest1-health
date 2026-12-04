@@ -7,6 +7,7 @@ import Logo from "@/components/Logo";
 import { equipmentList } from "@/data/equipment";
 import { SPLASH_DONE_EVENT } from "@/components/Splash";
 import { markOnboarded } from "@/lib/storage/onboarding";
+import Survey from "./Survey";
 
 const slides = [
   {
@@ -36,6 +37,10 @@ export default function Onboarding() {
   const [pos, setPos] = useState(0);
   // 등장 애니메이션 시작 여부. 시작 화면(스플래시)이 떠 있으면 사라진 뒤에 시작한다.
   const [ready, setReady] = useState(false);
+  // 소개 3장(intro) 다음에 질문(survey)이 이어진다.
+  const [phase, setPhase] = useState<"intro" | "survey">("intro");
+  // 질문에서 뒤로 오면 소개 마지막 장부터 보여준다.
+  const [introStart, setIntroStart] = useState(0);
   const index = Math.round(pos);
   const last = index === slides.length - 1;
 
@@ -50,6 +55,11 @@ export default function Onboarding() {
     return () => window.removeEventListener(SPLASH_DONE_EVENT, start);
   }, []);
 
+  useEffect(() => {
+    const track = trackRef.current;
+    if (phase === "intro" && track && introStart > 0) track.scrollLeft = introStart * track.clientWidth;
+  }, [phase, introStart]);
+
   function goTo(i: number) {
     const track = trackRef.current;
     if (!track) return;
@@ -59,6 +69,20 @@ export default function Onboarding() {
   function finish() {
     markOnboarded();
     router.replace("/");
+  }
+
+  if (phase === "survey") {
+    return (
+      <div className="fixed inset-0 z-30 flex flex-col bg-night text-white">
+        <Survey
+          onBack={() => {
+            setIntroStart(slides.length - 1);
+            setPhase("intro");
+          }}
+          onFinish={finish}
+        />
+      </div>
+    );
   }
 
   return (
@@ -147,10 +171,10 @@ export default function Onboarding() {
         </div>
         <button
           type="button"
-          onClick={() => (last ? finish() : goTo(index + 1))}
+          onClick={() => (last ? setPhase("survey") : goTo(index + 1))}
           className="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover"
         >
-          {last ? "시작하기" : "다음"}
+          {last ? "내 루틴 맞추기" : "다음"}
           <ArrowIcon />
         </button>
       </footer>

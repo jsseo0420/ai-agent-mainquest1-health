@@ -8,6 +8,7 @@ import LogSheet, { today } from "@/components/LogSheet";
 import { equipmentTypeName } from "@/data/equipment";
 import { isMuscleGroupId, muscleGroups, type MuscleGroupId } from "@/data/muscles";
 import { useFavorites } from "@/lib/storage/favorites";
+import { gymEquipmentIds, useMe } from "@/lib/storage/me";
 import { useWorkoutLogs } from "@/lib/storage/logs";
 import { updateTodayPrefs, useTodayPrefs, type TodayPrefs } from "@/lib/storage/today-prefs";
 import {
@@ -36,10 +37,14 @@ export default function TodayRoutine() {
 
   const { logs, loading: logsLoading } = useWorkoutLogs();
   const { favorites, loading: favLoading } = useFavorites();
+  const { me, loading: meLoading } = useMe();
+  const gymIds = gymEquipmentIds(me);
+  // 내 헬스장을 정했으면 기본으로 그 기구만 쓴다. 끄면 도감 전체에서 고른다.
+  const [onlyGym, setOnlyGym] = useState(true);
   // 루틴을 짤 때 쓴 기록·즐겨찾기를 고정해 둔다. 운동을 완료하고 기록을 저장해도
   // 루틴이 다시 짜여 목록이 바뀌지 않게 하고, "다시 만들기"를 누를 때만 최신 값으로 바꾼다.
   const [snapshot, setSnapshot] = useState<{ logs: typeof logs; favoriteIds: string[] } | null>(null);
-  const ready = !logsLoading && !favLoading;
+  const ready = !logsLoading && !favLoading && !meLoading;
   if (ready && !snapshot) setSnapshot({ logs, favoriteIds: favorites.map((f) => f.equipmentId) });
   const prefs = useTodayPrefs();
   // 바꾼 운동: 자리(index) → 새 운동. 조건이 바뀌면 비운다.
@@ -58,6 +63,8 @@ export default function TodayRoutine() {
     favoriteIds: snapshot?.favoriteIds ?? [],
     seed,
     today: date,
+    allowedIds: gymIds && onlyGym ? [...gymIds] : undefined,
+    beginner: me.experience === "beginner",
   };
   const routine = generateToday(input);
   const items = routine.items.map((item, i) => swaps[i] ?? item);
@@ -86,7 +93,9 @@ export default function TodayRoutine() {
     const skip = [...(skipped[index] ?? []), current.equipment.id];
     const next = swapCandidate(input, items, index, skip);
     if (!next) {
-      setSwapNotice(`${current.equipment.nameKo} 대신 넣을 같은 부위 운동이 도감에 더 없어요.`);
+      setSwapNotice(
+        `${current.equipment.nameKo} 대신 넣을 같은 부위 운동이 ${gymIds && onlyGym ? "내 헬스장에" : "도감에"} 더 없어요.`,
+      );
       return;
     }
     setSwapNotice(null);
@@ -137,6 +146,30 @@ export default function TodayRoutine() {
           onChange={(minutes) => updatePrefs({ minutes })}
         />
 
+        {me.gym && (
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-night-2 py-1 pl-3 pr-1">
+            <p className="min-w-0 truncate text-sm">
+              <span className="text-night-sub">내 헬스장 </span>
+              <span className="font-bold">{me.gym.name}</span>
+            </p>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={onlyGym}
+              onClick={() => {
+                setOnlyGym((v) => !v);
+                resetEdits();
+              }}
+              className="flex h-11 shrink-0 items-center gap-2 px-2 text-sm font-bold"
+            >
+              있는 기구만
+              <span aria-hidden className={`relative h-6 w-10 rounded-full transition-colors ${onlyGym ? "bg-accent" : "bg-night-line"}`}>
+                <span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-[left] ${onlyGym ? "left-5" : "left-1"}`} />
+              </span>
+            </button>
+          </div>
+        )}
+
         <p className="mt-4 text-sm text-night-sub">
           운동 {items.length}개 · 세트마다 {items[0]?.reps ?? "-"}회 · {routine.rest}
         </p>
@@ -144,7 +177,7 @@ export default function TodayRoutine() {
 
       {routine.short.length > 0 && (
         <p className="mt-4 rounded-lg bg-accent-bg px-3 py-2 text-sm text-accent-strong">
-          도감에 {routine.short.join("·")} 운동이 아직 적어요.{" "}
+          {gymIds && onlyGym ? "내 헬스장에" : "도감에"} {routine.short.join("·")} 운동이 아직 적어요.{" "}
           {routine.items.some((i) => i.secondary)
             ? "그 부위를 보조로 쓰는 운동도 함께 넣었어요."
             : "있는 운동으로 채웠어요."}

@@ -52,6 +52,10 @@ export type TodayInput = {
   favoriteIds: string[];
   seed: number;
   today: string; // YYYY-MM-DD
+  // 내 헬스장에 있는 기구 id. 주면 이 기구로만 고른다 (온보딩·내 헬스장에서 정함)
+  allowedIds?: string[];
+  // 바벨 운동이 처음이면 자세가 잡히는 머신을 조금 더 앞에 둔다
+  beginner?: boolean;
 };
 
 // 작고 빠른 seed 난수 (mulberry32). 같은 seed면 같은 순서가 나와 새로고침해도 루틴이 바뀌지 않는다.
@@ -92,13 +96,16 @@ function candidatesFor(group: MuscleGroupId, input: TodayInput, rand: () => numb
       else if (ago >= 7) s += 1.5; // 오래 안 한 운동을 다시 넣는다
     }
     if (secondary) s -= 5;
+    if (input.beginner && e.type === "machine") s += 1;
     // 근육 키우기는 여러 근육을 함께 쓰는 운동(큰 운동)을 조금 더 앞에 둔다
     if (input.goal === "muscle") s += (e.primaryMuscles.length + e.secondaryMuscles.length) * 0.2;
     return { s, last };
   };
 
+  const allowed = input.allowedIds ? new Set(input.allowedIds) : null;
   const list: Candidate[] = [];
   for (const e of equipmentList) {
+    if (allowed && !allowed.has(e.id)) continue;
     const primary = primaryGroups(e).has(group);
     const secondary = !primary && secondaryGroups(e).has(group);
     if (!primary && !secondary) continue;

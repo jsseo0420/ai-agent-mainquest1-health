@@ -5,6 +5,7 @@ import { useState } from "react";
 import { deleteAccount, requestPasswordReset, signIn, signOut, signUp, useAuth } from "@/lib/auth";
 import { useFavorites } from "@/lib/storage/favorites";
 import { useWorkoutLogs } from "@/lib/storage/logs";
+import { useMe } from "@/lib/storage/me";
 import { updateNickname, useNickname } from "@/lib/storage/profile";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -274,6 +275,8 @@ function Benefits() {
 type Mode = "signIn" | "signUp" | "reset";
 
 function AuthForm() {
+  // 온보딩에서 정한 닉네임을 가입 폼에 미리 채운다.
+  const { me } = useMe();
   const [mode, setMode] = useState<Mode>("signIn");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -391,6 +394,7 @@ function AuthForm() {
               type="text"
               autoComplete="nickname"
               maxLength={20}
+              defaultValue={me.nickname}
               className={inputClass}
             />
           </div>

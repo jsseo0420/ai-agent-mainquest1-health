@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useMe } from "@/lib/storage/me";
 import EquipmentImage from "@/components/EquipmentImage";
 import { getEquipmentById } from "@/data/equipment";
 import { consistencyWarnings, fatRange, muscleRatioMin } from "@/lib/routine/assess";
@@ -53,6 +54,14 @@ export default function RoutineRecommender() {
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // 온보딩에서 답한 몸무게·성별을 처음 한 번 기본값으로 채운다. 결과지 사진을 읽으면 읽은 값으로 바뀐다.
+  const { me, loading: meLoading } = useMe();
+  const [prefilled, setPrefilled] = useState(false);
+  if (!prefilled && !meLoading) {
+    setPrefilled(true);
+    if (me.sex && !sex) setSex(me.sex);
+    if (me.weightKg && !inputs.weight_kg) setInputs({ ...inputs, weight_kg: String(me.weightKg) });
+  }
 
   // 루틴의 기구 상세나 "+ 기록"에서 돌아오면 같은 탭에 보관한 마지막 루틴을 다시 보여준다.
   useEffect(() => {
