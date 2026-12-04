@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import EquipmentTile from "@/components/EquipmentTile";
+import PhotoSearch from "@/components/PhotoSearch";
 import { SearchIcon } from "@/components/SearchForm";
 import {
   equipmentList,
@@ -58,8 +59,9 @@ export default function EquipmentBrowser() {
               syncUrl(e.target.value, group);
             }}
             placeholder="기구 이름 검색"
-            className="h-12 w-full rounded-lg border border-night-line bg-night-2 pl-11 pr-4 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
+            className="h-12 w-full rounded-lg border border-night-line bg-night-2 pl-11 pr-14 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
           />
+          <PhotoSearch />
         </div>
         <div
           role="group"
