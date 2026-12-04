@@ -23,6 +23,9 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <li>
           <b>결과지로 루틴 추천을 쓸 때:</b> 올린 체성분 결과지 사진과 그 수치(체중, 골격근량, 체지방 등), 성별
         </li>
+        <li>
+          <b>사진으로 기구 찾기를 쓸 때:</b> 찍거나 고른 기구 사진. 사진에 사람이나 주변이 함께 찍힐 수 있어요
+        </li>
       </ul>
     ),
   },
@@ -36,6 +39,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
           오늘의 루틴을 내 헬스장 기구와 운동 경험에 맞춰 짜고, 결과지 루틴 입력칸에 몸무게·성별을 미리 채우기
         </li>
         <li>결과지 수치를 읽고 도감 운동으로 루틴을 추천하기</li>
+        <li>기구 사진을 보고 도감에서 맞는 운동을 찾기</li>
       </ul>
     ),
   },
@@ -56,6 +60,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <b>결과지 사진과 수치:</b> 사진은 수치를 읽기 위해, 수치와 성별은 루틴을 만들기 위해 Google Gemini API로
           보내요. MAPSCLE은 사진과 수치를 저장하지 않고, 추천이 끝나면 버려요.
         </li>
+        <li>
+          <b>기구 사진:</b> 어떤 기구인지 알아보기 위해 브라우저에서 크기를 줄인 뒤 Google Gemini API로 보내요. MAPSCLE은
+          사진을 저장하지 않고, 결과를 보여 준 뒤 버려요.
+        </li>
       </ul>
     ),
   },
@@ -67,11 +75,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <b>Supabase:</b> 로그인과 데이터 저장
         </li>
         <li>
-          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천
+          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천, 기구 사진으로 운동 찾기
           <ul className="mt-1 list-[circle] space-y-1 pl-5">
             <li>
-              <b>보내는 정보:</b> 결과지 사진(사진으로 올릴 때만), 체성분 수치, 성별. 이메일·닉네임 같은 계정 정보와 운동
-              기록은 보내지 않아요.
+              <b>보내는 정보:</b> 결과지 사진(사진으로 올릴 때만), 체성분 수치, 성별, 기구 사진(사진으로 기구 찾기를 쓸
+              때만). 이메일·닉네임 같은 계정 정보와 운동 기록은 보내지 않아요.
             </li>
             <li>
               <b>Google의 처리:</b> 현재 Gemini API 무료 등급을 쓰고 있어요. Google 약관에 따라 보낸 내용이 Google 서비스
@@ -81,7 +89,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
             <li>
               <b>줄이는 방법:</b> &quot;수치 직접 입력하기&quot;를 쓰면 사진은 보내지 않아요. 다만 루틴을 만들려면 수치와
               성별은 보내야 해요. 원하지 않으면 결과지로 루틴 추천을 쓰지 마시고, 대신 &quot;오늘의 루틴&quot;을
-              쓰세요(AI를 쓰지 않아요).
+              쓰세요(AI를 쓰지 않아요). 기구 사진은 사람 얼굴이 나오지 않게 찍고, 원하지 않으면 이름 검색을 쓰세요.
             </li>
             <li>
               자세한 내용:{" "}
@@ -137,7 +145,7 @@ export default function PrivacyPage() {
           </section>
         ))}
       </div>
-      <p className="mt-8 text-xs text-sub">시행일: 2026년 12월 5일 (이전: 2026년 12월 4일)</p>
+      <p className="mt-8 text-xs text-sub">시행일: 2026년 12월 6일 (이전: 2026년 12월 5일)</p>
     </main>
   );
 }
