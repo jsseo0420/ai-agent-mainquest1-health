@@ -20,7 +20,7 @@ description: 헬스도감에 운동 기구를 추가하거나 기존 기구의 �
   steps: [ /* 3~5단계 */ ],
   cautions: [ /* 2~3개 */ ],
   tips: [ /* 1~2개 */ ],
-  // equipmentPhoto, posturePhoto: 사진이 있을 때만 (3번 참고)
+  // illustration, equipmentPhoto, posturePhoto: 그림·사진이 있을 때만 (3번 참고)
 }
 ```
 
@@ -39,10 +39,15 @@ description: 헬스도감에 운동 기구를 추가하거나 기존 기구의 �
 ## 3. 사진 (선택)
 
 - 사진은 사용자가 직접 제공한 파일을 쓴다. 인터넷에서 임의로 찾아 넣지 않는다
-- 파일 위치: 기구 사진 `public/images/equipment/<slug>.jpg`, 운동 자세 사진 `public/images/posture/<slug>.jpg`
-- 데이터: `equipmentPhoto` / `posturePhoto`에 `{ src: "/images/...", alt: "사진 설명" }`를 넣는다. `alt`는 사진에 보이는 내용을 한 문장으로 쓴다
+- 그림·사진은 세 가지다
+  - `illustration`: 동작 그림. 온보딩 그림체 실루엣으로 운동하는 모습을 그리고 주동근만 주황색으로 칠한다. 목록 썸네일과 상세 첫 장에 쓴다. 모든 운동에 넣는 것이 목표다
+  - `equipmentPhoto`: 기구 사진. 헬스장에서 기구를 알아보는 용도로 상세 둘째 장에 쓴다. 덤벨·바벨·케이블 타워처럼 여러 운동이 같은 기구를 쓰면 비워 둔다
+  - `posturePhoto`: 단계별 자세 그림. 자세 탭 위에 쓴다
+- 파일 위치: 동작 그림·기구 사진 `public/images/equipment/<slug>.jpg` (이미 기구 사진이 `<slug>.jpg`에 있는 운동에 동작 그림을 더할 때는 `<slug>-illust.jpg`로 이름을 나눈다), 운동 자세 사진 `public/images/posture/<slug>.jpg`
+- 이미 있는 그림을 바꿀 때는 `next/image` 캐시 때문에 `<slug>-v2.jpg`처럼 새 이름으로 넣는다
+- 데이터: 각 칸에 `{ src: "/images/...", alt: "사진 설명" }`를 넣는다. `alt`는 사진에 보이는 내용을 한 문장으로 쓴다
 - 외부 무료 이미지를 쓰게 되면 라이선스를 확인하고 `credit`에 작가, 사이트, 원본 URL을 적는다. 직접 찍은 사진은 `credit`을 비운다
-- 사진이 없으면 비워 둔다. 기구 사진은 주동근을 강조한 인체 그림으로 대신 보여주고, 자세 사진은 표시하지 않는다
+- 없으면 비워 둔다. 동작 그림과 기구 사진이 둘 다 없으면 주동근을 강조한 인체 그림으로 대신 보여주고, 자세 사진은 표시하지 않는다
 - 너무 큰 파일(수 MB)은 가로 1200px 정도로 줄여 달라고 안내한다. 화면에서는 `next/image`가 크기를 최적화한다
 
 ## 4. 확인

@@ -37,7 +37,12 @@ export type Equipment = {
   nameKo: string;
   nameEn: string;
   type: EquipmentType;
-  // 기구 사진. 없으면 화면에서 주동근을 강조한 인체 그림으로 대신 보여준다.
+  // 동작 그림. 온보딩 그림체 실루엣(주동근만 주황색)으로 운동하는 모습을 그린다.
+  // 목록 썸네일과 상세 첫 장에 쓴다.
+  illustration?: Photo;
+  // 기구 사진. 헬스장에서 기구를 알아보는 용도로, 상세에서 동작 그림 다음 장에 보여준다.
+  // 덤벨·바벨·케이블 타워처럼 여러 운동이 같은 기구를 쓰면 비워 둔다.
+  // 둘 다 없으면 화면에서 주동근을 강조한 인체 그림으로 대신 보여준다.
   equipmentPhoto?: Photo;
   // 운동하는 모습 사진. 운동 자세 설명 위에 보여준다.
   posturePhoto?: Photo;
@@ -175,7 +180,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "인클라인 덤벨 프레스",
     nameEn: "Incline Dumbbell Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/incline-dumbbell-press.jpg",
       alt: "비스듬히 세운 벤치에 기대 누운 실루엣이 덤벨 두 개를 가슴 위로 밀어 올리고, 윗가슴이 주황색으로 강조된 그림",
     },
@@ -203,7 +208,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 크로스오버",
     nameEn: "Cable Crossover",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/cable-crossover-v2.jpg",
       alt: "양쪽 케이블 기둥 사이에 선 실루엣이 어깨 높이 도르래의 손잡이를 가슴 앞으로 모으고, 가슴이 주황색으로 강조된 그림",
     },
@@ -229,7 +234,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "디클라인 덤벨 프레스",
     nameEn: "Decline Dumbbell Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/decline-dumbbell-press.jpg",
       alt: "머리 쪽이 낮게 기울어진 벤치에 누운 실루엣이 발목을 롤러에 걸고 덤벨 두 개를 가슴 위로 밀어 올리며, 아랫가슴이 주황색으로 강조된 그림",
     },
@@ -257,7 +262,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "체스트 딥스",
     nameEn: "Chest Dips",
     type: "bodyweight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/chest-dips.jpg",
       alt: "평행봉을 잡은 실루엣이 상체를 앞으로 기울이고 무릎을 굽혀 몸을 내린 자세이며, 아랫가슴이 주황색으로 강조된 그림",
     },
@@ -284,7 +289,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "하이 투 로우 케이블 플라이",
     nameEn: "High-to-Low Cable Fly",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/high-to-low-cable-fly.jpg",
       alt: "양쪽 케이블 기둥 사이에 선 실루엣이 높은 도르래에서 내려온 손잡이를 몸 앞 아래쪽으로 모으고, 아랫가슴이 주황색으로 강조된 그림",
     },
@@ -362,7 +367,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "원암 덤벨 로우",
     nameEn: "One-Arm Dumbbell Row",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-row.jpg",
       alt: "평평한 벤치에 한쪽 무릎과 손을 올린 실루엣이 덤벨 하나를 엉덩이 옆으로 당기고, 겨드랑이 아래 등 옆쪽 광배근이 주황색으로 강조된 그림",
     },
@@ -493,7 +498,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 슈러그",
     nameEn: "Dumbbell Shrug",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-shrug.jpg",
       alt: "선 자세의 실루엣이 양손에 덤벨을 들고 어깨를 끌어올리고, 목과 어깨 사이 승모근이 주황색으로 강조된 그림",
     },
@@ -599,7 +604,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 숄더 프레스",
     nameEn: "Dumbbell Shoulder Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-shoulder-press.jpg",
       alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 머리 위로 밀어 올리고, 어깨 근육이 주황색으로 강조된 그림",
     },
@@ -626,7 +631,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 사이드 레터럴 레이즈",
     nameEn: "Dumbbell Side Lateral Raise",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-side-lateral-raise.jpg",
       alt: "선 자세의 실루엣이 덤벨을 든 양팔을 옆으로 어깨 높이까지 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
     },
@@ -653,7 +658,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 프론트 레이즈",
     nameEn: "Dumbbell Front Raise",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-front-raise.jpg",
       alt: "선 자세의 실루엣이 덤벨을 든 양팔을 앞으로 어깨 높이까지 들어 올리고, 어깨 앞쪽이 주황색으로 강조된 그림",
     },
@@ -679,7 +684,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "페이스 풀",
     nameEn: "Cable Face Pull",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/face-pull-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 얼굴 높이 도르래의 로프를 팔꿈치를 높이 벌린 채 얼굴 쪽으로 당기고, 어깨 뒤쪽이 주황색으로 강조된 그림",
     },
@@ -705,7 +710,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 오버헤드 프레스",
     nameEn: "Barbell Overhead Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/barbell-overhead-press.jpg",
       alt: "선 자세의 실루엣이 바벨을 머리 위로 똑바로 밀어 올리고, 어깨 위쪽 근육이 주황색으로 강조된 그림",
     },
@@ -732,7 +737,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 비하인드 넥 프레스",
     nameEn: "Barbell Behind-the-Neck Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/behind-neck-press.jpg",
       alt: "평벤치에 앉은 실루엣을 뒤에서 본 모습으로, 바벨을 목 뒤에 두고 넓게 잡았으며 어깨 근육이 주황색으로 강조된 그림",
     },
@@ -759,7 +764,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "아놀드 프레스",
     nameEn: "Arnold Press",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/arnold-press.jpg",
       alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 손등이 앞을 보게 턱 앞에 든 시작 자세이고, 어깨 근육이 주황색으로 강조된 그림",
     },
@@ -785,7 +790,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 레터럴 레이즈",
     nameEn: "Cable Lateral Raise",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/cable-lateral-raise.jpg",
       alt: "케이블 기둥 옆에 선 실루엣이 맨 아래 도르래에서 몸 앞을 지나온 손잡이를 한 팔로 옆으로 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
     },
@@ -811,7 +816,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 리어 델트 레이즈",
     nameEn: "Dumbbell Rear Delt Raise",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-rear-delt-raise.jpg",
       alt: "상체를 깊이 숙인 실루엣이 덤벨을 든 양팔을 옆으로 벌려 들고, 어깨 뒤쪽이 주황색으로 강조된 그림",
     },
@@ -972,7 +977,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 스쿼트 (고블릿)",
     nameEn: "Dumbbell Goblet Squat",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-squat.jpg",
       alt: "실루엣이 덤벨 하나를 가슴 앞에 세워 두 손으로 쥐고 허벅지가 바닥과 평행하게 앉았으며, 허벅지 앞쪽과 엉덩이가 주황색으로 강조된 그림",
     },
@@ -999,7 +1004,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 루마니안 데드리프트",
     nameEn: "Dumbbell Romanian Deadlift",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-romanian-deadlift.jpg",
       alt: "실루엣이 무릎을 살짝 굽히고 엉덩이를 뒤로 뺀 채 상체를 숙여 덤벨 두 개를 다리 앞으로 내리고, 엉덩이와 허벅지 뒤쪽이 주황색으로 강조된 그림",
     },
@@ -1130,7 +1135,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 컬",
     nameEn: "Dumbbell Curl",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-curl.jpg",
       alt: "선 자세의 실루엣이 팔꿈치를 옆구리에 붙인 채 덤벨 두 개를 손바닥이 위를 보게 들어 올리고, 이두근이 주황색으로 강조된 그림",
     },
@@ -1156,7 +1161,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "해머 컬",
     nameEn: "Hammer Curl",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/hammer-curl.jpg",
       alt: "선 자세의 실루엣이 덤벨 두 개를 망치처럼 세로로 쥐고 어깨 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
     },
@@ -1182,7 +1187,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 컬",
     nameEn: "Cable Curl",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/cable-curl-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 맨 아래 도르래에 연결된 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 가슴 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
     },
@@ -1208,7 +1213,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 푸시다운",
     nameEn: "Cable Triceps Pushdown",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/cable-pushdown-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 맨 위 도르래에서 내려온 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 허벅지 앞까지 밀어 내리고, 삼두근이 주황색으로 강조된 그림",
     },
@@ -1234,7 +1239,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 오버헤드 익스텐션",
     nameEn: "Dumbbell Overhead Triceps Extension",
     type: "free-weight",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/dumbbell-overhead-extension.jpg",
       alt: "벤치에 앉은 실루엣을 뒤에서 본 모습으로, 덤벨 하나를 두 손으로 머리 뒤에서 쥐고 팔꿈치를 위로 세웠으며 위팔 뒤쪽 삼두근이 주황색으로 강조된 그림",
     },
@@ -1339,7 +1344,7 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 크런치",
     nameEn: "Cable Crunch",
     type: "machine",
-    equipmentPhoto: {
+    illustration: {
       src: "/images/equipment/cable-crunch-v2.jpg",
       alt: "케이블 기둥을 마주 보고 매트에 무릎 꿇은 실루엣이 맨 위 도르래의 로프를 잡고 등을 둥글게 말아 숙이며, 복근이 주황색으로 강조된 그림",
     },
