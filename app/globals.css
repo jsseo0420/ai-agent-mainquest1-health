@@ -35,6 +35,18 @@
   }
 }
 
+/* 온보딩 질문이 바뀔 때 아래에서 살짝 올라오며 나타난다 */
+@keyframes survey-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes scan-line {
   from {
     top: 4%;

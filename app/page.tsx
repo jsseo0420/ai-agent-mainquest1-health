@@ -2,6 +2,7 @@ import Link from "next/link";
 import BodyMap from "@/components/BodyMap";
 import Logo from "@/components/Logo";
 import SearchForm from "@/components/SearchForm";
+import { Greeting, MyGymLink } from "./HomeMe";
 import TodayRoutinePicker from "./TodayRoutinePicker";
 
 export default function Home() {
@@ -12,7 +13,7 @@ export default function Home() {
       </header>
 
       <section className="pt-4">
-        <p className="text-xs font-bold italic text-accent">헬스 입문자를 위한 기구·근육 지도</p>
+        <Greeting />
         <h1 className="mt-1 text-2xl font-black italic leading-tight tracking-tight">
           기구 앞에서 <span className="text-accent">망설이지 마.</span>
         </h1>
@@ -24,6 +25,10 @@ export default function Home() {
 
       <div className="mt-4">
         <TodayRoutinePicker />
+      </div>
+
+      <div className="mt-2.5">
+        <MyGymLink />
       </div>
 
       <h2 className="mt-8 text-sm font-bold text-night-sub">찾아보기</h2>
