@@ -4,11 +4,16 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Equipment } from "@/data/equipment";
 import EquipmentImage from "./EquipmentImage";
+import EquipmentVideo from "./EquipmentVideo";
 
-const slideNames = { illustration: "동작 그림", photo: "기구 사진" } as const;
+const slideNames = { video: "동작 영상", illustration: "동작 그림", photo: "기구 사진" } as const;
 
-// 기구 상세 맨 위 그림. 첫 장은 동작 그림(실루엣), 옆으로 넘기면 기구 사진이 나온다.
-// 한 장만 있으면 넘기기 없이 그 그림만, 둘 다 없으면 인체 그림을 보여준다.
+type Slide =
+  | { kind: "video"; video: NonNullable<Equipment["video"]> }
+  | { kind: "illustration" | "photo"; photo: NonNullable<Equipment["equipmentPhoto"]> };
+
+// 기구 상세 맨 위. 첫 장은 동작 영상(없으면 동작 그림을 대신), 옆으로 넘기면 기구 사진이 나온다.
+// 한 장만 있으면 넘기기 없이 그 장만, 아무것도 없으면 인체 그림을 보여준다.
 export default function EquipmentGallery({
   equipment,
   className = "",
@@ -19,15 +24,30 @@ export default function EquipmentGallery({
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
-  const slides = (
-    [
-      ["illustration", equipment.illustration],
-      ["photo", equipment.equipmentPhoto],
-    ] as const
-  ).flatMap(([kind, photo]) => (photo ? [{ kind, photo }] : []));
+  const slides: Slide[] = [];
+  if (equipment.video) slides.push({ kind: "video", video: equipment.video });
+  else if (equipment.illustration) slides.push({ kind: "illustration", photo: equipment.illustration });
+  if (equipment.equipmentPhoto) slides.push({ kind: "photo", photo: equipment.equipmentPhoto });
 
-  if (slides.length < 2) {
+  function content(s: Slide, i: number) {
+    if (s.kind === "video") return <EquipmentVideo video={s.video} fallbackPoster={equipment.illustration?.src} />;
+    return (
+      <Image
+        src={s.photo.src}
+        alt={s.photo.alt}
+        fill
+        sizes="(max-width: 640px) 100vw, 640px"
+        priority={i === 0}
+        className="object-contain"
+      />
+    );
+  }
+
+  if (slides.length === 0) {
     return <EquipmentImage equipment={equipment} className={className} priority />;
+  }
+  if (slides.length === 1) {
+    return <div className={`relative overflow-hidden bg-white ${className}`}>{content(slides[0], 0)}</div>;
   }
 
   function go(i: number) {
@@ -54,14 +74,7 @@ export default function EquipmentGallery({
               aria-label={`${slideNames[s.kind]} (${i + 1}/${slides.length})`}
               className="relative h-full w-full shrink-0 snap-center"
             >
-              <Image
-                src={s.photo.src}
-                alt={s.photo.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 640px"
-                priority={i === 0}
-                className="object-contain"
-              />
+              {content(s, i)}
             </div>
           ))}
         </div>

@@ -6,6 +6,15 @@ export type ImageCredit = {
   url: string;
 };
 
+// 동작 영상: public/videos/<slug>.mp4 (소리 없음, 3~5초 반복, 4:3, 1MB 안팎)
+export type Video = {
+  src: string;
+  // 화면에 읽어 줄 설명 (예: "레그 프레스에서 발판을 밀어 무릎을 펴는 실루엣 영상")
+  alt: string;
+  // 재생 전·동작 줄이기 설정일 때 보여줄 첫 장. 비우면 동작 그림을 쓴다
+  poster?: string;
+};
+
 export type Photo = {
   // public/ 아래 경로. 예: "/images/equipment/chest-press.jpg"
   src: string;
@@ -44,8 +53,8 @@ export type Equipment = {
   // 덤벨·바벨·케이블 타워처럼 여러 운동이 같은 기구를 쓰면 비워 둔다.
   // 둘 다 없으면 화면에서 주동근을 강조한 인체 그림으로 대신 보여준다.
   equipmentPhoto?: Photo;
-  // 운동하는 모습 사진. 운동 자세 설명 위에 보여준다.
-  posturePhoto?: Photo;
+  // 동작 영상. 상세 맨 위 첫 장에서 소리 없이 반복 재생한다. 없으면 동작 그림을 대신 보여준다.
+  video?: Video;
   primaryMuscles: MuscleId[];
   secondaryMuscles: MuscleId[];
   steps: string[];
@@ -71,10 +80,6 @@ export const equipmentList: Equipment[] = [
     equipmentPhoto: {
       src: "/images/equipment/chest-press.jpg",
       alt: "등받이와 앞으로 미는 손잡이가 달린 체스트 프레스 머신",
-    },
-    posturePhoto: {
-      src: "/images/posture/chest-press.jpg",
-      alt: "체스트 프레스 4단계: 시트 높이 맞추기, 등 붙이기, 손잡이 밀기, 천천히 되돌아오기",
     },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt", "triceps"],
@@ -106,10 +111,6 @@ export const equipmentList: Equipment[] = [
       src: "/images/equipment/pec-deck.jpg",
       alt: "양옆에 팔을 모으는 손잡이가 달린 펙덱 플라이 머신",
     },
-    posturePhoto: {
-      src: "/images/posture/pec-deck.jpg",
-      alt: "펙덱 플라이 4단계: 시트 맞추기, 손잡이 잡기, 양팔을 몸 앞으로 모으기, 천천히 벌리기",
-    },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt"],
     steps: [
@@ -139,10 +140,6 @@ export const equipmentList: Equipment[] = [
     equipmentPhoto: {
       src: "/images/equipment/flat-bench-press.jpg",
       alt: "바벨이 거치대에 걸린 플랫 벤치프레스 벤치",
-    },
-    posturePhoto: {
-      src: "/images/posture/flat-bench-press.jpg",
-      alt: "벤치프레스 5단계: 바 아래 눕기, 바 잡기, 랙에서 들기, 명치까지 내리기, 밀어 올리기",
     },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt", "triceps"],
