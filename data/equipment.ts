@@ -204,15 +204,15 @@ export const equipmentList: Equipment[] = [
     nameEn: "Cable Crossover",
     type: "machine",
     equipmentPhoto: {
-      src: "/images/equipment/cable-crossover.jpg",
-      alt: "양쪽 무게 추 기둥이 위쪽 프레임으로 이어지고 도르래마다 손잡이가 달린 케이블 크로스오버",
+      src: "/images/equipment/cable-crossover-v2.jpg",
+      alt: "양쪽 케이블 기둥 사이에 선 실루엣이 어깨 높이 도르래의 손잡이를 가슴 앞으로 모으고, 가슴이 주황색으로 강조된 그림",
     },
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt", "triceps"],
     steps: [
-      "양쪽 도르래를 어깨보다 높게 맞추고 손잡이를 잡는다.",
+      "양쪽 도르래를 어깨 높이에 맞추고 손잡이를 잡는다.",
       "한 발을 앞으로 내딛고 상체를 살짝 숙인다.",
-      "팔꿈치를 살짝 굽힌 채 양손을 몸 앞 아래쪽으로 모은다.",
+      "팔꿈치를 살짝 굽힌 채 양팔을 앞으로 감싸듯 모아 두 손을 가슴 앞에서 맞댄다.",
       "가슴이 늘어나는 느낌이 들 때까지 천천히 되돌아간다.",
     ],
     tips: [
@@ -680,8 +680,8 @@ export const equipmentList: Equipment[] = [
     nameEn: "Cable Face Pull",
     type: "machine",
     equipmentPhoto: {
-      src: "/images/equipment/face-pull.jpg",
-      alt: "얼굴 높이 도르래에 끝이 매듭진 로프 손잡이가 걸린 케이블 타워",
+      src: "/images/equipment/face-pull-v2.jpg",
+      alt: "케이블 기둥을 마주 선 실루엣이 얼굴 높이 도르래의 로프를 팔꿈치를 높이 벌린 채 얼굴 쪽으로 당기고, 어깨 뒤쪽이 주황색으로 강조된 그림",
     },
     primaryMuscles: ["rear-delt"],
     secondaryMuscles: ["traps"],
@@ -1183,8 +1183,8 @@ export const equipmentList: Equipment[] = [
     nameEn: "Cable Curl",
     type: "machine",
     equipmentPhoto: {
-      src: "/images/equipment/cable-curl.jpg",
-      alt: "무게 추 기둥 맨 아래 도르래에 짧은 일자 바가 연결되어 바닥에 놓인 케이블 타워",
+      src: "/images/equipment/cable-curl-v2.jpg",
+      alt: "케이블 기둥을 마주 선 실루엣이 맨 아래 도르래에 연결된 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 가슴 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
     },
     primaryMuscles: ["biceps"],
     secondaryMuscles: [],
@@ -1209,8 +1209,8 @@ export const equipmentList: Equipment[] = [
     nameEn: "Cable Triceps Pushdown",
     type: "machine",
     equipmentPhoto: {
-      src: "/images/equipment/cable-pushdown.jpg",
-      alt: "무게 추 기둥 맨 위 도르래에서 내려온 케이블 끝에 짧은 일자 바가 가슴 높이로 매달린 케이블 타워",
+      src: "/images/equipment/cable-pushdown-v2.jpg",
+      alt: "케이블 기둥을 마주 선 실루엣이 맨 위 도르래에서 내려온 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 허벅지 앞까지 밀어 내리고, 삼두근이 주황색으로 강조된 그림",
     },
     primaryMuscles: ["triceps"],
     secondaryMuscles: [],
@@ -1340,8 +1340,8 @@ export const equipmentList: Equipment[] = [
     nameEn: "Cable Crunch",
     type: "machine",
     equipmentPhoto: {
-      src: "/images/equipment/cable-crunch.jpg",
-      alt: "무게 추 기둥 맨 위 도르래에 로프 손잡이가 매달리고 앞쪽 바닥에 운동 매트가 깔린 케이블 타워",
+      src: "/images/equipment/cable-crunch-v2.jpg",
+      alt: "케이블 기둥을 마주 보고 매트에 무릎 꿇은 실루엣이 맨 위 도르래의 로프를 잡고 등을 둥글게 말아 숙이며, 복근이 주황색으로 강조된 그림",
     },
     primaryMuscles: ["abs"],
     secondaryMuscles: [],

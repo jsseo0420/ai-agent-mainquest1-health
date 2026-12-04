@@ -143,6 +143,18 @@ Flat vector illustration of {EXERCISE}. The person is a simple faceless human si
 - 디클라인은 첨부한 인클라인 그림을 따라 계속 머리가 높게 나왔다. 새 채팅에서 첨부 없이 "IMPORTANT: this is NOT an incline press. The HEAD must be the LOWEST point"를 맨 앞에 두고, 벤치를 미끄럼틀에 비유하니 맞게 나왔다.
 - 아랫가슴은 처음에 가슴 전체나 옆구리가 칠해지기 쉽다. 색만 고칠 때 "the lower half of the chest … the upper chest stays light gray"처럼 칠하지 않을 곳까지 적는다.
 
+### 케이블 타워 운동 (2026-12-04, 기구 사진에서 바꿈)
+
+케이블 타워 사진은 손잡이만 달라 서로 구분이 안 돼서, 케이블 운동도 모두 실루엣으로 바꾼다. 기둥은 `cable-lateral-raise` 그림과 같은 단순한 짙은 회색 기둥으로 그린다.
+
+| ID | 운동 | 넣을 문장 (`{EXERCISE}`) | 강조할 근육 (`{MUSCLES}`) |
+|---|---|---|---|
+| `face-pull` | 페이스 풀 | a cable face pull seen from the side, standing facing a cable tower with the pulley at face height, pulling a rope attachment toward the face with both hands, elbows raised high and out to the sides at shoulder height, rope ends beside the ears | the back of the shoulder caps (rear deltoids) |
+| `cable-curl` | 케이블 컬 | a standing cable curl seen from the side, facing a cable tower with the pulley at the lowest position, elbows tucked at the sides, curling a short straight bar up to the chest with palms facing up | the front of the upper arms (biceps) |
+| `cable-pushdown` | 케이블 푸시다운 | a cable triceps pushdown seen from the side, facing a cable tower with the pulley at the highest position, elbows tucked at the sides, pushing a short straight bar down until the arms are straight in front of the thighs | the back of the upper arms (triceps) |
+| `cable-crunch` | 케이블 크런치 | a kneeling cable crunch seen from the side, kneeling on a small mat facing a cable tower with the pulley at the highest position, holding a rope beside the head, back rounded and elbows brought down toward the knees | the front of the belly (abs) |
+| `cable-crossover` | 케이블 크로스오버 | a cable crossover seen from the front, standing between two cable towers with pulleys at shoulder height, both arms swept forward and hands brought together in front of the chest with elbows slightly bent | the chest muscles |
+
 ---
 
 ## 고쳐 가는 법
