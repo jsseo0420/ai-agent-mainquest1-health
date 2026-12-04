@@ -45,7 +45,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
           회원 탈퇴할 때까지 보관해요.
         </li>
         <li>
-          <b>결과지 사진:</b> 수치를 읽기 위해 Google Gemini API로 보내고, MAPSCLE은 사진과 수치를 저장하지 않아요.
+          <b>결과지 사진과 수치:</b> 사진은 수치를 읽기 위해, 수치와 성별은 루틴을 만들기 위해 Google Gemini API로
+          보내요. MAPSCLE은 사진과 수치를 저장하지 않고, 추천이 끝나면 버려요.
         </li>
       </ul>
     ),
@@ -58,9 +59,34 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <b>Supabase:</b> 로그인과 데이터 저장
         </li>
         <li>
-          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천. 현재 무료 등급을 쓰고 있어, Google 약관에 따라
-          보낸 내용이 Google 서비스 개선에 쓰일 수 있어요. 원하지 않으면 사진 대신 &quot;수치 직접 입력하기&quot;를
-          쓰세요.
+          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천
+          <ul className="mt-1 list-[circle] space-y-1 pl-5">
+            <li>
+              <b>보내는 정보:</b> 결과지 사진(사진으로 올릴 때만), 체성분 수치, 성별. 이메일·닉네임 같은 계정 정보와 운동
+              기록은 보내지 않아요.
+            </li>
+            <li>
+              <b>Google의 처리:</b> 현재 Gemini API 무료 등급을 쓰고 있어요. Google 약관에 따라 보낸 내용이 Google 서비스
+              개선과 머신러닝 기술 개발에 쓰일 수 있고, 사람 검토자가 읽을 수도 있어요. Google은 검토 전에 계정·API
+              키와의 연결을 끊는다고 밝히고 있어요.
+            </li>
+            <li>
+              <b>줄이는 방법:</b> &quot;수치 직접 입력하기&quot;를 쓰면 사진은 보내지 않아요. 다만 루틴을 만들려면 수치와
+              성별은 보내야 해요. 원하지 않으면 결과지로 루틴 추천을 쓰지 마시고, 대신 &quot;오늘의 루틴&quot;을
+              쓰세요(AI를 쓰지 않아요).
+            </li>
+            <li>
+              자세한 내용:{" "}
+              <a
+                href="https://aistudio.google.com/docs/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-accent-strong underline"
+              >
+                Gemini API 추가 서비스 약관
+              </a>
+            </li>
+          </ul>
         </li>
         <li>
           <b>Vercel:</b> 웹사이트 운영(접속 기록 등 일반적인 서버 로그)
@@ -102,7 +128,7 @@ export default function PrivacyPage() {
           </section>
         ))}
       </div>
-      <p className="mt-8 text-xs text-sub">시행일: 2026년 11월 25일</p>
+      <p className="mt-8 text-xs text-sub">시행일: 2026년 12월 4일 (이전: 2026년 11월 25일)</p>
     </main>
   );
 }
