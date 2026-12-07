@@ -1417,6 +1417,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "앱도미널 크런치 머신",
     nameEn: "Abdominal Crunch Machine",
     type: "machine",
+    illustration: {
+      src: "/images/equipment/ab-crunch-illust.jpg",
+      alt: "앱도미널 크런치 머신에 등을 기대고 앉은 실루엣이 발목을 앞쪽 롤러에 걸고 머리 양옆의 손잡이를 잡은 채 상체를 앞으로 둥글게 말며, 배 앞쪽 복근이 주황색으로 강조된 그림",
+    },
     equipmentPhoto: {
       src: "/images/equipment/ab-crunch.jpg",
       alt: "등받이 의자 위로 어깨 패드와 손잡이가 달린 레버가 있고, 아래에 발목 롤러와 옆에 무게 추 기둥이 있는 앱도미널 크런치 머신",
