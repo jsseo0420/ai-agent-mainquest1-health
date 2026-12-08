@@ -754,6 +754,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레터럴 레이즈 머신",
     nameEn: "Lateral Raise Machine",
     type: "machine",
+    video: {
+      src: "/videos/lateral-raise.mp4",
+      alt: "레터럴 레이즈 머신에 앉은 실루엣이 어깨 높이로 벌린 팔을 몸 옆에 붙을 때까지 내렸다가 다시 어깨 높이까지 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/lateral-raise-illust.jpg",
       alt: "레터럴 레이즈 머신에 앉은 실루엣을 정면에서 본 모습으로, 팔을 양옆 패드에 대고 어깨 높이까지 들어 올리며, 어깨 바깥쪽이 주황색으로 강조된 그림",
@@ -784,9 +788,13 @@ export const equipmentList: Equipment[] = [
     nameKo: "리버스 펙덱 플라이 머신",
     nameEn: "Reverse Pec Deck Fly Machine",
     type: "machine",
+    video: {
+      src: "/videos/reverse-pec-deck-fly.mp4",
+      alt: "리버스 펙덱 머신에 가슴 패드를 마주 보고 앉은 실루엣을 뒤에서 본 모습으로, 손잡이를 몸 앞으로 모았다가 양팔을 옆으로 넓게 벌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/reverse-pec-deck-fly-illust.jpg",
-      alt: "리버스 펙덱 머신에 가슴 패드를 마주 보고 앉은 실루엣을 뒤에서 본 모습으로, 양팔을 옆으로 넓게 벌려 손잡이를 당기며, 어깨 뒤쪽이 주황색으로 강조된 그림",
+      alt: "리버스 펙덱 머신에 가슴 패드를 마주 보고 앉은 실루엣을 뒤에서 본 모습으로, 손등이 위로 오게 가로 손잡이를 잡고 양팔을 옆으로 넓게 벌리며, 어깨 뒤쪽이 주황색으로 강조된 그림",
     },
     equipmentPhoto: {
       src: "/images/equipment/reverse-pec-deck-fly.jpg",
@@ -814,6 +822,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 숄더 프레스",
     nameEn: "Dumbbell Shoulder Press",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-shoulder-press.mp4",
+      alt: "등받이를 세운 벤치에 앉은 실루엣이 머리 위로 든 덤벨 두 개를 어깨 높이까지 내렸다가 다시 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-shoulder-press.jpg",
       alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 머리 위로 밀어 올리고, 어깨 근육이 주황색으로 강조된 그림",
@@ -841,6 +853,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 사이드 레터럴 레이즈",
     nameEn: "Dumbbell Side Lateral Raise",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-side-lateral-raise.mp4",
+      alt: "양손에 덤벨을 든 실루엣이 어깨 높이로 벌린 팔을 몸 옆까지 내렸다가 다시 어깨 높이까지 옆으로 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-side-lateral-raise.jpg",
       alt: "선 자세의 실루엣이 덤벨을 든 양팔을 옆으로 어깨 높이까지 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
