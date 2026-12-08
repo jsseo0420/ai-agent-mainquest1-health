@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import AuthSync from "@/components/AuthSync";
 import { NavTracker } from "@/components/BackLink";
 import BottomNav from "@/components/BottomNav";
+import ChatFab from "@/components/ChatFab";
 import FavoritesPopup from "@/components/FavoritesPopup";
 import Splash from "@/components/Splash";
 import "./globals.css";
@@ -33,6 +34,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
       <body className="min-h-full">
         <Splash />
         <div className="mx-auto min-h-full max-w-xl px-4 pb-24">{children}</div>
+        <ChatFab />
         <BottomNav />
         {/* 홈에서 연 화면(오늘의 루틴·기구로 찾기 등)을 띄우는 팝업 자리. app/@modal 참고 */}
         {modal}

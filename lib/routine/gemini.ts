@@ -5,6 +5,7 @@ import { ApiError, GoogleGenAI } from "@google/genai";
 // 바쁘거나(429·503) 응답이 늦으면 가벼운 모델로 한 번 넘어간다.
 const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite";
+const GEMINI_MODELS = PRIMARY_MODEL === FALLBACK_MODEL ? [PRIMARY_MODEL] : [PRIMARY_MODEL, FALLBACK_MODEL];
 const TIMEOUT_MS = 25_000;
 
 export class RoutineError extends Error {
@@ -18,17 +19,24 @@ export class RoutineError extends Error {
 
 let client: GoogleGenAI | null = null;
 
-function getClient(): GoogleGenAI {
+/** 키가 없으면 null. 운동 질문 챗봇(lib/chat)도 이 클라이언트와 isBusy를 같이 쓴다 */
+export function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new RoutineError("추천 기능이 아직 설정되지 않았어요. 관리자에게 알려 주세요.", 503);
+  if (!apiKey) return null;
   client ??= new GoogleGenAI({ apiKey });
   return client;
+}
+
+function getClient(): GoogleGenAI {
+  const ai = getGeminiClient();
+  if (!ai) throw new RoutineError("추천 기능이 아직 설정되지 않았어요. 관리자에게 알려 주세요.", 503);
+  return ai;
 }
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
 // 혼잡(429·503), 시간 초과(504, 또는 우리 쪽 timeout으로 끊긴 요청)면 다른 모델로 다시 해 볼 만하다.
-function isBusy(e: unknown): boolean {
+export function isBusy(e: unknown): boolean {
   if (e instanceof ApiError) return [429, 500, 503, 504].includes(e.status);
   const name = (e as { name?: unknown } | null)?.name;
   return name === "AbortError" || name === "TimeoutError";
@@ -36,8 +44,7 @@ function isBusy(e: unknown): boolean {
 
 export async function generateJson<T>(parts: Part[], schema: object): Promise<{ data: T; model: string }> {
   const ai = getClient();
-  const models = PRIMARY_MODEL === FALLBACK_MODEL ? [PRIMARY_MODEL] : [PRIMARY_MODEL, FALLBACK_MODEL];
-  for (const model of models) {
+  for (const model of GEMINI_MODELS) {
     try {
       const res = await ai.models.generateContent({
         model,

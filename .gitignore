@@ -44,3 +44,6 @@ next-env.d.ts
 # 개인 복습 노트 (GitHub에 올리지 않음)
 /study-notes.html
 /docs/study-notes.md
+
+# 챗봇 평가 스크립트의 질문 벡터 캐시
+/.cache

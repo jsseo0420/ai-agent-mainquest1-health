@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "chat:embed": "node --env-file=.env.local --import tsx scripts/chat-embed.ts",
+    "chat:eval": "node --env-file=.env.local --import tsx scripts/chat-eval.ts"
   },
   "dependencies": {
     "@google/genai": "2.32.0",
@@ -24,6 +26,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
