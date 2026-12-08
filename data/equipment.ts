@@ -498,9 +498,13 @@ export const equipmentList: Equipment[] = [
     nameKo: "티바 로우 머신",
     nameEn: "T-Bar Row Machine",
     type: "machine",
+    video: {
+      src: "/videos/t-bar-row.mp4",
+      alt: "티바 로우 머신 가슴 패드에 기댄 실루엣이 레버 손잡이를 팔꿈치를 뒤로 보내며 가슴 쪽으로 당겼다가 팔을 쭉 펴며 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/t-bar-row-illust.jpg",
-      alt: "티바 로우 머신 발판에 서서 비스듬한 가슴 패드에 몸을 기댄 실루엣이 원판이 걸린 레버의 손잡이를 가슴 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
+      alt: "티바 로우 머신 발판에 서서 비스듬한 가슴 패드에 몸을 기댄 실루엣이 팔을 아래로 뻗어 원판 가까이 레버에 달린 손잡이를 잡고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
     },
     equipmentPhoto: {
       src: "/images/equipment/t-bar-row.jpg",
@@ -529,6 +533,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 로우 머신",
     nameEn: "Seated Row Machine",
     type: "machine",
+    video: {
+      src: "/videos/seated-row-machine.mp4",
+      alt: "시티드 로우 머신에 상체를 세우고 앉은 실루엣이 몸 쪽으로 당긴 손잡이를 앞으로 밀어 팔을 뻗었다가 팔꿈치를 뒤로 보내며 다시 당기는 영상",
+    },
     illustration: {
       src: "/images/equipment/seated-row-machine-illust.jpg",
       alt: "시티드 로우 머신에 상체를 세우고 앉은 실루엣이 레버에 달린 손잡이를 몸 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
@@ -562,6 +570,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "어시스트 풀업 머신",
     nameEn: "Assisted Pull-up Machine",
     type: "machine",
+    video: {
+      src: "/videos/assisted-pullup.mp4",
+      alt: "어시스트 머신 무릎 패드에 무릎을 올린 실루엣을 뒤에서 본 모습으로, 위쪽 손잡이를 넓게 잡고 몸을 끌어올렸다가 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/assisted-pullup-illust.jpg",
       alt: "어시스트 머신의 무릎 패드에 무릎을 올린 실루엣을 뒤에서 본 모습으로, 위쪽 손잡이를 넓게 잡고 몸을 끌어올리며, 등 양옆 광배근이 주황색으로 강조된 그림",
@@ -593,6 +605,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "백 익스텐션 벤치",
     nameEn: "Back Extension Bench",
     type: "bodyweight",
+    video: {
+      src: "/videos/back-extension.mp4",
+      alt: "백 익스텐션 벤치에 엉덩이를 걸치고 팔짱을 낀 실루엣이 상체를 천천히 내렸다가 몸이 일직선이 될 때까지 다시 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/back-extension-illust.jpg",
       alt: "45도 백 익스텐션 벤치에 골반을 걸치고 발목을 고정한 실루엣이 팔짱을 낀 채 머리부터 발끝까지 일직선으로 몸을 세우고, 허리 척추기립근이 주황색으로 강조된 그림",
@@ -623,6 +639,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 슈러그",
     nameEn: "Dumbbell Shrug",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-shrug.mp4",
+      alt: "양손에 덤벨을 들고 선 실루엣이 팔을 편 채 어깨만 귀 쪽으로 들어 올렸다가 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-shrug.jpg",
       alt: "선 자세의 실루엣이 양손에 덤벨을 들고 어깨를 끌어올리고, 목과 어깨 사이 승모근이 주황색으로 강조된 그림",
@@ -651,6 +671,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "숄더 프레스 머신",
     nameEn: "Shoulder Press Machine",
     type: "machine",
+    video: {
+      src: "/videos/shoulder-press.mp4",
+      alt: "숄더 프레스 머신에 등을 붙이고 앉은 실루엣이 머리 위로 뻗은 손잡이를 내렸다가 다시 팔을 쭉 펴며 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/shoulder-press-illust.jpg",
       alt: "숄더 프레스 머신에 등을 붙이고 앉은 실루엣이 어깨 높이의 손잡이를 머리 위로 밀어 올리고, 어깨가 주황색으로 강조된 그림",

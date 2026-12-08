@@ -52,13 +52,22 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 | `lat-pulldown` | 랫풀다운 머신 | Seated with the thighs under the pads, the figure pulls the wide overhead bar down to the upper chest, squeezing the shoulder blades, then slowly lets it rise. |
 | `seated-cable-row` | 시티드 케이블 로우 | Seated with the feet on the platform and the back upright, the figure rows the cable handle to the stomach, elbows close to the body, then slowly extends the arms. |
 | `dumbbell-row` | 원암 덤벨 로우 | With one knee and one hand on a flat bench and the back flat, the figure rows a dumbbell up to the hip with the free arm, then lowers it slowly. |
-| `t-bar-row` | 티바 로우 머신 | Standing on the platform with the chest on the pad, the figure rows the handles toward the chest, then slowly lowers them. |
+| `t-bar-row` | 티바 로우 머신 | Keeping the chest on the pad and the legs still, the figure slowly rows the grips straight up toward the lower chest by bending the elbows and driving them back close to the body, so the whole lever swings up around the lower-left hinge and the weight plates rise, then slowly lowers them until both arms are fully straight. (아래 메모의 기구 문장을 함께 넣는다) |
 | `seated-row-machine` | 시티드 로우 머신 | Seated with the chest against the pad, the figure pulls the handles back toward the body, squeezing the shoulder blades, then slowly lets them forward. |
 | `assisted-pullup-dip` | 어시스트 풀업 머신 | Kneeling on the assist pad, the figure pulls the body up until the chin passes the handles, then lowers slowly to straight arms. |
 | `back-extension` | 백 익스텐션 벤치 | With the hips on the pad and the ankles locked under the rollers, the figure lowers the upper body forward, then raises it until the body forms a straight line. |
 | `dumbbell-shrug` | 덤벨 슈러그 | Standing tall with a dumbbell in each hand at the sides, the figure lifts the shoulders straight up toward the ears, holds briefly, then lowers them. |
 
+- 티바 로우 (2026-12-08): 첫 영상은 레버 가운데에 선 손잡이 기둥이 레버에서 떨어지고, 레버가 경첩을 축으로 돌지 않았다. 그림부터 다시 그렸다. 경첩은 왼쪽 아래, 원판은 오른쪽 끝, 원판 바로 앞 레버 위에 손잡이 틀과 좌우 곧은 손잡이 한 쌍을 두고, 팔을 아래로 뻗은 자세로 그렸다. Gemini 이미지는 고칠수록 구조가 바뀌어서 GPT로 그렸고, 실제 기구 사진을 두 번째로 첨부하니 맞게 나왔다. 영상에는 다음 기구 문장을 더했다: `The machine is one rigid lever: the lever bar, the handle frame, the grips, and the weight plates are welded together as a single solid piece that rotates only around the round hinge at the lower left next to the footplate. They never bend, separate, slide, or change shape. The A-shaped chest pad support, the chest pad, the floor frame, and the footplate are fixed and never move.`
+
+- 시티드 로우 머신 (2026-12-08): 티바 로우의 "한 덩어리 레버, 축 하나" 문장을 넣어 기존 그림으로 받았다. 앞 2.5초는 손잡이 틀이 레버에서 떨어져 버리고, 2.9~6.7초(당긴 자세 → 뻗기 → 당기기)를 썼다. 이 그림은 레버 축이 손잡이 옆 높이에 있어 손잡이가 앞뒤로 움직이기 어려운 구조라, 팔이 끝까지 펴지지는 않는다.
+- 어시스트 풀업 (2026-12-08): 세 번 받아도 몸이 조금만 오르내렸다. 시작 그림이 팔꿈치를 반쯤 굽힌 중간 자세라 Veo가 그 근처에서만 움직이는 것 같다. 몸이 오르는 거리를 적거나 초 단위 시간표를 줘도 나아지지 않았다. 시간표 프롬프트에서 그림체 문장을 줄였더니 배경이 회색이 되고 실루엣이 짙어졌다. 그림체 문장은 줄이지 않는다. 세 번째 영상의 3.46~8.96초를 그대로 썼다(`assisted-pullup.mp4`). 다시 할 때는 팔을 다 편 매달린 자세로 시작 그림을 새로 그린다.
+- 백 익스텐션 벤치 (2026-12-08): 첫 영상의 0.71~6.63초를 썼다(`back-extension.mp4`). 다리와 상체가 거의 일직선인 채로 내려갔다 올라오는데, 사용자가 맞는 자세라고 확인했다.
+- 덤벨 슈러그 (2026-12-08): "어깨를 귀 쪽으로 들어 올린다"만 쓰니 팔을 옆으로 들고 귀 옆까지 올리는 다른 운동이 나왔다. 팔·손·덤벨이 모든 장면에서 허벅지 옆에 붙어 있고, 덤벨은 허벅지를 따라 몇 센티미터만 오른다고 적고, 두 번 반복하게 하니 맞게 나왔다. 둘째 반복(4.13~9.63초)을 썼다.
+
 ### 어깨
+
+- 숄더 프레스 머신 (2026-12-08): 손잡이가 머리 위까지만 내려와 가동범위가 짧았고, 화면 전체가 좌우로 조금씩 흘렀다. 두 번째 반복(2.9~5.9초)을 쓰고 끝 0.4초를 첫 장면에 겹쳤다. 겹치는 동안 팔이 잠깐 두 겹으로 보인다.
 | ID | 운동 | 넣을 문장 |
 |---|---|---|
 | `shoulder-press` | 숄더 프레스 머신 | Seated with the back on the pad, the figure presses the shoulder-height handles straight overhead, then slowly lowers them back to the shoulders. |
