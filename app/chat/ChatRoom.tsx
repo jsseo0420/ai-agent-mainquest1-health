@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getEquipment } from "@/data/equipment";
 import { useAuth } from "@/lib/auth";
@@ -9,11 +9,15 @@ import { splitCitations } from "@/lib/chat/citations";
 import { askChat } from "@/lib/chat/client";
 import { EXAMPLE_QUESTIONS, questionsAbout } from "@/lib/chat/refusal";
 import { MAX_QUESTION, type Source } from "@/lib/chat/types";
+import ChatConsent from "./ChatConsent";
 import {
+  agreeChat,
   clearChat,
+  hasChatConsent,
   readChatMessages,
   sendChatFeedback,
   spendQuestion,
+  useChatConsent,
   useChatMessages,
   useQuestionsLeft,
   writeChatMessages,
@@ -26,7 +30,11 @@ function updateAnswer(id: string, change: (m: Answer) => Answer) {
   writeChatMessages(readChatMessages().map((m) => (m.id === id && m.role === "assistant" ? change(m) : m)));
 }
 
-export default function ChatRoom() {
+// inModal: 앱 안에서 연 반투명 전체 팝업(components/ChatModal) 안. 입력창을 팝업 맨 아래에 붙인다.
+// 아니면 주소로 바로 연 전체 화면이라 입력창을 하단 메뉴 바로 위에 고정한다.
+export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
+  const router = useRouter();
+  const consent = useChatConsent();
   const about = getEquipment(useSearchParams().get("about") ?? "");
   const messages = useChatMessages();
   const left = useQuestionsLeft();
@@ -57,7 +65,8 @@ export default function ChatRoom() {
 
   async function ask(raw: string) {
     const question = raw.trim().slice(0, MAX_QUESTION);
-    if (!question || busy) return;
+    // 동의 전에는 질문을 보내지 않는다 (동의 창이 떠 있다)
+    if (!question || busy || !hasChatConsent()) return;
     if (!spendQuestion()) {
       setNotice("오늘은 여기까지 물어볼 수 있어요. 내일 다시 만나요!");
       return;
@@ -100,7 +109,9 @@ export default function ChatRoom() {
   const starters = about ? questionsAbout(about.nameKo) : EXAMPLE_QUESTIONS;
 
   return (
-    <div className="pb-36">
+    <div className={inModal ? "flex min-h-full flex-col" : "pb-36"}>
+      {/* 동의하지 않으면 챗봇을 닫는다: 팝업이면 열기 전 화면으로, 전체 화면이면 홈으로 */}
+      {consent === "none" && <ChatConsent onAgree={agreeChat} onDecline={() => (inModal ? router.back() : router.push("/"))} />}
       {messages.length === 0 ? (
         <section className="pt-6">
           <div className="rounded-2xl bg-night p-5 text-white">
@@ -124,7 +135,7 @@ export default function ChatRoom() {
                 <button
                   type="button"
                   onClick={() => ask(q)}
-                  className="flex min-h-11 w-full items-center rounded-2xl border border-line px-4 py-2 text-left hover:bg-surface"
+                  className="flex min-h-11 w-full items-center rounded-2xl border border-line bg-white/70 px-4 py-2 text-left hover:bg-surface"
                 >
                   {q}
                 </button>
@@ -161,7 +172,7 @@ export default function ChatRoom() {
               <p className="text-xs text-sub">{about.nameKo.replace(/\s*\(.*\)/, "")}도 물어볼까요?</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {starters.map((q) => (
-                  <button key={q} type="button" onClick={() => ask(q)} className="h-11 rounded-full border border-line px-4 text-sm hover:bg-surface">
+                  <button key={q} type="button" onClick={() => ask(q)} className="h-11 rounded-full border border-line bg-white/70 px-4 text-sm hover:bg-surface">
                     {q}
                   </button>
                 ))}
@@ -170,11 +181,17 @@ export default function ChatRoom() {
           )}
         </section>
       )}
-      {/* 맨 아래로 내릴 때 고정 입력창·하단 메뉴에 가리지 않게 여백을 둔다 */}
-      <div ref={bottomRef} className="scroll-mb-40" />
+      {/* 맨 아래로 내릴 때 입력창(과 하단 메뉴)에 가리지 않게 여백을 둔다 */}
+      <div ref={bottomRef} className={inModal ? "scroll-mb-28" : "scroll-mb-40"} />
 
-      {/* 입력창: 하단 메뉴 바로 위에 고정 */}
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 backdrop-blur">
+      {/* 입력창: 팝업에서는 팝업 맨 아래, 전체 화면에서는 하단 메뉴 바로 위에 붙인다 */}
+      <div
+        className={
+          inModal
+            ? "sticky bottom-0 z-10 -mx-4 mt-auto border-t border-line/70 bg-white/85 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+            : "fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 backdrop-blur"
+        }
+      >
         <form
           className="mx-auto max-w-xl px-4 py-2"
           onSubmit={(e) => {
@@ -256,7 +273,7 @@ function AnswerBubble({ message: m, onAsk }: { message: Answer; onAsk: (q: strin
             <SourceChip key={s.href} source={s} />
           ))}
           {m.refusal.suggestions.map((q) => (
-            <button key={q} type="button" onClick={() => onAsk(q)} className="h-11 rounded-full border border-line px-4 text-sm hover:bg-surface">
+            <button key={q} type="button" onClick={() => onAsk(q)} className="h-11 rounded-full border border-line bg-white/70 px-4 text-sm hover:bg-surface">
               {q}
             </button>
           ))}
