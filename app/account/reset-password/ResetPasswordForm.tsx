@@ -1,18 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { updatePassword, useAuth } from "@/lib/auth";
+import { useEffect, useState } from "react";
+import { applyRecoveryLink, readRecoveryLink, updatePassword, useAuth } from "@/lib/auth";
 
-// 재설정 메일 링크로 들어오면 Supabase가 주소의 인증 코드로 잠시 로그인시킨다(useAuth가 signedIn).
-// 로그인되지 않은 채로 열렸으면 링크가 만료됐거나 다른 브라우저에서 연 경우다.
+// 재설정 메일 링크로 들어오면 주소에 담긴 값으로 이 브라우저에서 잠시 로그인시킨다(lib/auth.ts readRecoveryLink).
+// 그래서 메일을 요청한 브라우저가 아니어도(예: Gmail 앱이 연 브라우저) 새 비밀번호를 정할 수 있다.
+// 예전 형식 링크(?code=…)는 Supabase 클라이언트가 알아서 처리한다.
+function recoveryLinkFromUrl() {
+  return typeof window === "undefined" ? null : readRecoveryLink(window.location.href);
+}
+
 export default function ResetPasswordForm() {
   const auth = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
+  // 링크의 값을 확인하는 동안에는 "링크가 만료됐어요"를 띄우지 않는다.
+  const [verifying, setVerifying] = useState(() => recoveryLinkFromUrl() !== null);
 
-  if (auth.status === "loading") {
+  useEffect(() => {
+    const link = recoveryLinkFromUrl();
+    if (!link) return;
+    // 로그인 정보가 주소에 남아 기록·공유되거나 새로고침 때 다시 쓰이지 않게 지운다.
+    window.history.replaceState(null, "", window.location.pathname);
+    // 실패하면(만료·이미 씀) 로그인되지 않은 채로 남아 아래 안내가 보인다.
+    applyRecoveryLink(link).then(() => setVerifying(false));
+  }, []);
+
+  if (auth.status === "loading" || (verifying && auth.status !== "signedIn")) {
     return <p className="py-12 text-center text-sub">확인하는 중…</p>;
   }
 
@@ -34,9 +50,9 @@ export default function ResetPasswordForm() {
   if (auth.status === "signedOut") {
     return (
       <div className="mt-6 rounded-2xl bg-surface p-5 text-center">
-        <p className="font-bold">링크가 만료됐거나 올바르지 않아요</p>
+        <p className="font-bold">링크가 만료됐거나 이미 썼어요</p>
         <p className="mt-1 text-sm text-sub">
-          재설정 메일을 요청한 브라우저에서 링크를 열어 주세요. 그래도 안 되면 메일을 다시 받아 주세요.
+          비밀번호 찾기에서 재설정 메일을 다시 받아 주세요. 메일의 링크는 한 번만 쓸 수 있어요.
         </p>
         <Link
           href="/account"

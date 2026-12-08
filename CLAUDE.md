@@ -27,6 +27,7 @@
 - `lib/routine/`: 결과지로 루틴 추천(`/routine`). 수치 판정(`assess.ts`), 프롬프트(`prompts.ts`), 도감 밖 운동 제거(`filter.ts`), 서버 전용 Gemini 호출(`gemini.ts`, `app/api/routine/*`에서만 import)
 - `lib/today/generate.ts`: 오늘의 루틴(`/today`) 생성 규칙. LLM 없이 부위·목표·시간·기록·즐겨찾기로 고른다. 기록 입력 창은 `components/LogSheet.tsx`를 운동 기록과 함께 쓴다
 - `supabase/migrations/`: DB 스키마와 RLS 정책 SQL
+- `supabase/email-templates/`: Supabase 인증 메일 문구. 대시보드(Authentication → Emails)에서 바꾸려면 custom SMTP가 있어야 해서 지금은 쓰지 않는다(기본 문구 사용). 비밀번호 재설정은 `getRecoveryRequestClient()`(implicit)로 요청해야 메일 링크가 다른 브라우저에서도 열린다
 
 ## 코드 규칙
 

@@ -2,7 +2,7 @@
 
 import type { User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { getSupabase } from "./supabase/client";
+import { getRecoveryRequestClient, getSupabase } from "./supabase/client";
 
 export type AuthState =
   | { status: "loading"; user: null }
@@ -110,13 +110,50 @@ export async function signOut(): Promise<void> {
 
 // 비밀번호 재설정 메일을 보낸다. 메일의 링크를 누르면 /account/reset-password로 돌아와
 // 그 브라우저에서 잠시 로그인된 상태가 되고, 거기서 새 비밀번호를 정한다.
-// Supabase 대시보드 Authentication → URL Configuration의 Redirect URLs에 이 주소가 있어야 한다.
+// PKCE로 요청하면 링크가 요청한 브라우저에서만 열려서(Gmail 앱이 다른 브라우저로 열면 실패)
+// implicit 클라이언트로 요청한다. 링크는 #access_token=…&type=recovery로 돌아온다.
+// Redirect URLs에 이 주소가 없으면 Supabase가 Site URL로 보내므로 둘 다 맞춰 둔다.
 export async function requestPasswordReset(email: string): Promise<string | null> {
-  const supabase = getSupabase();
+  const supabase = getRecoveryRequestClient();
   if (!supabase) return "로그인 서버가 설정되지 않았어요.";
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${window.location.origin}/account/reset-password`,
   });
+  return error ? authErrorMessage(error.message) : null;
+}
+
+// 재설정 메일 링크로 돌아온 주소에서 로그인 정보를 읽는다. 없으면 null.
+// - #access_token=…&refresh_token=…&type=recovery : 기본 메일 링크 (implicit 요청)
+// - ?token_hash=…&type=recovery : 메일 문구를 supabase/email-templates/recovery.html로 바꿨을 때
+// - #error=… : 만료됐거나 이미 쓴 링크
+export type RecoveryLink =
+  | { kind: "session"; accessToken: string; refreshToken: string }
+  | { kind: "tokenHash"; tokenHash: string }
+  | { kind: "error" };
+
+export function readRecoveryLink(href: string): RecoveryLink | null {
+  const u = new URL(href);
+  const hash = new URLSearchParams(u.hash.slice(1));
+  if (hash.get("error") || hash.get("error_code")) return { kind: "error" };
+  const accessToken = hash.get("access_token");
+  const refreshToken = hash.get("refresh_token");
+  if (hash.get("type") === "recovery" && accessToken && refreshToken)
+    return { kind: "session", accessToken, refreshToken };
+  const tokenHash = u.searchParams.get("token_hash");
+  if (u.searchParams.get("type") === "recovery" && tokenHash) return { kind: "tokenHash", tokenHash };
+  return null;
+}
+
+// 재설정 링크의 정보로 이 브라우저에서 로그인시킨다. 실패하면 한국어 오류 문구.
+// 기본 클라이언트(PKCE)는 #access_token 링크를 스스로 처리하지 않으므로 여기서 setSession으로 넣는다.
+export async function applyRecoveryLink(link: RecoveryLink): Promise<string | null> {
+  const supabase = getSupabase();
+  if (!supabase) return "로그인 서버가 설정되지 않았어요.";
+  if (link.kind === "error") return "링크가 만료됐거나 이미 썼어요.";
+  const { error } =
+    link.kind === "session"
+      ? await supabase.auth.setSession({ access_token: link.accessToken, refresh_token: link.refreshToken })
+      : await supabase.auth.verifyOtp({ token_hash: link.tokenHash, type: "recovery" });
   return error ? authErrorMessage(error.message) : null;
 }
 
