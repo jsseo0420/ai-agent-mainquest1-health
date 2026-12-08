@@ -93,6 +93,17 @@ async function EquipmentDetail({
         </span>
         <span aria-hidden>→</span>
       </button>
+      {/* 자세를 보다 막히면 바로 물어볼 수 있게 챗봇으로 보낸다 */}
+      <Link
+        href={`/chat?about=${equipment.slug}`}
+        className="mt-2 flex h-12 w-full items-center justify-between rounded-2xl border border-line px-4 text-sm hover:bg-surface"
+      >
+        <span>
+          <span className="font-bold">이 운동 물어보기</span>
+          <span className="text-sub"> · 헷갈리는 건 바로 물어봐요</span>
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
     </section>
   );
 

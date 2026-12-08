@@ -395,6 +395,30 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "push-up",
+    slug: "push-up",
+    nameKo: "푸시업 (팔굽혀펴기)",
+    nameEn: "Push-up",
+    type: "bodyweight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["chest"],
+    secondaryMuscles: ["front-delt", "triceps", "abs"],
+    steps: [
+      "손을 어깨너비보다 조금 넓게 바닥에 짚고, 발끝으로 몸을 받쳐 머리부터 발뒤꿈치까지 일직선을 만든다.",
+      "숨을 들이마시며 팔꿈치를 굽혀 가슴이 바닥에 거의 닿을 때까지 내려간다.",
+      "숨을 내쉬며 바닥을 밀어 팔이 거의 펴질 때까지 올라온다.",
+    ],
+    tips: [
+      "팔꿈치를 몸통에서 45도 정도로 벌리면 어깨 부담이 줄어든다.",
+      "처음에는 무릎을 바닥에 대거나 벤치에 손을 짚고 하면 쉽게 시작할 수 있다.",
+    ],
+    cautions: [
+      "허리가 아래로 처지거나 엉덩이가 위로 들리지 않게 한다.",
+      "팔꿈치를 몸 옆으로 일자로 벌리지 않는다.",
+    ],
+  },
+  {
     id: "lat-pulldown",
     slug: "lat-pulldown",
     nameKo: "랫풀다운 머신",
@@ -597,6 +621,31 @@ export const equipmentList: Equipment[] = [
     cautions: [
       "패드에서 내릴 때 발판을 먼저 밟고 내려온다.",
       "반동을 써서 몸을 흔들며 올라가지 않는다.",
+    ],
+  },
+  {
+    id: "pull-up",
+    slug: "pull-up",
+    nameKo: "풀업 (턱걸이)",
+    nameEn: "Pull-up",
+    type: "bodyweight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["lats"],
+    secondaryMuscles: ["biceps", "rear-delt", "traps"],
+    steps: [
+      "손바닥이 앞을 향하게 철봉을 어깨너비보다 조금 넓게 잡고 매달린다.",
+      "어깨를 귀에서 멀어지게 끌어내리고 가슴을 살짝 편다.",
+      "숨을 내쉬며 팔꿈치를 옆구리 쪽으로 끌어내린다는 느낌으로 턱이 철봉 위로 올라갈 때까지 몸을 당긴다.",
+      "숨을 들이마시며 팔이 거의 펴질 때까지 천천히 내려온다.",
+    ],
+    tips: [
+      "한 번도 어렵다면 어시스트 풀업 머신이나 밴드로 무게를 덜고 연습하면 좋다.",
+      "손보다 팔꿈치를 당긴다고 생각하면 등에 힘이 더 잘 들어간다.",
+    ],
+    cautions: [
+      "몸을 흔들어 반동으로 올라가지 않는다.",
+      "내려올 때 힘을 빼고 뚝 떨어지지 않는다.",
     ],
   },
   {
@@ -1031,6 +1080,33 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "barbell-squat",
+    slug: "barbell-squat",
+    nameKo: "바벨 스쿼트",
+    nameEn: "Barbell Squat",
+    type: "free-weight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["quads", "glutes"],
+    secondaryMuscles: ["adductors", "hamstrings", "erectors"],
+    steps: [
+      "스쿼트 랙에서 바를 어깨보다 조금 낮은 높이에 걸고, 안전바를 앉았을 때 바보다 조금 낮게 맞춘다.",
+      "바 아래로 들어가 목 바로 아래 승모근 위에 바를 얹고, 양손으로 바를 잡은 채 다리로 밀어 랙에서 들어 올린다.",
+      "두세 걸음 뒤로 물러나 발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 향하게 선다.",
+      "숨을 들이마시고 배에 힘을 준 뒤, 엉덩이를 뒤로 빼면서 무릎을 굽혀 허벅지가 바닥과 거의 평행해질 때까지 앉는다.",
+      "숨을 내쉬며 발바닥 전체로 바닥을 밀어 처음 자세로 일어선다.",
+    ],
+    tips: [
+      "무릎이 발끝과 같은 방향을 향하게 하면 무릎이 안쪽으로 모이는 것을 막을 수 있다.",
+      "처음에는 빈 바나 고블릿 스쿼트로 자세를 먼저 익히면 좋다.",
+    ],
+    cautions: [
+      "내려갈 때 허리가 둥글게 말리지 않게 한다.",
+      "무릎이 안쪽으로 모이지 않게 한다.",
+      "안전바 없이 혼자 무거운 무게로 하지 않는다.",
+    ],
+  },
+  {
     id: "leg-press",
     slug: "leg-press",
     nameKo: "레그 프레스",
@@ -1185,6 +1261,31 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "lunge",
+    slug: "lunge",
+    nameKo: "런지",
+    nameEn: "Lunge",
+    type: "bodyweight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["quads", "glutes"],
+    secondaryMuscles: ["hamstrings", "adductors"],
+    steps: [
+      "발을 골반 너비로 벌리고 바르게 서서 손은 허리에 둔다.",
+      "한 발을 크게 앞으로 내딛는다.",
+      "숨을 들이마시며 상체를 곧게 세운 채 뒷무릎이 바닥에 거의 닿을 때까지 몸을 수직으로 내린다.",
+      "숨을 내쉬며 앞발 뒤꿈치로 바닥을 밀어 처음 자세로 돌아오고, 다리를 바꿔 반복한다.",
+    ],
+    tips: [
+      "앞무릎이 두 번째 발가락 방향을 향하게 하면 균형 잡기가 쉽다.",
+      "익숙해지면 양손에 덤벨을 들고 할 수 있다.",
+    ],
+    cautions: [
+      "앞무릎이 안쪽으로 모이지 않게 한다.",
+      "상체를 앞으로 숙이며 내려가지 않는다.",
+    ],
+  },
+  {
     id: "dumbbell-romanian-deadlift",
     slug: "dumbbell-romanian-deadlift",
     nameKo: "덤벨 루마니안 데드리프트",
@@ -1209,6 +1310,33 @@ export const equipmentList: Equipment[] = [
       "등을 둥글게 말지 않는다. 허리가 말리기 전까지만 내린다.",
       "덤벨이 몸에서 멀어지지 않게 다리에 붙여 움직인다.",
       "일어선 뒤 허리를 뒤로 젖히지 않는다.",
+    ],
+  },
+  {
+    id: "barbell-deadlift",
+    slug: "barbell-deadlift",
+    nameKo: "바벨 데드리프트",
+    nameEn: "Barbell Deadlift",
+    type: "free-weight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["glutes", "hamstrings", "erectors"],
+    secondaryMuscles: ["quads", "traps", "lats"],
+    steps: [
+      "바가 발 중앙 위에 오도록 서고, 발은 골반 너비로 벌린다.",
+      "엉덩이를 뒤로 빼며 무릎을 굽혀 어깨너비로 바를 잡는다. 이때 등은 곧게 펴고 가슴을 살짝 든다.",
+      "숨을 들이마시고 배에 힘을 준 뒤, 바를 몸에 붙인 채 다리로 바닥을 밀며 몸을 일으킨다.",
+      "끝까지 서면 엉덩이에 힘을 주어 몸을 곧게 세우고, 상체를 뒤로 젖히지 않는다.",
+      "엉덩이를 뒤로 빼고 무릎을 굽히며 바를 몸 가까이로 천천히 바닥까지 내려놓는다.",
+    ],
+    tips: [
+      "바가 정강이와 허벅지를 스치듯 가까이 움직이면 허리 부담이 줄어든다.",
+      "바를 당기기 전에 겨드랑이에 힘을 주어 바를 몸쪽으로 붙이는 느낌을 만들면 등이 덜 말린다.",
+    ],
+    cautions: [
+      "허리가 둥글게 말린 채로 들어 올리지 않는다.",
+      "맨 위에서 상체를 뒤로 과하게 젖히지 않는다.",
+      "바가 몸에서 멀어지지 않게 한다.",
     ],
   },
   {
@@ -1576,6 +1704,31 @@ export const equipmentList: Equipment[] = [
     cautions: [
       "엉덩이를 뒤로 빼며 몸무게로 당기지 않는다.",
       "팔로 당기지 말고 배를 마는 힘으로 움직인다.",
+    ],
+  },
+  {
+    id: "plank",
+    slug: "plank",
+    nameKo: "플랭크",
+    nameEn: "Plank",
+    type: "bodyweight",
+    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
+    primaryMuscles: ["abs"],
+    secondaryMuscles: ["erectors", "glutes", "front-delt"],
+    steps: [
+      "바닥에 엎드려 팔꿈치를 어깨 바로 아래에 대고 아래팔로 몸을 받친다.",
+      "발끝으로 몸을 들어 올려 머리부터 발뒤꿈치까지 일직선을 만든다.",
+      "배와 엉덩이에 힘을 준 채 숨을 편하게 쉬며 자세를 유지한다.",
+    ],
+    tips: [
+      "배꼽을 등 쪽으로 당긴다는 느낌으로 버티면 복근에 힘이 더 잘 들어간다.",
+      "익숙해지면 한쪽 팔이나 다리를 들어 난도를 높일 수 있다.",
+    ],
+    cautions: [
+      "허리가 아래로 처지지 않게 한다.",
+      "엉덩이를 너무 높이 들지 않는다.",
+      "숨을 참지 않는다.",
     ],
   },
 ];

@@ -26,6 +26,9 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <li>
           <b>사진으로 기구 찾기를 쓸 때:</b> 찍거나 고른 기구 사진. 사진에 사람이나 주변이 함께 찍힐 수 있어요
         </li>
+        <li>
+          <b>운동 물어보기를 쓸 때:</b> 적은 질문. 로그인하고 👍/👎를 누르면 그 질문과 답, 참고한 도감 페이지
+        </li>
       </ul>
     ),
   },
@@ -40,6 +43,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         </li>
         <li>결과지 수치를 읽고 도감 운동으로 루틴을 추천하기</li>
         <li>기구 사진을 보고 도감에서 맞는 운동을 찾기</li>
+        <li>운동 질문에 도감 내용으로 답하고, 남긴 의견으로 답의 품질을 고치기</li>
       </ul>
     ),
   },
@@ -64,6 +68,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <b>기구 사진:</b> 어떤 기구인지 알아보기 위해 브라우저에서 크기를 줄인 뒤 Google Gemini API로 보내요. MAPSCLE은
           사진을 저장하지 않고, 결과를 보여 준 뒤 버려요.
         </li>
+        <li>
+          <b>운동 질문:</b> 질문은 도감에서 맞는 내용을 찾고 답을 만들기 위해 Google Gemini API로 보내요. 대화 내용은
+          이 기기의 브라우저(localStorage)에만 남고 &quot;새 대화&quot;를 누르면 지워져요. MAPSCLE 서버에는 저장하지
+          않아요. 로그인하고 👍/👎를 누른 경우에만 그 질문과 답이 Supabase에 저장되고, 회원 탈퇴할 때 함께 지워져요.
+        </li>
       </ul>
     ),
   },
@@ -75,11 +84,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <b>Supabase:</b> 로그인과 데이터 저장
         </li>
         <li>
-          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천, 기구 사진으로 운동 찾기
+          <b>Google (Gemini API):</b> 결과지 사진의 수치 읽기와 루틴 추천, 기구 사진으로 운동 찾기, 운동 질문에 답하기
           <ul className="mt-1 list-[circle] space-y-1 pl-5">
             <li>
               <b>보내는 정보:</b> 결과지 사진(사진으로 올릴 때만), 체성분 수치, 성별, 기구 사진(사진으로 기구 찾기를 쓸
-              때만). 이메일·닉네임 같은 계정 정보와 운동 기록은 보내지 않아요.
+              때만), 운동 물어보기에 적은 질문. 이메일·닉네임 같은 계정 정보와 운동 기록은 보내지 않아요.
             </li>
             <li>
               <b>Google의 처리:</b> 현재 Gemini API 무료 등급을 쓰고 있어요. Google 약관에 따라 보낸 내용이 Google 서비스
@@ -89,7 +98,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
             <li>
               <b>줄이는 방법:</b> &quot;수치 직접 입력하기&quot;를 쓰면 사진은 보내지 않아요. 다만 루틴을 만들려면 수치와
               성별은 보내야 해요. 원하지 않으면 결과지로 루틴 추천을 쓰지 마시고, 대신 &quot;오늘의 루틴&quot;을
-              쓰세요(AI를 쓰지 않아요). 기구 사진은 사람 얼굴이 나오지 않게 찍고, 원하지 않으면 이름 검색을 쓰세요.
+              쓰세요(AI를 쓰지 않아요). 기구 사진은 사람 얼굴이 나오지 않게 찍고, 원하지 않으면 이름 검색을 쓰세요. 운동 질문에는 이름·연락처 같은 개인정보를 적지 마세요.
             </li>
             <li>
               자세한 내용:{" "}
