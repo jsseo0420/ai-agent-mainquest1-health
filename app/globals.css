@@ -93,44 +93,44 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 기구 상세가 누른 카드에서 커지며 열리고, V로 닫으면 그 카드로 줄어든다 (lib/detail-morph.ts).
-   카드와 상세 <main>이 같은 이름의 짝이라 브라우저가 크기·위치를 이어 준다. 지원하지 않는 브라우저는 바로 바뀐다 */
-::view-transition-group(detail-morph) {
-  animation-duration: 380ms;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  overflow: clip;
-  border-radius: 1rem;
-}
-::view-transition-old(detail-morph),
-::view-transition-new(detail-morph) {
-  /* 카드와 화면의 가로세로 비율이 달라도 찌그러지지 않게 위쪽 기준으로 채운다 */
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  animation-duration: 380ms;
-}
-/* 열 때는 뒤의 목록을 그대로 두고, 상세 배경은 카드가 거의 다 커졌을 때 나타나게 한다.
-   (기본값은 둘이 동시에 흐려져서 목록이 금방 하얗게 사라진다) */
-html.detail-opening::view-transition-old(root) {
-  animation: none;
-}
-html.detail-opening::view-transition-new(root) {
-  animation: detail-root-in 380ms cubic-bezier(0.7, 0, 0.9, 0.4) both;
-}
-/* 닫을 때는 돌아간 목록을 바로 깔아 두고 그 위로 화면이 카드 자리로 줄어든다 */
-html.detail-closing::view-transition-old(root) {
-  animation: none;
-  opacity: 0;
-}
+/* 기구 상세 화면 전체가 누른 카드 자리에서 커지며 열리고, V로 닫으면 그 카드 자리로 줄어든다 (lib/detail-morph.ts).
+   카드 위치는 --morph-top/right/bottom/left. 지원하지 않는 브라우저는 바로 바뀐다 */
+html.detail-opening::view-transition-old(root),
 html.detail-closing::view-transition-new(root) {
   animation: none;
 }
-@keyframes detail-root-in {
+html.detail-opening::view-transition-new(root) {
+  animation: detail-grow 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.detail-closing::view-transition-old(root) {
+  /* 닫을 때는 줄어드는 상세가 돌아간 목록 위에 보여야 한다 */
+  z-index: 1;
+  animation: detail-shrink 340ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes detail-grow {
   from {
+    clip-path: inset(var(--morph-top) var(--morph-right) var(--morph-bottom) var(--morph-left) round 1rem);
     opacity: 0;
   }
-  to {
+  25% {
     opacity: 1;
+  }
+  to {
+    clip-path: inset(0 round 0);
+    opacity: 1;
+  }
+}
+@keyframes detail-shrink {
+  from {
+    clip-path: inset(0 round 0);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(var(--morph-top) var(--morph-right) var(--morph-bottom) var(--morph-left) round 1rem);
+    opacity: 0;
   }
 }
 /* 애니메이션 중에도 아래 화면을 누를 수 있게 한다 */
