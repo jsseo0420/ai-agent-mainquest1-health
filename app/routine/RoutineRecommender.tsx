@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useMe } from "@/lib/storage/me";
 import EquipmentImage from "@/components/EquipmentImage";
+import { scrollToTop } from "@/components/PageModal";
 import { getEquipmentById } from "@/data/equipment";
 import { consistencyWarnings, fatRange, muscleRatioMin } from "@/lib/routine/assess";
 import { extractFromImage, requestRoutine } from "@/lib/routine/client";
@@ -87,7 +88,7 @@ export default function RoutineRecommender() {
       await wait(FINISH_MS);
       setInputs(toInputs(values));
       setStep("confirm");
-      window.scrollTo({ top: 0 });
+      scrollToTop();
     } catch (e) {
       setError(e instanceof Error ? e.message : "사진을 분석하지 못했어요. 다시 시도해 주세요.");
     } finally {
@@ -122,7 +123,7 @@ export default function RoutineRecommender() {
       saveLastRoutine(next);
       setResult(next);
       setStep("result");
-      window.scrollTo({ top: 0 });
+      scrollToTop();
     } catch (e) {
       setError(e instanceof Error ? e.message : "루틴을 만들지 못했어요. 다시 시도해 주세요.");
     } finally {
@@ -137,7 +138,7 @@ export default function RoutineRecommender() {
     setError(null);
     setInputs(toInputs(emptyMeasurements()));
     setPreview(null);
-    window.scrollTo({ top: 0 });
+    scrollToTop();
   }
 
   const errorBox = error && (
@@ -289,7 +290,7 @@ export default function RoutineRecommender() {
           values={result.values}
           onEdit={() => {
             setStep("confirm");
-            window.scrollTo({ top: 0 });
+            scrollToTop();
           }}
           onRestart={restart}
         />

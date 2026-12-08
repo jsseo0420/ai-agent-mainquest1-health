@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import EquipmentImage from "@/components/EquipmentImage";
 import LogSheet, { today } from "@/components/LogSheet";
@@ -26,7 +26,6 @@ function dateSeed(date: string): number {
 }
 
 export default function TodayRoutine() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const groups = (searchParams.get("groups") ?? "")
@@ -84,7 +83,8 @@ export default function TodayRoutine() {
     setSnapshot({ logs, favoriteIds: favorites.map((f) => f.equipmentId) });
     const params = new URLSearchParams(searchParams.toString());
     params.set("seed", String(Math.floor(Math.random() * 1_000_000_000)));
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    // router.replace는 서버를 다시 거치며 팝업(app/@modal)을 한 번 더 띄울 수 있어 history만 바꾼다.
+    window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
     resetEdits();
   }
 

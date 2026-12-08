@@ -76,7 +76,7 @@ export default function GymManager() {
           <GymEquipmentPicker missing={draft.missing} onChange={(missing) => setDraft({ ...draft, missing })} />
         </div>
 
-        <div className="fixed inset-x-0 bottom-14 z-10 border-t border-line bg-white/95 px-4 pb-3 pt-3 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-[var(--bottom-nav-h,3.5rem)] z-10 border-t border-line bg-white/95 px-4 pb-3 pt-3 backdrop-blur">
           <div className="mx-auto max-w-xl">
             {error && (
               <p role="alert" className="mb-2 text-center text-sm text-accent-strong">
