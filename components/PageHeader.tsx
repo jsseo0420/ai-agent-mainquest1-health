@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BackLink from "./BackLink";
 import { FavoritesButton } from "./FavoritesPopup";
 
 type Props = {
@@ -18,7 +18,7 @@ export default function PageHeader({ title, backHref, backLabel = "뒤로", tone
       }`}
     >
       {backHref && (
-        <Link
+        <BackLink
           href={backHref}
           aria-label={backLabel}
           className={`flex h-11 w-11 items-center justify-center rounded-full ${
@@ -28,7 +28,7 @@ export default function PageHeader({ title, backHref, backLabel = "뒤로", tone
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="m15 5-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-        </Link>
+        </BackLink>
       )}
       <h1 className={`min-w-0 truncate text-lg font-black italic tracking-tight ${backHref ? "" : "px-2"}`}>{title}</h1>
       {/* 오른쪽 위: 즐겨찾기 팝업을 여는 별 */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import EquipmentTile from "@/components/EquipmentTile";
 import PhotoSearch from "@/components/PhotoSearch";
@@ -15,7 +15,6 @@ import {
 import { isMuscleGroupId, muscleGroups, type MuscleGroupId } from "@/data/muscles";
 
 export default function EquipmentBrowser() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -38,7 +37,9 @@ export default function EquipmentBrowser() {
     if (nextGroup) params.set("group", nextGroup);
     if (nextType) params.set("type", nextType);
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // router.replace는 서버를 다시 거치며 팝업(app/@modal)을 한 번 더 띄울 수 있어 history만 바꾼다.
+    // Next가 useSearchParams와 맞춰 준다.
+    window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
   }
 
   return (
