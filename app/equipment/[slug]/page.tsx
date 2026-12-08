@@ -34,7 +34,7 @@ export default function EquipmentDetailPage({ params }: PageProps<"/equipment/[s
     <Suspense
       fallback={
         <main>
-          <PageHeader title="" backHref="/equipment" backLabel="기구 목록으로" tone="dark" />
+          <PageHeader title="" backHref="/equipment" backLabel="기구 목록으로" backIcon="down" tone="dark" />
           <p className="py-8 text-center text-sub">불러오는 중…</p>
         </main>
       }
@@ -164,8 +164,17 @@ async function EquipmentDetail({
   );
 
   return (
-    <main className="pb-20">
-      <PageHeader title={equipment.nameKo} backHref="/equipment" backLabel="기구 목록으로" tone="dark" />
+    // data-morph-detail: 기구로 찾기·부위로 찾기에서 누른 카드에서 커지며 열리고, V를 누르면 그 카드로 줄어든다
+    // (lib/detail-morph.ts). 다른 곳(즐겨찾기·오늘의 루틴 등)에서 오면 짝이 없어서 바로 바뀐다.
+    <main className="bg-white pb-20" data-morph-detail={equipment.slug}>
+      <PageHeader
+        title={equipment.nameKo}
+        backHref="/equipment"
+        backLabel="기구 목록으로"
+        backIcon="down"
+        backMorph={equipment.slug}
+        tone="dark"
+      />
 
       <figure className="-mx-4 bg-night px-4 pb-4 pt-1 text-white">
         <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-2xl" />
