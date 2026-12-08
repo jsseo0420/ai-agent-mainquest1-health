@@ -177,7 +177,14 @@ export default function LogSheet({
 
           <div className="grid grid-cols-2 gap-2">
             <Field label="날짜" htmlFor="log-date">
-              <input id="log-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputClass} />
+              {/* iOS는 날짜 칸에 고유 최소 너비가 있어 옆 메모 칸을 침범한다. 기본 모양을 끄고 줄어들게 한다. */}
+              <input
+                id="log-date"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className={`${inputClass} block min-w-0 appearance-none text-left [&::-webkit-date-and-time-value]:text-left`}
+              />
             </Field>
             <Field label="메모 (선택)" htmlFor="log-memo">
               <input
@@ -284,7 +291,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    // 격자 칸 안에서 내용이 길어도 칸 너비를 넘지 않게 한다(min-w-0).
+    <div className="min-w-0">
       <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-sub">
         {label}
       </label>
