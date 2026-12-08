@@ -73,6 +73,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "체스트 프레스 머신",
     nameEn: "Chest Press Machine",
     type: "machine",
+    video: {
+      src: "/videos/chest-press.mp4",
+      alt: "체스트 프레스 머신에 등을 붙이고 앉은 실루엣이 가슴 높이의 손잡이를 앞으로 밀어 팔을 뻗었다가 천천히 되돌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/chest-press-illust.jpg",
       alt: "체스트 프레스 머신에 등을 붙이고 앉은 실루엣이 가슴 높이의 손잡이를 앞으로 밀어 팔을 뻗고, 가슴이 주황색으로 강조된 그림",
@@ -103,6 +107,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "펙덱 플라이 머신",
     nameEn: "Pec Deck Fly Machine",
     type: "machine",
+    video: {
+      src: "/videos/pec-deck.mp4",
+      alt: "펙덱 플라이 머신에 앉은 실루엣이 양옆으로 벌린 손잡이를 가슴 앞까지 끝까지 모았다가 천천히 다시 벌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/pec-deck-illust.jpg",
       alt: "펙덱 플라이 머신에 앉은 실루엣이 양옆의 세로 손잡이를 잡고 팔을 넓게 벌린 시작 자세이며, 가슴이 주황색으로 강조된 그림",
@@ -133,6 +141,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "플랫 벤치프레스",
     nameEn: "Flat Bench Press",
     type: "free-weight",
+    video: {
+      src: "/videos/flat-bench-press.mp4",
+      alt: "평평한 벤치에 누운 실루엣이 바벨을 가슴 가운데까지 내렸다가 어깨 위로 곧게 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/flat-bench-press-illust.jpg",
       alt: "평평한 벤치에 누운 실루엣이 바벨을 가슴 위로 곧게 밀어 올리고, 가슴이 주황색으로 강조된 그림",
@@ -165,6 +177,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "인클라인 벤치프레스",
     nameEn: "Incline Bench Press",
     type: "free-weight",
+    video: {
+      src: "/videos/incline-bench-press.mp4",
+      alt: "비스듬히 세운 벤치에 누운 실루엣이 바벨을 윗가슴까지 내렸다가 곧게 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/incline-bench-press-illust.jpg",
       alt: "등받이를 비스듬히 세운 벤치에 누운 실루엣이 바벨을 윗가슴 위로 곧게 밀어 올리고, 윗가슴이 주황색으로 강조된 그림",
@@ -195,6 +211,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "인클라인 덤벨 프레스",
     nameEn: "Incline Dumbbell Press",
     type: "free-weight",
+    video: {
+      src: "/videos/incline-dumbbell-press.mp4",
+      alt: "비스듬히 세운 벤치에 기대 누운 실루엣이 덤벨 두 개를 윗가슴 옆까지 내렸다가 가슴 위로 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/incline-dumbbell-press.jpg",
       alt: "비스듬히 세운 벤치에 기대 누운 실루엣이 덤벨 두 개를 가슴 위로 밀어 올리고, 윗가슴이 주황색으로 강조된 그림",
@@ -223,6 +243,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 크로스오버",
     nameEn: "Cable Crossover",
     type: "machine",
+    video: {
+      src: "/videos/cable-crossover.mp4",
+      alt: "두 케이블 기둥 사이에 선 실루엣이 양옆으로 벌린 손잡이를 가슴 앞까지 모았다가 끝까지 다시 벌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/cable-crossover-v2.jpg",
       alt: "양쪽 케이블 기둥 사이에 선 실루엣이 어깨 높이 도르래의 손잡이를 가슴 앞으로 모으고, 가슴이 주황색으로 강조된 그림",
@@ -249,6 +273,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "디클라인 덤벨 프레스",
     nameEn: "Decline Dumbbell Press",
     type: "free-weight",
+    video: {
+      src: "/videos/decline-dumbbell-press.mp4",
+      alt: "머리 쪽이 낮게 기울어진 벤치에 누운 실루엣이 덤벨 두 개를 아랫가슴 옆까지 내렸다가 다시 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/decline-dumbbell-press.jpg",
       alt: "머리 쪽이 낮게 기울어진 벤치에 누운 실루엣이 발목을 롤러에 걸고 덤벨 두 개를 가슴 위로 밀어 올리며, 아랫가슴이 주황색으로 강조된 그림",
@@ -277,6 +305,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "체스트 딥스",
     nameEn: "Chest Dips",
     type: "bodyweight",
+    video: {
+      src: "/videos/chest-dips.mp4",
+      alt: "평행봉에 몸을 받치고 상체를 숙인 실루엣이 팔꿈치를 굽혀 몸을 내렸다가 팔을 끝까지 펴며 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/chest-dips.jpg",
       alt: "평행봉을 잡은 실루엣이 상체를 앞으로 기울이고 무릎을 굽혀 몸을 내린 자세이며, 아랫가슴이 주황색으로 강조된 그림",
@@ -304,6 +336,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "어시스트 딥스 머신",
     nameEn: "Assisted Dip Machine",
     type: "machine",
+    video: {
+      src: "/videos/assisted-dip.mp4",
+      alt: "어시스트 머신 무릎 패드에 무릎을 올린 실루엣이 손잡이를 잡고 팔꿈치를 옆으로 굽혀 몸을 내렸다가 팔을 끝까지 펴며 밀어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/assisted-dip-illust.jpg",
       alt: "어시스트 머신의 무릎 패드에 무릎을 올린 실루엣이 가운데 딥스 손잡이를 잡고 팔꿈치를 굽혀 몸을 내리며, 가슴이 주황색으로 강조된 그림",
@@ -334,6 +370,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "하이 투 로우 케이블 플라이",
     nameEn: "High-to-Low Cable Fly",
     type: "machine",
+    video: {
+      src: "/videos/high-to-low-cable-fly.mp4",
+      alt: "양쪽 케이블 기둥 사이에 선 실루엣이 옆으로 벌린 팔을 아래로 크게 휘둘러 골반 앞에서 손잡이를 모았다가 다시 벌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/high-to-low-cable-fly.jpg",
       alt: "양쪽 케이블 기둥 사이에 선 실루엣이 높은 도르래에서 내려온 손잡이를 몸 앞 아래쪽으로 모으고, 아랫가슴이 주황색으로 강조된 그림",
@@ -360,6 +400,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "랫풀다운 머신",
     nameEn: "Lat Pulldown Machine",
     type: "machine",
+    video: {
+      src: "/videos/lat-pulldown.mp4",
+      alt: "랫풀다운 머신에 앉은 실루엣을 뒤에서 본 모습으로, 머리 위로 팔을 끝까지 편 뒤 넓게 잡은 바를 머리 앞으로 끌어내렸다가 다시 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/lat-pulldown-illust.jpg",
       alt: "랫풀다운 머신에 앉은 실루엣을 뒤에서 본 모습으로, 위쪽 케이블의 긴 바를 넓게 잡고 끌어내리며, 등 양옆 광배근이 주황색으로 강조된 그림",
@@ -390,6 +434,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "시티드 케이블 로우",
     nameEn: "Seated Cable Row",
     type: "machine",
+    video: {
+      src: "/videos/seated-cable-row.mp4",
+      alt: "긴 의자에 앉아 발판에 발을 댄 실루엣이 상체를 세운 채 팔을 앞으로 끝까지 폈다가 V자 손잡이를 배까지 당기는 영상",
+    },
     illustration: {
       src: "/images/equipment/seated-cable-row-illust.jpg",
       alt: "긴 의자에 앉아 비스듬한 발판에 발을 댄 실루엣이 상체를 세운 채 V자 손잡이를 배 쪽으로 당기고, 등 옆쪽 광배근이 주황색으로 강조된 그림",
@@ -420,6 +468,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "원암 덤벨 로우",
     nameEn: "One-Arm Dumbbell Row",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-row.mp4",
+      alt: "벤치에 한쪽 무릎과 손을 올린 실루엣이 덤벨을 팔이 쭉 펴질 때까지 내렸다가 엉덩이 옆까지 당겨 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-row.jpg",
       alt: "평평한 벤치에 한쪽 무릎과 손을 올린 실루엣이 덤벨 하나를 엉덩이 옆으로 당기고, 겨드랑이 아래 등 옆쪽 광배근이 주황색으로 강조된 그림",
@@ -960,6 +1012,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 프레스",
     nameEn: "Leg Press",
     type: "machine",
+    video: {
+      src: "/videos/leg-press.mp4",
+      alt: "레그 프레스에 앉은 실루엣이 무릎을 굽혀 발판을 가슴 쪽으로 내렸다가 다리를 펴며 밀어내는 영상",
+    },
     illustration: {
       src: "/images/equipment/leg-press-illust.jpg",
       alt: "45도 레그 프레스에 등을 기대고 앉은 실루엣이 비스듬한 발판에 발을 대고 무릎을 굽혀 밀며, 허벅지와 엉덩이가 주황색으로 강조된 그림",
