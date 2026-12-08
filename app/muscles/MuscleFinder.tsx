@@ -92,7 +92,7 @@ export default function MuscleFinder() {
             <ul className="mt-3 grid grid-cols-2 gap-2.5">
               {results.map((e) => (
                 <li key={e.id}>
-                  <EquipmentTile equipment={e} />
+                  <EquipmentTile equipment={e} morph />
                 </li>
               ))}
             </ul>
