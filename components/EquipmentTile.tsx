@@ -26,7 +26,10 @@ export default function EquipmentTile({ equipment, morph = false }: { equipment:
           // 새 탭 열기(Ctrl·⌘ 클릭 등)는 그대로 둔다.
           if (!morph || !cardRef.current || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
-          openDetailFromTile(equipment.slug, cardRef.current, () => router.push(href));
+          openDetailFromTile(equipment.slug, cardRef.current, {
+            prefetch: () => router.prefetch(href),
+            navigate: () => router.push(href),
+          });
         }}
         className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-accent active:bg-surface"
       >
