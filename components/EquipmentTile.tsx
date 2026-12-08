@@ -11,7 +11,7 @@ export default function EquipmentTile({ equipment }: { equipment: Equipment }) {
     <div className="relative h-full">
       <Link
         href={`/equipment/${equipment.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-colors hover:border-accent active:bg-surface"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-accent active:bg-surface"
       >
         <EquipmentImage
           equipment={equipment}

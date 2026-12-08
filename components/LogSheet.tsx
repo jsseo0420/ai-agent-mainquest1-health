@@ -109,7 +109,7 @@ export default function LogSheet({
   }
 
   const inputClass =
-    "h-12 w-full rounded-lg border border-line bg-white px-3 text-base outline-none focus:border-accent aria-[invalid=true]:border-red-400";
+    "h-12 w-full rounded-2xl border border-line bg-white px-3 text-base outline-none focus:border-accent aria-[invalid=true]:border-red-400";
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col justify-end">
@@ -124,7 +124,7 @@ export default function LogSheet({
       >
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" aria-hidden />
         <div className="flex items-center justify-between">
-          <h2 id="log-sheet-title" ref={titleRef} tabIndex={-1} className="text-lg font-black italic outline-none">
+          <h2 id="log-sheet-title" ref={titleRef} tabIndex={-1} className="text-lg font-extrabold outline-none">
             기록 추가
           </h2>
           <button type="button" onClick={onClose} className="h-11 px-2 text-sm text-sub">
@@ -151,7 +151,7 @@ export default function LogSheet({
           </Field>
 
           {last && (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-accent-bg px-3 py-1 text-sm text-accent-strong">
+            <div className="flex items-center justify-between gap-2 rounded-2xl bg-accent-bg px-3 py-1 text-sm text-accent-strong">
               <span className="min-w-0">
                 지난번 {formatDate(last.date)}: {last.weightKg}kg × {last.reps}회 × {last.sets}세트
               </span>
@@ -201,7 +201,7 @@ export default function LogSheet({
           <button
             type="submit"
             disabled={saving}
-            className="h-14 w-full rounded-lg bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover disabled:opacity-60"
+            className="h-14 w-full rounded-2xl bg-accent text-lg font-extrabold text-on-accent hover:bg-accent-hover disabled:opacity-60"
           >
             {saving ? "저장 중…" : "저장"}
           </button>
@@ -237,7 +237,7 @@ function Stepper({
   return (
     <Field label={label} htmlFor={id} error={error}>
       <div
-        className={`flex h-12 items-center rounded-lg border bg-white ${error ? "border-red-400" : "border-line"} focus-within:border-accent`}
+        className={`flex h-12 items-center rounded-2xl border bg-white ${error ? "border-red-400" : "border-line"} focus-within:border-accent`}
       >
         <button
           type="button"
@@ -257,7 +257,7 @@ function Stepper({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={Boolean(error)}
           placeholder="0"
-          className="h-full min-w-0 flex-1 bg-transparent text-center text-lg font-black outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-center text-lg font-extrabold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button
           type="button"

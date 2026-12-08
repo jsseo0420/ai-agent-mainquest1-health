@@ -104,7 +104,7 @@ export default function HoldButton({ onComplete, duration = 1200, idleLabel, hol
         // 길게 누를 때 뜨는 메뉴·글자 선택·확대를 막는다 (특히 iOS Safari)
         onContextMenu={(e) => e.preventDefault()}
         style={{ WebkitTouchCallout: "none" }}
-        className={`relative flex h-16 w-full touch-none select-none items-center justify-center overflow-hidden rounded-full bg-white text-lg font-black italic text-on-accent transition-transform duration-150 ${
+        className={`relative flex h-16 w-full touch-none select-none items-center justify-center overflow-hidden rounded-full bg-white text-lg font-extrabold text-on-accent transition-transform duration-150 ${
           holding ? "scale-[0.98]" : ""
         }`}
       >
@@ -116,7 +116,7 @@ export default function HoldButton({ onComplete, duration = 1200, idleLabel, hol
         />
         <span className="relative flex flex-col items-center leading-tight">
           {label}
-          {!done && <span className="text-xs font-bold not-italic text-on-accent/65">{hint}</span>}
+          {!done && <span className="text-xs font-bold text-on-accent/65">{hint}</span>}
         </span>
       </button>
     </div>

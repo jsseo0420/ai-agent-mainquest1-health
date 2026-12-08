@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "MAPSCLE 맵슬 | 기구 앞에서 망설이지 마",
+    default: "MAPSCLE 맵슬 | 헬스장 왔어요? 같이 골라 봐요",
     template: "%s | MAPSCLE",
   },
   applicationName: "MAPSCLE",

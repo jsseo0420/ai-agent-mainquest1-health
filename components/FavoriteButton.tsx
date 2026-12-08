@@ -26,7 +26,7 @@ export default function FavoriteButton({
         onClick={async () => {
           setError(await toggleFavorite(equipmentId));
         }}
-        className={`flex h-12 items-center justify-center gap-2 rounded-lg border font-semibold transition-colors disabled:opacity-50 ${
+        className={`flex h-12 items-center justify-center gap-2 rounded-2xl border font-semibold transition-colors disabled:opacity-50 ${
           compact ? "w-12" : ""
         } ${active ? "border-accent bg-accent text-on-accent" : "border-line bg-white text-ink hover:bg-surface"}`}
       >
@@ -36,7 +36,7 @@ export default function FavoriteButton({
       {error && (
         <p
           role="alert"
-          className={compact ? "absolute bottom-14 left-0 w-56 rounded-md bg-night px-2 py-1 text-xs text-white" : "mt-1 text-xs text-red-600"}
+          className={compact ? "absolute bottom-14 left-0 w-56 rounded-xl bg-night px-2 py-1 text-xs text-white" : "mt-1 text-xs text-red-600"}
         >
           {error}
         </p>

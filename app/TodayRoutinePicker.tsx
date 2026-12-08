@@ -25,7 +25,7 @@ function daysBetween(a: string, b: string): number {
 }
 
 function suggest(logs: WorkoutLog[], now: string): Suggestion {
-  if (logs.length === 0) return { group: "legs", lead: "처음이라면 큰 근육부터 시작해요" };
+  if (logs.length === 0) return { group: "legs", lead: "처음엔 큰 근육부터가 좋아요" };
 
   // 부위별 마지막으로 운동한 날 (기구의 첫 주동근 부위 기준)
   const last = new Map<MuscleGroupId, string>();
@@ -90,13 +90,13 @@ export default function TodayRoutinePicker() {
     : ordered.length === 0
       ? "부위를 골라 주세요"
       : ordered.length === 1
-        ? `${ordered[0].name} 루틴 바로 받기`
-        : `${ordered.map((g) => g.name).join("·")} 루틴 받기`;
+        ? `좋아요, ${ordered[0].name} 할래요`
+        : `좋아요, ${ordered.map((g) => g.name).join("·")} 할래요`;
 
   return (
     <section aria-labelledby="today-routine-heading" className="rounded-2xl border border-night-line bg-night-2 p-5">
       <p className="h-5 text-sm text-night-sub">{suggestion?.lead ?? ""}</p>
-      <h2 id="today-routine-heading" className="mt-0.5 text-2xl font-black italic">
+      <h2 id="today-routine-heading" className="mt-0.5 text-2xl font-extrabold">
         {suggestedName ? (
           <>
             오늘은 <span className="text-accent">{suggestedName}</span> 어때요?
@@ -110,7 +110,7 @@ export default function TodayRoutinePicker() {
         type="button"
         onClick={submit}
         disabled={!ready}
-        className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-black italic text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-extrabold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {buttonLabel}
         <span aria-hidden>→</span>

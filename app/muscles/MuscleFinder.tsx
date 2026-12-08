@@ -29,14 +29,14 @@ export default function MuscleFinder() {
   return (
     <>
       <div className="-mx-4 bg-night px-4 pb-2 pt-2 text-white">
-        <div role="group" aria-label="인체 방향" className="grid grid-cols-2 rounded-lg bg-night-2 p-1">
+        <div role="group" aria-label="인체 방향" className="grid grid-cols-2 rounded-2xl bg-night-2 p-1">
           {(["front", "back"] as const).map((v) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => changeView(v)}
-              className={`h-11 rounded-md font-bold transition-colors ${
+              className={`h-11 rounded-xl font-bold transition-colors ${
                 view === v ? "bg-accent text-on-accent" : "text-night-sub hover:text-white"
               }`}
             >
@@ -85,9 +85,9 @@ export default function MuscleFinder() {
       <section id="muscle-results" className="scroll-mt-32 pt-4" aria-live="polite">
         {selected ? (
           <>
-            <h2 className="text-lg font-black italic">
+            <h2 className="text-lg font-extrabold">
               <span className="text-accent-strong">{getMuscle(selected).name}</span> 운동{" "}
-              <span className="text-sm font-normal not-italic text-sub">{results.length}개</span>
+              <span className="text-sm font-normal text-sub">{results.length}개</span>
             </h2>
             <ul className="mt-3 grid grid-cols-2 gap-2.5">
               {results.map((e) => (
@@ -98,7 +98,7 @@ export default function MuscleFinder() {
             </ul>
           </>
         ) : (
-          <p className="rounded-lg bg-surface px-4 py-8 text-center text-sub">
+          <p className="rounded-2xl bg-surface px-4 py-8 text-center text-sub">
             부위를 고르면 맞는 기구가 여기에 나와요
           </p>
         )}

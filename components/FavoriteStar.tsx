@@ -39,7 +39,7 @@ export default function FavoriteStar({
         </span>
       </button>
       {error && (
-        <p role="alert" className="absolute right-1 top-11 w-40 rounded-md bg-night px-2 py-1 text-xs text-white">
+        <p role="alert" className="absolute right-1 top-11 w-40 rounded-xl bg-night px-2 py-1 text-xs text-white">
           {error}
         </p>
       )}

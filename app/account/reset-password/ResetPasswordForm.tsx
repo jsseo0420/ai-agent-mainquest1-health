@@ -18,12 +18,12 @@ export default function ResetPasswordForm() {
 
   if (done) {
     return (
-      <div className="mt-6 rounded-lg bg-accent-bg p-5 text-center">
+      <div className="mt-6 rounded-2xl bg-accent-bg p-5 text-center">
         <p className="font-bold text-accent-strong">비밀번호를 바꿨어요</p>
         <p className="mt-1 text-sm text-sub">다음 로그인부터 새 비밀번호를 쓰세요.</p>
         <Link
           href="/account"
-          className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent"
+          className="mt-4 inline-flex h-11 items-center rounded-2xl bg-accent px-5 font-extrabold text-on-accent"
         >
           내 정보로
         </Link>
@@ -33,14 +33,14 @@ export default function ResetPasswordForm() {
 
   if (auth.status === "signedOut") {
     return (
-      <div className="mt-6 rounded-lg bg-surface p-5 text-center">
+      <div className="mt-6 rounded-2xl bg-surface p-5 text-center">
         <p className="font-bold">링크가 만료됐거나 올바르지 않아요</p>
         <p className="mt-1 text-sm text-sub">
           재설정 메일을 요청한 브라우저에서 링크를 열어 주세요. 그래도 안 되면 메일을 다시 받아 주세요.
         </p>
         <Link
           href="/account"
-          className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent"
+          className="mt-4 inline-flex h-11 items-center rounded-2xl bg-accent px-5 font-extrabold text-on-accent"
         >
           비밀번호 찾기로
         </Link>
@@ -83,7 +83,7 @@ export default function ResetPasswordForm() {
           type="password"
           autoComplete="new-password"
           minLength={6}
-          className="h-12 w-full rounded-lg border border-line px-3 text-base outline-none focus:border-accent"
+          className="h-12 w-full rounded-2xl border border-line px-3 text-base outline-none focus:border-accent"
         />
       </div>
       <div>
@@ -96,7 +96,7 @@ export default function ResetPasswordForm() {
           type="password"
           autoComplete="new-password"
           minLength={6}
-          className="h-12 w-full rounded-lg border border-line px-3 text-base outline-none focus:border-accent"
+          className="h-12 w-full rounded-2xl border border-line px-3 text-base outline-none focus:border-accent"
         />
       </div>
       {error && (
@@ -107,7 +107,7 @@ export default function ResetPasswordForm() {
       <button
         type="submit"
         disabled={saving}
-        className="h-12 w-full rounded-lg bg-accent font-black italic text-on-accent hover:bg-accent-hover disabled:opacity-60"
+        className="h-12 w-full rounded-2xl bg-accent font-extrabold text-on-accent hover:bg-accent-hover disabled:opacity-60"
       >
         {saving ? "바꾸는 중…" : "비밀번호 바꾸기"}
       </button>

@@ -82,7 +82,7 @@ export default function PhotoSearch({ tone = "dark" }: { tone?: "dark" | "light"
         type="button"
         onClick={() => setState({ step: "menu" })}
         aria-label="사진으로 기구 찾기"
-        className={`absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md transition-colors ${
+        className={`absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl transition-colors ${
           tone === "dark" ? "text-white hover:text-accent" : "text-ink hover:text-accent-strong"
         }`}
       >
@@ -103,7 +103,7 @@ export default function PhotoSearch({ tone = "dark" }: { tone?: "dark" | "light"
             onClick={(e) => e.stopPropagation()}
             className="mx-auto w-full max-w-xl rounded-t-2xl bg-night-2 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 text-white"
           >
-            <h2 id="photo-search-title" className="text-xl font-black italic">
+            <h2 id="photo-search-title" className="text-xl font-extrabold">
               사진으로 기구 찾기
             </h2>
             <p className="mt-1 text-sm text-night-sub">기구 전체가 밝게 나오게 찍으면 더 잘 찾아요.</p>
@@ -153,7 +153,7 @@ export default function PhotoSearch({ tone = "dark" }: { tone?: "dark" | "light"
                 <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
               </svg>
             </button>
-            <h2 className="text-lg font-black italic">사진으로 기구 찾기</h2>
+            <h2 className="text-lg font-extrabold">사진으로 기구 찾기</h2>
           </header>
 
           <div className="mx-auto w-full max-w-xl flex-1 overflow-y-auto px-4 pb-6">
@@ -172,9 +172,9 @@ export default function PhotoSearch({ tone = "dark" }: { tone?: "dark" | "light"
 
             <div aria-live="polite" className="mt-5">
               {state.step === "loading" && (
-                <p className="text-center text-lg font-black italic">
+                <p className="text-center text-lg font-extrabold">
                   기구를 알아보는 중<span className="motion-safe:animate-pulse">…</span>
-                  <span className="mt-1 block text-sm font-normal not-italic text-night-sub">10초쯤 걸려요</span>
+                  <span className="mt-1 block text-sm font-normal text-night-sub">10초쯤 걸려요</span>
                 </p>
               )}
               {state.step === "error" && <p className="text-center text-accent">{state.message}</p>}
@@ -187,7 +187,7 @@ export default function PhotoSearch({ tone = "dark" }: { tone?: "dark" | "light"
               <button
                 type="button"
                 onClick={() => setState({ step: "menu" })}
-                className="h-12 rounded-full bg-accent font-black italic text-on-accent hover:bg-accent-hover"
+                className="h-12 rounded-full bg-accent font-extrabold text-on-accent hover:bg-accent-hover"
               >
                 다시 찍기
               </button>
@@ -215,7 +215,7 @@ function Result({ result, onPick }: { result: IdentifyResponse; onPick: () => vo
   if (items.length === 0) {
     return (
       <div className="text-center">
-        <p className="text-lg font-black italic">{result.seen ? "도감에 아직 없는 기구예요" : "기구를 알아보지 못했어요"}</p>
+        <p className="text-lg font-extrabold">{result.seen ? "도감에 아직 없는 기구예요" : "기구를 알아보지 못했어요"}</p>
         <p className="mt-1 text-sm text-night-sub">
           {result.seen
             ? `사진에서 ${result.seen}${iGa(result.seen)} 보이지만 도감에는 아직 없어요.`
@@ -243,7 +243,7 @@ function Result({ result, onPick }: { result: IdentifyResponse; onPick: () => vo
                 i === 0 ? "border-accent bg-night-2" : "border-night-line"
               }`}
             >
-              <EquipmentImage equipment={c.equipment} className="h-14 w-14 shrink-0 rounded-lg" sizes="56px" fit="cover" />
+              <EquipmentImage equipment={c.equipment} className="h-14 w-14 shrink-0 rounded-2xl" sizes="56px" fit="cover" />
               <div className="min-w-0 flex-1">
                 <p className={`text-xs font-bold ${i === 0 ? "text-accent" : "text-night-sub"}`}>
                   {i === 0 ? `가장 비슷해요 · ${matchLabel(c.confidence)}` : matchLabel(c.confidence)}

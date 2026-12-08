@@ -60,7 +60,7 @@ export default function EquipmentBrowser() {
               syncUrl(e.target.value, group);
             }}
             placeholder="기구 이름 검색"
-            className="h-12 w-full rounded-lg border border-night-line bg-night-2 pl-11 pr-14 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
+            className="h-12 w-full rounded-2xl border border-night-line bg-night-2 pl-11 pr-14 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
           />
           <PhotoSearch />
         </div>
@@ -105,7 +105,7 @@ export default function EquipmentBrowser() {
           ))}
         </ul>
       ) : (
-        <div className="mt-3 rounded-lg bg-surface px-4 py-12 text-center">
+        <div className="mt-3 rounded-2xl bg-surface px-4 py-12 text-center">
           <p className="font-semibold">검색 결과가 없어요</p>
           <p className="mt-1 text-sm text-sub">다른 이름으로 검색하거나 필터를 바꿔 보세요.</p>
         </div>

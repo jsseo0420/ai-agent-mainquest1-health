@@ -52,14 +52,14 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
           id="favorite-picker-title"
           ref={titleRef}
           tabIndex={-1}
-          className="min-w-0 truncate text-lg font-black italic tracking-tight outline-none"
+          className="min-w-0 truncate text-lg font-extrabold tracking-tight outline-none"
         >
           기구 추가
         </h2>
         <button
           type="button"
           onClick={onDone}
-          className="ml-auto flex h-11 shrink-0 items-center rounded-full bg-accent px-4 text-sm font-black italic text-on-accent hover:bg-accent-hover"
+          className="ml-auto flex h-11 shrink-0 items-center rounded-full bg-accent px-4 text-sm font-extrabold text-on-accent hover:bg-accent-hover"
         >
           완료{count > 0 ? ` ${count}` : ""}
         </button>
@@ -78,7 +78,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="기구 이름 검색"
-            className="h-12 w-full rounded-lg border border-night-line bg-night-2 pl-11 pr-3 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
+            className="h-12 w-full rounded-2xl border border-night-line bg-night-2 pl-11 pr-3 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
           />
         </div>
         <div role="group" aria-label="부위 필터" className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
@@ -95,7 +95,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {error && (
-          <p role="alert" className="mt-3 rounded-lg bg-surface px-3 py-2 text-sm text-accent-strong">
+          <p role="alert" className="mt-3 rounded-2xl bg-surface px-3 py-2 text-sm text-accent-strong">
             {error}
           </p>
         )}
@@ -103,7 +103,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
           별을 눌러 추가하거나 빼세요 · {results.length}개
         </p>
         {results.length > 0 ? (
-          <ul className="mt-2 overflow-hidden rounded-lg border border-line">
+          <ul className="mt-2 overflow-hidden rounded-2xl border border-line">
             {results.map((e, i) => {
               const on = activeIds.has(e.id);
               return (
@@ -115,7 +115,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
                     onClick={() => toggle(e.id)}
                     className="flex min-h-16 w-full items-center gap-3 px-3 py-2 text-left hover:bg-surface disabled:opacity-50"
                   >
-                    <EquipmentImage equipment={e} className="h-12 w-12 shrink-0 overflow-hidden rounded-md" sizes="48px" />
+                    <EquipmentImage equipment={e} className="h-12 w-12 shrink-0 overflow-hidden rounded-xl" sizes="48px" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-bold">{e.nameKo}</span>
                       <span className="block truncate text-xs text-sub">
@@ -136,7 +136,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
             })}
           </ul>
         ) : (
-          <div className="mt-3 rounded-lg bg-surface px-4 py-12 text-center">
+          <div className="mt-3 rounded-2xl bg-surface px-4 py-12 text-center">
             <p className="font-semibold">검색 결과가 없어요</p>
             <p className="mt-1 text-sm text-sub">다른 이름으로 검색하거나 부위를 바꿔 보세요.</p>
           </div>

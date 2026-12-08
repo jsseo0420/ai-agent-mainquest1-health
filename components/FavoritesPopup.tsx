@@ -121,7 +121,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
             id="favorites-title"
             ref={titleRef}
             tabIndex={-1}
-            className="truncate text-lg font-black italic tracking-tight outline-none"
+            className="truncate text-lg font-extrabold tracking-tight outline-none"
           >
             즐겨찾기
           </h2>
@@ -129,7 +129,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => setAdding(true)}
             aria-haspopup="dialog"
-            className="ml-auto flex h-11 shrink-0 items-center gap-1 rounded-full bg-accent px-4 text-sm font-black italic text-on-accent hover:bg-accent-hover"
+            className="ml-auto flex h-11 shrink-0 items-center gap-1 rounded-full bg-accent px-4 text-sm font-extrabold text-on-accent hover:bg-accent-hover"
           >
             <span aria-hidden>+</span> 기구 추가
           </button>

@@ -16,7 +16,7 @@ export default function SearchForm({ tone = "light" }: { tone?: "light" | "dark"
         type="search"
         enterKeyHint="search"
         placeholder="기구 이름 검색 (예: 레그 프레스)"
-        className={`h-12 w-full rounded-lg border pl-11 pr-14 text-base outline-none focus:border-accent ${
+        className={`h-12 w-full rounded-2xl border pl-11 pr-14 text-base outline-none focus:border-accent ${
           tone === "dark"
             ? "border-night-line bg-night-2 text-white placeholder:text-night-sub"
             : "border-line bg-surface focus:bg-white"

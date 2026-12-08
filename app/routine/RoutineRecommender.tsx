@@ -142,7 +142,7 @@ export default function RoutineRecommender() {
   }
 
   const errorBox = error && (
-    <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+    <p role="alert" className="mt-4 rounded-2xl bg-red-50 p-3 text-sm text-red-700">
       {error}
     </p>
   );
@@ -163,7 +163,7 @@ export default function RoutineRecommender() {
               priority
             />
           </div>
-          <h2 className="text-2xl font-black italic leading-tight">
+          <h2 className="text-2xl font-extrabold leading-tight">
             결과지 한 장으로
             <br />
             <span className="text-accent">내 루틴까지</span>
@@ -187,7 +187,7 @@ export default function RoutineRecommender() {
           />
           <label
             htmlFor="sheet-photo"
-            className="mt-4 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover"
+            className="mt-4 flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-accent text-lg font-extrabold text-on-accent hover:bg-accent-hover"
           >
             <CameraIcon />
             결과지 사진 올리기
@@ -197,7 +197,7 @@ export default function RoutineRecommender() {
             <button
               type="button"
               onClick={() => void trySample()}
-              className="h-11 rounded-lg border border-night-line text-sm font-bold hover:border-accent"
+              className="h-11 rounded-2xl border border-night-line text-sm font-bold hover:border-accent"
             >
               예시 결과지로 해 보기
             </button>
@@ -207,7 +207,7 @@ export default function RoutineRecommender() {
                 setError(null);
                 setStep("confirm");
               }}
-              className="h-11 rounded-lg border border-night-line text-sm font-bold hover:border-accent"
+              className="h-11 rounded-2xl border border-night-line text-sm font-bold hover:border-accent"
             >
               수치 직접 입력하기
             </button>
@@ -227,7 +227,7 @@ export default function RoutineRecommender() {
         <section>
           <div className="-mx-4 bg-night px-4 pb-5 pt-1 text-white">
             <Steps step={step} />
-            <h2 className="mt-4 text-2xl font-black italic">수치를 확인해 주세요</h2>
+            <h2 className="mt-4 text-2xl font-extrabold">수치를 확인해 주세요</h2>
             <p className="mt-1 text-sm text-night-sub">
               결과지와 다른 값이 있으면 고쳐 주세요. 읽지 못한 칸은 비어 있어요.
             </p>
@@ -253,7 +253,7 @@ export default function RoutineRecommender() {
                     value={inputs[f.key]}
                     placeholder="모름"
                     onChange={(e) => setInputs((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                    className={`h-12 w-full rounded-lg border px-3 text-base font-bold outline-none focus:border-accent ${
+                    className={`h-12 w-full rounded-2xl border px-3 text-base font-bold outline-none focus:border-accent ${
                       empty ? "border-dashed border-accent bg-accent-bg" : "border-line bg-white"
                     }`}
                   />
@@ -263,7 +263,7 @@ export default function RoutineRecommender() {
           </div>
 
           {consistencyWarnings(toMeasurements(inputs)).map((w) => (
-            <p key={w} className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+            <p key={w} className="mt-3 rounded-2xl bg-amber-50 p-3 text-sm text-amber-800">
               {w}
             </p>
           ))}
@@ -273,11 +273,11 @@ export default function RoutineRecommender() {
           <button
             type="button"
             onClick={() => void recommend()}
-            className="mt-5 h-14 w-full rounded-lg bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover"
+            className="mt-5 h-14 w-full rounded-2xl bg-accent text-lg font-extrabold text-on-accent hover:bg-accent-hover"
           >
             이 수치로 루틴 받기
           </button>
-          <button type="button" onClick={restart} className="mt-2 h-11 w-full rounded-lg text-sm text-sub hover:bg-surface">
+          <button type="button" onClick={restart} className="mt-2 h-11 w-full rounded-2xl text-sm text-sub hover:bg-surface">
             사진 다시 올리기
           </button>
         </section>
@@ -338,7 +338,7 @@ function SexPicker({ sex, onChange, dark = false }: { sex: Sex | null; onChange:
             type="button"
             aria-pressed={sex === value}
             onClick={() => onChange(value)}
-            className={`h-11 rounded-lg border text-sm font-bold transition-colors ${
+            className={`h-11 rounded-2xl border text-sm font-bold transition-colors ${
               sex === value
                 ? "border-accent bg-accent text-on-accent"
                 : dark
@@ -404,7 +404,7 @@ function Gauge({
         <p className="text-sm font-bold">{label}</p>
         <p className="text-sm">
           {value != null && (
-            <span className="mr-1.5 font-black italic">
+            <span className="mr-1.5 font-extrabold">
               {value}
               {unit}
             </span>
@@ -458,8 +458,8 @@ function RoutineResult({
     <section>
       <div className="-mx-4 bg-night px-4 pb-5 pt-1 text-white">
         <Steps step="result" />
-        <p className="mt-4 text-sm font-bold italic text-accent">이번 목표</p>
-        <h2 className="text-2xl font-black italic">{a.goal}</h2>
+        <p className="mt-4 text-sm font-bold text-accent">이번 목표</p>
+        <h2 className="text-2xl font-extrabold">{a.goal}</h2>
 
         <div className="mt-4 space-y-4">
           <Gauge
@@ -510,7 +510,7 @@ function RoutineResult({
             aria-selected={i === day}
             onClick={() => setDay(i)}
             className={`-mb-px h-12 flex-1 border-b-2 text-[15px] transition-colors ${
-              i === day ? "border-ink font-black italic text-ink" : "border-transparent text-sub"
+              i === day ? "border-ink font-extrabold text-ink" : "border-transparent text-sub"
             }`}
           >
             Day {i + 1}
@@ -520,22 +520,22 @@ function RoutineResult({
 
       {current && (
         <div role="tabpanel" className="pt-4">
-          <h3 className="font-black italic">{current.title}</h3>
+          <h3 className="font-extrabold">{current.title}</h3>
           <ul className="mt-3 space-y-2.5">
             {current.exercises.map((ex, i) => {
               const equipment = getEquipmentById(ex.id)!;
               return (
-                <li key={`${ex.id}-${i}`} className="rounded-lg border border-line p-2.5">
+                <li key={`${ex.id}-${i}`} className="rounded-2xl border border-line p-2.5">
                   <Link href={`/equipment/${equipment.slug}`} className="flex items-center gap-3">
                     <EquipmentImage
                       equipment={equipment}
-                      className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line"
+                      className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line"
                       sizes="56px"
                       fit="cover"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="font-bold">{equipment.nameKo}</p>
-                      <p className="font-black italic text-accent-strong">
+                      <p className="font-extrabold text-accent-strong">
                         {ex.sets}세트 × {formatReps(ex.reps)}
                       </p>
                     </div>
@@ -546,7 +546,7 @@ function RoutineResult({
                   <p className="mt-2 text-sm text-sub">{ex.reason}</p>
                   <Link
                     href={`/logs?equipment=${equipment.id}`}
-                    className="mt-2 flex h-11 items-center justify-center rounded-md bg-night text-sm font-black italic text-white hover:bg-night-2"
+                    className="mt-2 flex h-11 items-center justify-center rounded-xl bg-night text-sm font-extrabold text-white hover:bg-night-2"
                   >
                     + 기록
                   </Link>
@@ -558,14 +558,14 @@ function RoutineResult({
       )}
 
       {routine.cardio_note && (
-        <div className="mt-4 rounded-lg bg-accent-bg p-4">
+        <div className="mt-4 rounded-2xl bg-accent-bg p-4">
           <p className="text-sm font-bold text-accent-strong">유산소</p>
           <p className="mt-1 text-sm">{routine.cardio_note}</p>
         </div>
       )}
       {routine.caution && (
-        <div className="mt-3 flex gap-3 rounded-lg bg-night p-4 text-white">
-          <span aria-hidden className="font-black text-accent">
+        <div className="mt-3 flex gap-3 rounded-2xl bg-night p-4 text-white">
+          <span aria-hidden className="font-extrabold text-accent">
             !
           </span>
           <div>
@@ -580,10 +580,10 @@ function RoutineResult({
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-2">
-        <button type="button" onClick={onEdit} className="h-11 rounded-lg border border-line text-sm font-bold hover:bg-surface">
+        <button type="button" onClick={onEdit} className="h-11 rounded-2xl border border-line text-sm font-bold hover:bg-surface">
           수치 고치기
         </button>
-        <button type="button" onClick={onRestart} className="h-11 rounded-lg border border-line text-sm font-bold hover:bg-surface">
+        <button type="button" onClick={onRestart} className="h-11 rounded-2xl border border-line text-sm font-bold hover:bg-surface">
           처음부터 하기
         </button>
       </div>

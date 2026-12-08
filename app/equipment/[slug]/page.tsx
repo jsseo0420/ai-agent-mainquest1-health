@@ -62,7 +62,7 @@ async function EquipmentDetail({
       <ol className="space-y-3">
         {equipment.steps.map((step, i) => (
           <li key={i} className="flex gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-black italic text-on-accent">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-accent text-sm font-extrabold text-on-accent">
               {i + 1}
             </span>
             <p className="pt-0.5 leading-relaxed">{step}</p>
@@ -75,18 +75,18 @@ async function EquipmentDetail({
         type="button"
         data-go-tab="tips"
         aria-label={`TIP ${equipment.tips.length}개 보기`}
-        className="mt-6 flex h-12 w-full items-center rounded-lg bg-accent bg-[url(/images/ui/tip-button.webp)] bg-[length:auto_100%] bg-right bg-no-repeat px-4 text-left text-on-accent active:opacity-90"
+        className="mt-6 flex h-12 w-full items-center rounded-2xl bg-accent bg-[url(/images/ui/tip-button.webp)] bg-[length:auto_100%] bg-right bg-no-repeat px-4 text-left text-on-accent active:opacity-90"
       >
-        <span className="flex items-center gap-1.5 italic">
+        <span className="flex items-center gap-1.5">
           <span className="text-sm font-bold">mapscle</span>
-          <span className="rounded bg-night px-2 py-0.5 text-lg font-black leading-tight text-accent">TIP!</span>
+          <span className="rounded bg-night px-2 py-0.5 text-lg font-extrabold leading-tight text-accent">TIP!</span>
         </span>
       </button>
       {/* 탭에 가려 주의사항을 놓치지 않게 자세 탭 끝에서 한 번 더 알려 준다 */}
       <button
         type="button"
         data-go-tab="cautions"
-        className="mt-2 flex h-12 w-full items-center justify-between rounded-lg bg-night px-4 text-left text-sm text-white"
+        className="mt-2 flex h-12 w-full items-center justify-between rounded-2xl bg-night px-4 text-left text-sm text-white"
       >
         <span>
           <span className="font-bold text-accent">주의사항 {equipment.cautions.length}개</span>를 꼭 확인하세요
@@ -98,7 +98,7 @@ async function EquipmentDetail({
 
   const musclesPanel = (
     <section aria-label="자극 부위">
-      <div className="flex justify-center gap-2 rounded-lg bg-surface p-4">
+      <div className="flex justify-center gap-2 rounded-2xl bg-surface p-4">
         <BodyMap
           view="front"
           primary={equipment.primaryMuscles}
@@ -126,8 +126,8 @@ async function EquipmentDetail({
     <section aria-label="주의사항">
       <ul className="space-y-2">
         {equipment.cautions.map((c, i) => (
-          <li key={i} className="flex gap-3 rounded-lg bg-night p-4 text-white">
-            <span aria-hidden className="font-black text-accent">
+          <li key={i} className="flex gap-3 rounded-2xl bg-night p-4 text-white">
+            <span aria-hidden className="font-extrabold text-accent">
               !
             </span>
             <p className="leading-relaxed">{c}</p>
@@ -141,8 +141,8 @@ async function EquipmentDetail({
     <section aria-label="TIP">
       <ul className="space-y-2">
         {equipment.tips.map((t, i) => (
-          <li key={i} className="flex gap-3 rounded-lg bg-surface p-4">
-            <span aria-hidden className="shrink-0 pt-0.5 text-xs font-black italic text-accent-strong">
+          <li key={i} className="flex gap-3 rounded-2xl bg-surface p-4">
+            <span aria-hidden className="shrink-0 pt-0.5 text-xs font-extrabold text-accent-strong">
               TIP
             </span>
             <p className="leading-relaxed">{t}</p>
@@ -157,7 +157,7 @@ async function EquipmentDetail({
       <PageHeader title={equipment.nameKo} backHref="/equipment" backLabel="기구 목록으로" tone="dark" />
 
       <figure className="-mx-4 bg-night px-4 pb-4 pt-1 text-white">
-        <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-lg" />
+        <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-2xl" />
         <figcaption className="mt-3 flex items-baseline justify-between gap-3">
           <span className="text-sm text-night-sub">
             {equipment.nameEn} · {equipmentTypeName(equipment.type)}
@@ -188,7 +188,7 @@ async function EquipmentDetail({
           <FavoriteButton equipmentId={equipment.id} compact />
           <Link
             href={`/logs?equipment=${equipment.id}`}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-accent font-black italic text-on-accent hover:bg-accent-hover"
+            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-accent font-extrabold text-on-accent hover:bg-accent-hover"
           >
             + 기록 추가
           </Link>

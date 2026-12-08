@@ -29,7 +29,7 @@ export default function Home() {
         <TodayRoutinePicker />
       </div>
 
-      <h2 className="mt-7 text-sm font-bold text-night-sub">찾아보기</h2>
+      <h2 className="mt-7 text-sm font-bold text-night-sub">뭘 찾아볼까요?</h2>
       <div className="mt-2">
         <QuickTiles />
       </div>

@@ -30,7 +30,8 @@
 
 ## 코드 규칙
 
-- 화면 문구는 한국어 해요체로 쓴다 (예: "검색 결과가 없어요"). 오류 문구도 사용자가 할 일을 알려준다
+- 화면 문구는 한국어 해요체로, 친구에게 말 거는 듯 가볍게 쓴다 (예: "검색 결과가 없어요", "같이 골라 봐요"). 명령조·영어 라벨(READY 등)은 피한다. 오류 문구도 사용자가 할 일을 알려준다
+- 글자는 기울이지 않는다(`italic` 금지, 로고만 예외). 굵은 제목·버튼은 `font-extrabold`, 카드·입력칸은 `rounded-2xl`, 버튼·칩은 `rounded-full`
 - 화면 컴포넌트는 Supabase나 `localStorage`를 직접 호출하지 않고 `lib/storage/`의 함수와 훅만 쓴다
 - 로그인과 데이터 조회는 브라우저에서 한다. 서버에서 세션(`cookies()`)을 읽으면 Cache Components 때문에 정적 페이지가 깨지므로, 꼭 필요하면 먼저 `node_modules/next/dist/docs/01-app/02-guides/authentication-with-cache-components.md`를 읽는다
 - `params`, `searchParams`, `useSearchParams`를 쓰는 부분은 `<Suspense>` 안에 둔다
