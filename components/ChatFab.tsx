@@ -40,6 +40,8 @@ export default function ChatFab() {
       ref={ref}
       href={href}
       aria-label={detail ? "이 운동 물어보기" : "운동 물어보기"}
+      // 기구 상세를 닫을 때 덮개(lib/detail-morph.ts)에 함께 복사된다
+      data-morph-keep
       className={`fixed right-4 z-30 h-14 w-14 overflow-hidden rounded-2xl bg-accent p-[2.5px] shadow-lg shadow-black/30 active:scale-95 ${
         raised
           ? "bottom-[calc(3.5rem+env(safe-area-inset-bottom)+5rem)]"
