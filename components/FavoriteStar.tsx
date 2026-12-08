@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toggleFavorite, useFavorites } from "@/lib/storage/favorites";
-import { StarIcon } from "./BottomNav";
+import StarIcon from "./StarIcon";
 
 // 목록 카드 위에 얹는 작은 즐겨찾기 버튼. 상세 화면의 큰 버튼은 FavoriteButton.
 export default function FavoriteStar({

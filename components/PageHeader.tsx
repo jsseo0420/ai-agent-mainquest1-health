@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavoritesButton } from "./FavoritesPopup";
 
 type Props = {
   title: string;
@@ -29,7 +30,9 @@ export default function PageHeader({ title, backHref, backLabel = "뒤로", tone
           </svg>
         </Link>
       )}
-      <h1 className={`truncate text-lg font-black italic tracking-tight ${backHref ? "" : "px-2"}`}>{title}</h1>
+      <h1 className={`min-w-0 truncate text-lg font-black italic tracking-tight ${backHref ? "" : "px-2"}`}>{title}</h1>
+      {/* 오른쪽 위: 즐겨찾기 팝업을 여는 별 */}
+      <FavoritesButton tone={tone} />
     </header>
   );
 }

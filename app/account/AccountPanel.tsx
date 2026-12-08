@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { openFavorites } from "@/components/FavoritesPopup";
 import { deleteAccount, requestPasswordReset, signIn, signOut, signUp, useAuth } from "@/lib/auth";
 import { useFavorites } from "@/lib/storage/favorites";
 import { useWorkoutLogs } from "@/lib/storage/logs";
@@ -83,10 +84,10 @@ function Profile({ userId, email, onDeleted }: { userId: string; email: string; 
         )}
 
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <Link href="/favorites" className="rounded-lg bg-night-2 p-4 hover:bg-night-line">
+          <button type="button" onClick={openFavorites} className="rounded-lg bg-night-2 p-4 text-left hover:bg-night-line">
             <p className="text-sm text-night-sub">즐겨찾기</p>
             <p className="text-2xl font-black italic">{favorites.length}</p>
-          </Link>
+          </button>
           <Link href="/logs" className="rounded-lg bg-night-2 p-4 hover:bg-night-line">
             <p className="text-sm text-night-sub">운동 기록</p>
             <p className="text-2xl font-black italic">{logs.length}</p>

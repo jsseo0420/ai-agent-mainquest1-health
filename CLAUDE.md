@@ -16,6 +16,7 @@
 - `components/Splash.tsx`: 앱 시작 화면. 레이아웃에서 그리며, 함께 넣는 인라인 스크립트(`lib/storage/onboarding.ts`의 `startupScript`)가 화면이 그려지기 전에 ① 첫 방문자를 `/welcome`으로 보내고 ② 세션 첫 화면이면 스플래시를 띄운다
 - `app/welcome/`: 첫 방문 온보딩
 - `components/Logo.tsx`: MAPSCLE 로고. 온보딩·홈은 `bg-night`(검정), 나머지는 흰 배경
+- `components/FavoritesPopup.tsx`: 헤더 오른쪽 위 별 버튼(`FavoritesButton`)과 즐겨찾기 팝업. 팝업은 레이아웃에서 한 번 그리고 `openFavorites()`로 연다. 예전 `/favorites` 주소는 홈으로 옮긴 뒤 팝업을 연다. "+ 기구 추가"는 팝업 위에 `FavoritePicker.tsx`(기구 고르기 창)를 겹쳐 연다
 - `app/`: 화면. 서버 컴포넌트가 기본이고, 상태·브라우저 API가 필요한 부분만 `"use client"` 파일로 분리한다 (예: `EquipmentBrowser.tsx`, `MuscleFinder.tsx`)
 - `components/`: 공통 컴포넌트. 인체 그림은 `BodyMap.tsx`
 - `data/equipment.ts`, `data/muscles.ts`: 기구·부위 데이터. 기구는 DB가 아니라 이 파일에 있다
