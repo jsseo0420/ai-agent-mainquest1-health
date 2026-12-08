@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import AuthSync from "@/components/AuthSync";
 import BottomNav from "@/components/BottomNav";
+import FavoritesPopup from "@/components/FavoritesPopup";
 import Splash from "@/components/Splash";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Splash />
         <div className="mx-auto min-h-full max-w-xl px-4 pb-24">{children}</div>
         <BottomNav />
+        <FavoritesPopup />
         <AuthSync />
       </body>
     </html>

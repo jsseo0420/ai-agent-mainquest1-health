@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toggleFavorite, useFavorites } from "@/lib/storage/favorites";
-import { StarIcon } from "./BottomNav";
+import StarIcon from "./StarIcon";
 
 // compact: 하단 고정 버튼 줄에서 쓰는 아이콘만 있는 정사각형 버튼
 export default function FavoriteButton({

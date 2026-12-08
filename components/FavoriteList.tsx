@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import EquipmentTile from "@/components/EquipmentTile";
+import EquipmentTile from "./EquipmentTile";
 import { getEquipmentById, type Equipment } from "@/data/equipment";
 import { getMuscle, muscleGroups, type MuscleGroupId } from "@/data/muscles";
 import { useFavorites, type Favorite } from "@/lib/storage/favorites";
@@ -12,7 +12,8 @@ function groupOf(e: Equipment): MuscleGroupId {
   return getMuscle(e.primaryMuscles[0]).group;
 }
 
-export default function FavoriteList() {
+// onAdd: 비어 있을 때 "기구 둘러보기"를 누르면 부르는 함수 (팝업에서는 기구 고르기 창을 연다)
+export default function FavoriteList({ onAdd }: { onAdd: () => void }) {
   const { favorites, loading } = useFavorites();
   const [filter, setFilter] = useState<MuscleGroupId | null>(null);
   // 이 화면에서 해제해도 카드가 바로 사라지지 않게, 화면을 연 동안 본 즐겨찾기를 모두 기억해 둔다.
@@ -34,7 +35,7 @@ export default function FavoriteList() {
 
   return (
     <>
-      <div className="sticky top-14 z-10 -mx-4 bg-night px-4 pb-3 pt-1">
+      <div className="sticky top-0 z-10 -mx-4 bg-night px-4 pb-3 pt-1">
         {loading || items.length === 0 ? (
           <p className="h-11 py-3 text-sm text-night-sub">
             {loading ? "불러오는 중…" : "자주 쓰는 기구를 모아 두는 곳이에요"}
@@ -56,13 +57,14 @@ export default function FavoriteList() {
       {loading ? null : items.length === 0 ? (
         <div className="mt-4 rounded-lg bg-surface px-4 py-12 text-center">
           <p className="font-bold">아직 즐겨찾기한 기구가 없어요</p>
-          <p className="mt-1 text-sm text-sub">기구 카드나 상세 화면의 ☆을 눌러 보세요.</p>
-          <Link
-            href="/equipment"
+          <p className="mt-1 text-sm text-sub">기구 카드나 상세 화면의 ☆, 또는 위의 “+ 기구 추가”를 눌러 보세요.</p>
+          <button
+            type="button"
+            onClick={onAdd}
             className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent hover:bg-accent-hover"
           >
             기구 둘러보기
-          </Link>
+          </button>
         </div>
       ) : (
         <div className="space-y-6 pt-4">
@@ -98,7 +100,7 @@ export default function FavoriteList() {
   );
 }
 
-function Chip({
+export function Chip({
   active,
   onClick,
   children,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavoritesButton } from "@/components/FavoritesPopup";
 import Logo from "@/components/Logo";
 import SearchForm from "@/components/SearchForm";
 import { Greeting, QuickTiles, WeekCard } from "./HomeMe";
@@ -11,6 +12,7 @@ export default function Home() {
     <main className="-mx-4 -mb-24 min-h-dvh bg-night px-4 pb-28 text-white">
       <header className="flex h-14 items-center">
         <Logo tone="dark" />
+        <FavoritesButton tone="dark" />
       </header>
 
       <Greeting />
