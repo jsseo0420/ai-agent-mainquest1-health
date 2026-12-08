@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useScrollMemory } from "@/lib/scroll-memory";
 
 // 홈에서 누른 화면(오늘의 루틴·기구로 찾기·부위로 찾기·결과지로 루틴·내 헬스장)을 홈 위에 띄우는 팝업.
 // app/@modal/(.)xxx 에서 쓴다. 주소는 그 화면 주소로 바뀌므로 뒤로 가기를 누르면 닫히고,
@@ -12,10 +13,13 @@ import { useEffect, useRef } from "react";
 export default function PageModal({ title, children }: { title: string; children: React.ReactNode }) {
   const router = useRouter();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // 상세 화면에 갔다가 뒤로 돌아오면 내려 보던 위치로 되돌린다.
+  useScrollMemory(scrollRef);
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    titleRef.current?.focus();
+    titleRef.current?.focus({ preventScroll: true });
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -43,7 +47,7 @@ export default function PageModal({ title, children }: { title: string; children
         aria-labelledby="page-modal-title"
         className="relative mx-auto flex h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white"
       >
-        <div data-sheet-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div ref={scrollRef} data-sheet-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <header className="sticky top-0 z-20 -mx-4 flex h-14 items-center gap-1 bg-night pl-4 pr-2 text-white">
             <h2
               id="page-modal-title"
