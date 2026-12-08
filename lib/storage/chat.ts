@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { getAuthState } from "@/lib/auth";
 import type { Refusal, Source } from "@/lib/chat/types";
 import { getSupabase } from "@/lib/supabase/client";
@@ -36,6 +37,43 @@ export function writeChatMessages(messages: ChatMessage[]) {
 
 export function clearChat() {
   conversation.write(EMPTY);
+}
+
+// ---------- AI 질문 동의 (이 기기 기준) ----------
+// 동의한 경우에만 질문을 보낼 수 있다. 동의 문구를 바꾸면 CONSENT_VERSION을 올려 다시 묻는다.
+// 철회는 내 정보 > 앱 > AI 질문 동의에서 한다(철회하면 이 기기 대화도 지운다).
+
+export const CONSENT_VERSION = "2026-12-08";
+type Consent = { version: string; agreedAt: string };
+const consent = createLocalStore<Consent | null>("health-dogam:chat-consent", null);
+
+const noop = () => () => {};
+
+/** 동의 상태. 첫 렌더(서버·하이드레이션 전)에는 "loading"이라 동의 창이 깜빡이지 않는다 */
+export function useChatConsent(): "loading" | "agreed" | "none" {
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const value = consent.useValue();
+  if (!hydrated) return "loading";
+  return value?.version === CONSENT_VERSION ? "agreed" : "none";
+}
+
+/** 동의한 날짜(지금 버전에 동의했을 때만) */
+export function useChatConsentDate(): string | null {
+  const value = consent.useValue();
+  return value?.version === CONSENT_VERSION ? value.agreedAt : null;
+}
+
+export function hasChatConsent(): boolean {
+  return consent.read()?.version === CONSENT_VERSION;
+}
+
+export function agreeChat() {
+  consent.write({ version: CONSENT_VERSION, agreedAt: new Date().toISOString() });
+}
+
+export function withdrawChat() {
+  consent.write(null);
+  clearChat();
 }
 
 // ---------- 하루 질문 수 (브라우저 기준) ----------
