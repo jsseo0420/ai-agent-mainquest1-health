@@ -4,6 +4,7 @@
 - 화면 칸: 상세 맨 위 **4:3 가로**. Veo는 16:9로 나오므로 아래 "변환"에서 4:3으로 자른다. 가운데에 사람과 기구가 다 들어오게 찍게 한다
 - 그림체: 온보딩·동작 그림과 같다. 얼굴 없는 밝은 회색 실루엣, 주황(#ff4d2e) 테두리, 무광 검정·회색 기구, 흰 배경, 주동근만 주황색
 - **가장 중요한 요령:** 이미 있는 동작 그림(`public/images/equipment/<ID>-illust.jpg` 또는 `<ID>.jpg`)을 **시작 이미지로 함께 올린다.** 그림체·기구 모양이 그림과 똑같이 이어져서, 상세 화면에서 영상이 끝나도 그림과 어긋나지 않는다
+- 첫 영상(레그 프레스, 2026-12-07)은 그림체·반복은 잘 맞았지만 동작 폭이 작았다. 그래서 공통 틀에 "동작 범위를 크게" 문장을 더했다. 둘째 영상(체스트 프레스)은 팔을 뻗을 때 가슴 주황색이 옅어져서 "주황 부위는 모든 장면에서 같은 색" 문장도 더했다
 - 저장: 받은 영상을 대화창에 올리고 어느 운동인지 알려 주면 변환해서 `public/videos/<ID>.mp4`로 넣고 `data/equipment.ts`의 `video`를 채운다
 
 ---
@@ -11,11 +12,11 @@
 ## 공통 틀 (영문, `{MOTION}` 자리에 운동별 한 줄)
 
 ```
-Animate this illustration into a seamless looping fitness demonstration clip. Keep the exact same flat vector art style: a faceless light-gray human silhouette with a clean orange (#ff4d2e) outline, the target muscles filled solid orange, matte black and gray gym equipment, on a plain pure white background. {MOTION} Show exactly one slow, controlled repetition at a steady beginner-friendly tempo, and end in the same pose as the first frame so the clip loops smoothly. Locked-off static camera at a three-quarter side view, the whole body and equipment centered with white space on every side. No text, no logos, no other people, no camera movement, no background change, no sound.
+Animate this illustration into a seamless looping fitness demonstration clip. Keep the exact same flat vector art style: a faceless light-gray human silhouette with a clean orange (#ff4d2e) outline, the target muscles filled solid orange, matte black and gray gym equipment, on a plain pure white background. The orange muscle areas stay the same solid orange in every frame. {MOTION} Make the movement clearly visible with a full range of motion, so the limbs travel a large, obvious distance between the start and the end of the repetition. Show exactly one slow, controlled repetition at a steady beginner-friendly tempo, and end in the same pose as the first frame so the clip loops smoothly. Locked-off static camera at a three-quarter side view, the whole body and equipment centered with white space on every side. No text, no logos, no other people, no camera movement, no background change, no sound.
 ```
 
 ### 한국어 대응
-이 그림을 끊김 없이 반복되는 운동 시범 영상으로 움직여 줘. 그림체는 그대로: 얼굴 없는 밝은 회색 실루엣에 주황 테두리, 주동근은 주황으로 채움, 무광 검정·회색 기구, 흰 배경. {동작} 입문자에게 맞는 느리고 일정한 속도로 정확히 한 번 반복하고, 첫 장면과 같은 자세로 끝나서 자연스럽게 반복되게. 카메라는 3/4 측면에 고정, 몸과 기구 전체가 가운데에 사방 여백과 함께. 글자·로고·다른 사람·카메라 움직임·배경 변화·소리 없음.
+이 그림을 끊김 없이 반복되는 운동 시범 영상으로 움직여 줘. 그림체는 그대로: 얼굴 없는 밝은 회색 실루엣에 주황 테두리, 주동근은 주황으로 채움, 무광 검정·회색 기구, 흰 배경. {동작} 동작 범위를 크게 해서 시작과 끝의 차이가 분명히 보이게. 입문자에게 맞는 느리고 일정한 속도로 정확히 한 번 반복하고, 첫 장면과 같은 자세로 끝나서 자연스럽게 반복되게. 카메라는 3/4 측면에 고정, 몸과 기구 전체가 가운데에 사방 여백과 함께. 글자·로고·다른 사람·카메라 움직임·배경 변화·소리 없음.
 
 | 칸 | 내용 |
 |---|---|
