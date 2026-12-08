@@ -45,10 +45,10 @@ export default function WorkoutLogs() {
       />
 
       <section aria-live="polite" className="pt-4">
-        <h2 className="font-black italic">
+        <h2 className="font-extrabold">
           {formatDate(selected)}
           {selected === today() && <span className="ml-1 text-accent-strong">오늘</span>}
-          {!loading && <span className="ml-2 text-sm font-normal not-italic text-sub">{dayLogs.length}개</span>}
+          {!loading && <span className="ml-2 text-sm font-normal text-sub">{dayLogs.length}개</span>}
         </h2>
 
         {loading ? (
@@ -68,7 +68,7 @@ export default function WorkoutLogs() {
         <button
           type="button"
           onClick={() => setSheet({ equipmentId: "" })}
-          className="mt-3 flex h-12 w-full items-center justify-center rounded-lg border-2 border-dashed border-line font-bold text-sub hover:border-accent hover:text-accent-strong"
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-2xl border-2 border-dashed border-line font-bold text-sub hover:border-accent hover:text-accent-strong"
         >
           + 이 날짜에 기록 추가
         </button>
@@ -125,7 +125,7 @@ function MonthCalendar({
         >
           ‹
         </button>
-        <p className="font-black italic">
+        <p className="font-extrabold">
           {year}년 {month + 1}월
         </p>
         <button
@@ -159,9 +159,9 @@ function MonthCalendar({
               aria-selected={isSelected}
               aria-label={`${month + 1}월 ${day}일${logged ? ", 운동함" : ""}`}
               onClick={() => onSelect(key)}
-              className={`mx-auto flex h-11 w-11 flex-col items-center justify-center rounded-md text-sm transition-colors ${
+              className={`mx-auto flex h-11 w-11 flex-col items-center justify-center rounded-xl text-sm transition-colors ${
                 isSelected
-                  ? "bg-accent font-black text-on-accent"
+                  ? "bg-accent font-extrabold text-on-accent"
                   : key === todayKey
                     ? "border border-night-line font-bold"
                     : logged
@@ -186,7 +186,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
   const equipment = getEquipmentById(log.equipmentId);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="flex items-start gap-3 rounded-lg border border-line p-3">
+    <li className="flex items-start gap-3 rounded-2xl border border-line p-3">
       <div className="min-w-0 flex-1">
         {equipment ? (
           <Link href={`/equipment/${equipment.slug}`} className="font-bold hover:underline">
@@ -195,7 +195,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
         ) : (
           <p className="font-bold text-sub">삭제된 기구</p>
         )}
-        <p className="mt-0.5 font-bold italic text-accent-strong">
+        <p className="mt-0.5 font-bold text-accent-strong">
           {log.weightKg}kg × {log.reps}회 × {log.sets}세트
         </p>
         {log.memo && <p className="mt-1 text-sm text-sub">{log.memo}</p>}
@@ -210,7 +210,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
         onClick={async () => {
           if (window.confirm("이 기록을 삭제할까요?")) setError(await deleteWorkoutLog(log.id));
         }}
-        className="h-11 shrink-0 rounded-md px-3 text-sm text-sub hover:bg-surface hover:text-red-600"
+        className="h-11 shrink-0 rounded-xl px-3 text-sm text-sub hover:bg-surface hover:text-red-600"
       >
         삭제
       </button>

@@ -45,7 +45,7 @@ export default function LoadingOverlay({
   return (
     <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-night px-8 text-white">
       {kind === "extract" && preview ? (
-        <div className="relative h-40 w-32 overflow-hidden rounded-md bg-white">
+        <div className="relative h-40 w-32 overflow-hidden rounded-xl bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- 사용자가 고른 사진의 미리보기(blob URL) */}
           <img src={preview} alt="" className="h-full w-full object-cover opacity-80" />
           <span
@@ -55,11 +55,11 @@ export default function LoadingOverlay({
         </div>
       ) : (
         <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-night-line">
-          <span className="text-3xl font-black italic text-accent">{kind === "extract" ? "8" : "3"}</span>
+          <span className="text-3xl font-extrabold text-accent">{kind === "extract" ? "8" : "3"}</span>
         </div>
       )}
 
-      <h2 className="mt-6 text-2xl font-black italic">{title}</h2>
+      <h2 className="mt-6 text-2xl font-extrabold">{title}</h2>
 
       <div className="mt-5 w-full max-w-xs">
         <div
@@ -75,7 +75,7 @@ export default function LoadingOverlay({
             style={{ width: `${percent}%` }}
           />
         </div>
-        <p className="mt-1.5 text-right text-sm font-bold italic text-accent">{percent}%</p>
+        <p className="mt-1.5 text-right text-sm font-bold text-accent">{percent}%</p>
 
         <ol className="mt-3 space-y-2 text-sm" aria-live="polite">
           {items.map((label, i) => (

@@ -172,7 +172,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
             autoComplete="nickname"
             enterKeyHint="next"
             placeholder="닉네임"
-            className="h-16 w-full border-b-2 border-night-line bg-transparent text-center text-3xl font-black text-white outline-none placeholder:text-night-line focus:border-accent"
+            className="h-16 w-full border-b-2 border-night-line bg-transparent text-center text-3xl font-extrabold text-white outline-none placeholder:text-night-line focus:border-accent"
           />
           <p aria-live="polite" className="mt-3 h-5 text-sm text-accent">
             {nicknameValid ? "멋진 닉네임이에요!" : ""}
@@ -341,7 +341,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
                 save({ experience: value });
                 go("minutes", value === "beginner" ? "처음이에요" : "해 봤어요");
               }}
-              className={`h-14 rounded-full text-lg font-black italic transition-colors ${
+              className={`h-14 rounded-full text-lg font-extrabold transition-colors ${
                 value === "experienced" ? "bg-accent text-on-accent hover:bg-accent-hover" : "bg-night-2 text-white hover:bg-night-line"
               }`}
             >
@@ -413,7 +413,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
             maxLength={LIMITS.gymName.max}
             enterKeyHint="done"
             placeholder="예: 우리동네 피트니스"
-            className="mt-1.5 h-12 w-full rounded-lg border border-night-line bg-night-2 px-4 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
+            className="mt-1.5 h-12 w-full rounded-2xl border border-night-line bg-night-2 px-4 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
           />
           <p className="mt-6 text-sm font-bold">
             있는 기구 <span className="text-accent">{gymCount}개</span>
@@ -476,7 +476,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
           )}
         </div>
         {lead && <p className="mt-4 break-keep text-xl font-bold leading-snug">{lead}</p>}
-        <h1 className={`break-keep text-[1.6rem] font-black leading-snug tracking-tight ${lead ? "mt-1" : "mt-4"}`}>{title}</h1>
+        <h1 className={`break-keep text-[1.6rem] font-extrabold leading-snug tracking-tight ${lead ? "mt-1" : "mt-4"}`}>{title}</h1>
         {sub && <p className="mt-2 break-keep text-sm leading-relaxed text-night-sub">{sub}</p>}
         {body}
       </main>
@@ -502,7 +502,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
             type="button"
             disabled={primary.disabled}
             onClick={primary.onClick}
-            className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-black italic text-night transition-colors hover:bg-accent-bg disabled:bg-night-2 disabled:text-night-sub"
+            className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-extrabold text-night transition-colors hover:bg-accent-bg disabled:bg-night-2 disabled:text-night-sub"
           >
             {primary.label}
           </button>
@@ -560,13 +560,13 @@ function Preparing({ nickname, onDone }: { nickname: string | null; onDone: () =
             strokeDashoffset={c * (1 - pct / 100)}
           />
         </svg>
-        <p className="absolute inset-0 flex items-center justify-center text-4xl font-black italic">
+        <p className="absolute inset-0 flex items-center justify-center text-4xl font-extrabold">
           {pct}
           <span className="ml-0.5 text-lg">%</span>
         </p>
       </div>
       <p className="mt-8 text-sm font-bold text-night-sub">{label}</p>
-      <p className="mt-2 text-2xl font-black italic">{nickname ? `${nickname}님 맞춤 루틴 준비 중` : "맞춤 루틴 준비 중"}</p>
+      <p className="mt-2 text-2xl font-extrabold">{nickname ? `${nickname}님 맞춤 루틴 준비 중` : "맞춤 루틴 준비 중"}</p>
     </main>
   );
 }
@@ -596,8 +596,8 @@ function Done({
   return (
     <>
       <main className="mx-auto flex min-h-0 w-full max-w-xl flex-1 animate-[survey-in_0.35s_ease-out] flex-col justify-center overflow-y-auto px-6 py-8 motion-reduce:animate-none">
-        <p className="text-sm font-bold italic text-accent">READY</p>
-        <h1 className="mt-1 text-3xl font-black italic leading-tight tracking-tight">
+        <p className="text-sm font-bold text-accent">준비 끝</p>
+        <h1 className="mt-1 text-3xl font-extrabold leading-tight tracking-tight">
           {nick ? `${nick}님,` : "좋아요,"}
           <br />
           준비가 끝났어요!
@@ -701,7 +701,7 @@ function NumberField({
         value={value}
         onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, "").slice(0, 5))}
         placeholder={placeholder}
-        className="h-14 w-0 min-w-0 flex-1 bg-transparent text-right text-2xl font-black text-white outline-none placeholder:text-night-line"
+        className="h-14 w-0 min-w-0 flex-1 bg-transparent text-right text-2xl font-extrabold text-white outline-none placeholder:text-night-line"
       />
       <span className="w-6 shrink-0 text-sm text-night-sub">{unit}</span>
     </label>

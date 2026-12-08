@@ -65,7 +65,7 @@ export default function GymManager() {
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             maxLength={LIMITS.gymName.max}
             placeholder="예: 우리동네 피트니스"
-            className="mt-1.5 h-12 w-full rounded-lg border border-night-line bg-night-2 px-4 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
+            className="mt-1.5 h-12 w-full rounded-2xl border border-night-line bg-night-2 px-4 text-base text-white outline-none placeholder:text-night-sub focus:border-accent"
           />
         </div>
         <p className="mt-4 text-sm font-bold">
@@ -90,7 +90,7 @@ export default function GymManager() {
                   setDraft(null);
                   setError(null);
                 }}
-                className="h-12 rounded-lg border border-line font-bold hover:bg-surface"
+                className="h-12 rounded-2xl border border-line font-bold hover:bg-surface"
               >
                 취소
               </button>
@@ -98,7 +98,7 @@ export default function GymManager() {
                 type="button"
                 onClick={save}
                 disabled={saving}
-                className="h-12 rounded-lg bg-accent font-black italic text-on-accent hover:bg-accent-hover disabled:opacity-60"
+                className="h-12 rounded-2xl bg-accent font-extrabold text-on-accent hover:bg-accent-hover disabled:opacity-60"
               >
                 {saving ? "저장하는 중…" : "저장"}
               </button>
@@ -113,13 +113,13 @@ export default function GymManager() {
   if (!gym) {
     return (
       <>
-        <div className="mt-6 rounded-lg bg-surface px-4 py-12 text-center">
+        <div className="mt-6 rounded-2xl bg-surface px-4 py-12 text-center">
           <p className="font-bold">아직 내 헬스장이 없어요</p>
           <p className="mt-1 text-sm text-sub">헬스장에 있는 기구를 골라 두면 오늘의 루틴을 그 기구로만 짜 드려요.</p>
           <button
             type="button"
             onClick={() => setDraft({ name: "", missing: [] })}
-            className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent"
+            className="mt-4 inline-flex h-11 items-center rounded-2xl bg-accent px-5 font-extrabold text-on-accent"
           >
             내 헬스장 만들기
           </button>
@@ -137,13 +137,13 @@ export default function GymManager() {
   return (
     <>
       <div className="-mx-4 bg-night px-4 pb-5 pt-1 text-white">
-        <p className="text-xs font-bold italic text-accent">MY GYM</p>
+        <p className="text-xs font-bold text-accent">내 헬스장</p>
         <div className="mt-0.5 flex items-center justify-between gap-3">
-          <h2 className="min-w-0 truncate text-2xl font-black italic">{gym.name}</h2>
+          <h2 className="min-w-0 truncate text-2xl font-extrabold">{gym.name}</h2>
           <button
             type="button"
             onClick={() => setDraft({ name: gym.name, missing: gym.missing })}
-            className="h-11 shrink-0 rounded-lg border border-night-line px-4 text-sm font-bold hover:border-accent"
+            className="h-11 shrink-0 rounded-2xl border border-night-line px-4 text-sm font-bold hover:border-accent"
           >
             고치기
           </button>
@@ -184,7 +184,7 @@ export default function GymManager() {
           ))}
         </ul>
       ) : (
-        <div className="mt-3 rounded-lg bg-surface px-4 py-12 text-center">
+        <div className="mt-3 rounded-2xl bg-surface px-4 py-12 text-center">
           <p className="font-semibold">이 종류의 기구가 없어요</p>
           <p className="mt-1 text-sm text-sub">고치기에서 우리 헬스장에 있는 기구를 켜 주세요.</p>
         </div>

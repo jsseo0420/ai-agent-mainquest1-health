@@ -17,7 +17,7 @@ export default function AccountPanel() {
 
   if (!isSupabaseConfigured()) {
     return (
-      <p className="mt-6 rounded-lg bg-surface px-4 py-8 text-center text-sub">
+      <p className="mt-6 rounded-2xl bg-surface px-4 py-8 text-center text-sub">
         로그인 기능이 아직 준비되지 않았어요.
       </p>
     );
@@ -33,7 +33,7 @@ export default function AccountPanel() {
   return (
     <>
       {farewell && (
-        <p role="status" className="mt-4 rounded-lg bg-accent-bg px-4 py-3 text-sm text-accent-strong">
+        <p role="status" className="mt-4 rounded-2xl bg-accent-bg px-4 py-3 text-sm text-accent-strong">
           탈퇴했어요. 계정과 즐겨찾기·운동 기록을 모두 지웠어요. 그동안 MAPSCLE을 써 주셔서 고마워요.
         </p>
       )}
@@ -68,7 +68,7 @@ function Profile({ userId, email, onDeleted }: { userId: string; email: string; 
         ) : (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-2xl font-black italic">
+              <p className="text-2xl font-extrabold">
                 {loading ? " " : nickname ? `${nickname}님` : "반가워요!"}
               </p>
               <p className="mt-0.5 truncate text-sm text-night-sub">{email}</p>
@@ -76,7 +76,7 @@ function Profile({ userId, email, onDeleted }: { userId: string; email: string; 
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="h-11 shrink-0 rounded-lg border border-night-line px-3 text-sm font-bold hover:border-accent"
+              className="h-11 shrink-0 rounded-2xl border border-night-line px-3 text-sm font-bold hover:border-accent"
             >
               {nickname ? "닉네임 수정" : "닉네임 정하기"}
             </button>
@@ -84,13 +84,13 @@ function Profile({ userId, email, onDeleted }: { userId: string; email: string; 
         )}
 
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <button type="button" onClick={openFavorites} className="rounded-lg bg-night-2 p-4 text-left hover:bg-night-line">
+          <button type="button" onClick={openFavorites} className="rounded-2xl bg-night-2 p-4 text-left hover:bg-night-line">
             <p className="text-sm text-night-sub">즐겨찾기</p>
-            <p className="text-2xl font-black italic">{favorites.length}</p>
+            <p className="text-2xl font-extrabold">{favorites.length}</p>
           </button>
-          <Link href="/logs" className="rounded-lg bg-night-2 p-4 hover:bg-night-line">
+          <Link href="/logs" className="rounded-2xl bg-night-2 p-4 hover:bg-night-line">
             <p className="text-sm text-night-sub">운동 기록</p>
-            <p className="text-2xl font-black italic">{logs.length}</p>
+            <p className="text-2xl font-extrabold">{logs.length}</p>
           </Link>
         </div>
       </div>
@@ -144,12 +144,12 @@ function NicknameForm({
           maxLength={20}
           autoComplete="nickname"
           autoFocus
-          className="h-11 min-w-0 flex-1 rounded-lg border border-night-line bg-night-2 px-3 text-base text-white outline-none focus:border-accent"
+          className="h-11 min-w-0 flex-1 rounded-2xl border border-night-line bg-night-2 px-3 text-base text-white outline-none focus:border-accent"
         />
         <button
           type="submit"
           disabled={saving}
-          className="h-11 shrink-0 rounded-lg bg-accent px-4 font-black italic text-on-accent disabled:opacity-60"
+          className="h-11 shrink-0 rounded-2xl bg-accent px-4 font-extrabold text-on-accent disabled:opacity-60"
         >
           {saving ? "저장 중" : "저장"}
         </button>
@@ -183,7 +183,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   }
 
   return (
-    <section aria-labelledby="delete-heading" className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
+    <section aria-labelledby="delete-heading" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4">
       <h2 id="delete-heading" className="font-bold text-red-800">
         정말 탈퇴할까요?
       </h2>
@@ -201,7 +201,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           setConfirmText(e.target.value);
           setError(null);
         }}
-        className="mt-1 h-11 w-full rounded-lg border border-red-200 bg-white px-3 text-base outline-none focus:border-red-500"
+        className="mt-1 h-11 w-full rounded-2xl border border-red-200 bg-white px-3 text-base outline-none focus:border-red-500"
       />
       {error && (
         <p role="alert" className="mt-1 text-sm text-red-700">
@@ -216,7 +216,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             setConfirmText("");
             setError(null);
           }}
-          className="h-12 flex-1 rounded-lg border border-line bg-white font-bold"
+          className="h-12 flex-1 rounded-2xl border border-line bg-white font-bold"
         >
           취소
         </button>
@@ -234,7 +234,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             if (err) setError(err);
             else onDeleted();
           }}
-          className="h-12 flex-1 rounded-lg bg-red-600 font-bold text-white hover:bg-red-700 disabled:opacity-60"
+          className="h-12 flex-1 rounded-2xl bg-red-600 font-bold text-white hover:bg-red-700 disabled:opacity-60"
         >
           {deleting ? "지우는 중…" : "탈퇴하기"}
         </button>
@@ -255,13 +255,13 @@ function Benefits() {
   ];
   return (
     <section aria-labelledby="benefits-heading" className="-mx-4 bg-night px-4 pb-5 pt-2 text-white">
-      <h2 id="benefits-heading" className="text-xl font-black italic">
+      <h2 id="benefits-heading" className="text-xl font-extrabold">
         로그인하면 <span className="text-accent">기록이 사라지지 않아요</span>
       </h2>
       <ul className="mt-3 space-y-2">
         {items.map(([title, body], i) => (
-          <li key={title} className="flex gap-3 rounded-lg bg-night-2 p-3">
-            <span className="font-black italic text-accent">0{i + 1}</span>
+          <li key={title} className="flex gap-3 rounded-2xl bg-night-2 p-3">
+            <span className="font-extrabold text-accent">0{i + 1}</span>
             <div>
               <p className="font-bold">{title}</p>
               <p className="mt-0.5 text-sm text-night-sub">{body}</p>
@@ -325,17 +325,17 @@ function AuthForm() {
   }
 
   const inputClass =
-    "h-12 w-full rounded-lg border border-line bg-white px-3 text-base outline-none focus:border-accent";
+    "h-12 w-full rounded-2xl border border-line bg-white px-3 text-base outline-none focus:border-accent";
 
   return (
     <div className="mt-5">
       {mode === "reset" ? (
         <div>
-          <h2 className="text-lg font-black italic">비밀번호 찾기</h2>
+          <h2 className="text-lg font-extrabold">비밀번호 찾기</h2>
           <p className="mt-1 text-sm text-sub">가입한 이메일로 비밀번호를 다시 정하는 링크를 보내 드려요.</p>
         </div>
       ) : (
-        <div role="tablist" aria-label="로그인 방식" className="grid grid-cols-2 rounded-lg bg-surface p-1">
+        <div role="tablist" aria-label="로그인 방식" className="grid grid-cols-2 rounded-2xl bg-surface p-1">
           {(["signIn", "signUp"] as const).map((m) => (
             <button
               key={m}
@@ -343,7 +343,7 @@ function AuthForm() {
               role="tab"
               aria-selected={mode === m}
               onClick={() => switchMode(m)}
-              className={`h-11 rounded-md font-bold transition-colors ${
+              className={`h-11 rounded-xl font-bold transition-colors ${
                 mode === m ? "bg-night text-white" : "text-sub"
               }`}
             >
@@ -415,7 +415,7 @@ function AuthForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="h-12 w-full rounded-lg bg-accent font-black italic text-on-accent hover:bg-accent-hover disabled:opacity-60"
+          className="h-12 w-full rounded-2xl bg-accent font-extrabold text-on-accent hover:bg-accent-hover disabled:opacity-60"
         >
           {submitting
             ? "잠시만요…"
@@ -452,7 +452,7 @@ export function MenuSection({ title, children }: { title: string; children: Reac
   return (
     <section className="mt-6" aria-label={title}>
       <h2 className="px-1 text-xs font-bold text-sub">{title}</h2>
-      <ul className="mt-1.5 divide-y divide-line overflow-hidden rounded-lg border border-line">{children}</ul>
+      <ul className="mt-1.5 divide-y divide-line overflow-hidden rounded-2xl border border-line">{children}</ul>
     </section>
   );
 }

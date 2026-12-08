@@ -148,8 +148,8 @@ export default function Onboarding() {
                     active ? "translate-y-0 opacity-100 delay-500" : "translate-y-8 opacity-0"
                   }`}
                 >
-                  <p className="text-sm font-bold italic text-accent">0{i + 1}</p>
-                  <h1 className="mt-1 whitespace-pre-line text-3xl font-black italic leading-tight tracking-tight">
+                  <p className="text-sm font-bold text-accent">0{i + 1}</p>
+                  <h1 className="mt-1 whitespace-pre-line text-3xl font-extrabold leading-tight tracking-tight">
                     {s.title}
                   </h1>
                   <p className="mt-3 leading-relaxed text-night-sub">{s.body}</p>
@@ -172,7 +172,7 @@ export default function Onboarding() {
         <button
           type="button"
           onClick={() => (last ? setPhase("survey") : goTo(index + 1))}
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-accent text-lg font-black italic text-on-accent hover:bg-accent-hover"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-accent text-lg font-extrabold text-on-accent hover:bg-accent-hover"
         >
           {last ? "내 루틴 맞추기" : "다음"}
           <ArrowIcon />

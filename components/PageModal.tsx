@@ -49,7 +49,7 @@ export default function PageModal({ title, children }: { title: string; children
               id="page-modal-title"
               ref={titleRef}
               tabIndex={-1}
-              className="min-w-0 truncate text-lg font-black italic tracking-tight outline-none"
+              className="min-w-0 truncate text-lg font-extrabold tracking-tight outline-none"
             >
               {title}
             </h2>

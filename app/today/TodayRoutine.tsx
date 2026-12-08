@@ -105,12 +105,12 @@ export default function TodayRoutine() {
 
   if (groups.length === 0) {
     return (
-      <div className="mt-6 rounded-lg bg-surface px-4 py-12 text-center">
+      <div className="mt-6 rounded-2xl bg-surface px-4 py-12 text-center">
         <p className="font-bold">운동할 부위를 먼저 골라 주세요</p>
         <p className="mt-1 text-sm text-sub">홈의 &quot;오늘의 루틴 만들기&quot;에서 부위를 고를 수 있어요.</p>
         <Link
           href="/"
-          className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent"
+          className="mt-4 inline-flex h-11 items-center rounded-2xl bg-accent px-5 font-extrabold text-on-accent"
         >
           부위 고르러 가기
         </Link>
@@ -125,7 +125,7 @@ export default function TodayRoutine() {
     <>
       <div className="-mx-4 bg-night px-4 pb-5 pt-1 text-white">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-2xl font-black italic">
+          <h2 className="text-2xl font-extrabold">
             <span className="text-accent">{groupNames.join(" · ")}</span> 하는 날
           </h2>
           <Link href="/" className="h-11 shrink-0 px-1 py-3 text-sm text-night-sub underline underline-offset-4">
@@ -147,7 +147,7 @@ export default function TodayRoutine() {
         />
 
         {me.gym && (
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-night-2 py-1 pl-3 pr-1">
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-night-2 py-1 pl-3 pr-1">
             <p className="min-w-0 truncate text-sm">
               <span className="text-night-sub">내 헬스장 </span>
               <span className="font-bold">{me.gym.name}</span>
@@ -176,7 +176,7 @@ export default function TodayRoutine() {
       </div>
 
       {routine.short.length > 0 && (
-        <p className="mt-4 rounded-lg bg-accent-bg px-3 py-2 text-sm text-accent-strong">
+        <p className="mt-4 rounded-2xl bg-accent-bg px-3 py-2 text-sm text-accent-strong">
           {gymIds && onlyGym ? "내 헬스장에" : "도감에"} {routine.short.join("·")} 운동이 아직 적어요.{" "}
           {routine.items.some((i) => i.secondary)
             ? "그 부위를 보조로 쓰는 운동도 함께 넣었어요."
@@ -185,8 +185,8 @@ export default function TodayRoutine() {
       )}
 
       <div className="mt-4 flex items-baseline justify-between">
-        <h3 className="font-black italic">
-          운동 목록 <span className="text-sm font-normal not-italic text-sub">{doneCount}/{items.length} 완료</span>
+        <h3 className="font-extrabold">
+          운동 목록 <span className="text-sm font-normal text-sub">{doneCount}/{items.length} 완료</span>
         </h3>
         <button type="button" onClick={regenerate} className="h-11 px-1 text-sm font-bold text-accent-strong">
           ↻ 다시 만들기
@@ -203,7 +203,7 @@ export default function TodayRoutine() {
             return (
               <li
                 key={`${i}-${item.equipment.id}`}
-                className={`rounded-lg border p-2.5 transition-colors ${isDone ? "border-accent bg-accent-bg" : "border-line"}`}
+                className={`rounded-2xl border p-2.5 transition-colors ${isDone ? "border-accent bg-accent-bg" : "border-line"}`}
               >
                 <div className="flex items-start gap-3">
                   <button
@@ -216,7 +216,7 @@ export default function TodayRoutine() {
                     className="flex h-11 w-11 shrink-0 items-center justify-center"
                   >
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-black ${
+                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-extrabold ${
                         isDone ? "border-accent bg-accent text-on-accent" : "border-line text-transparent"
                       }`}
                     >
@@ -226,7 +226,7 @@ export default function TodayRoutine() {
                   <Link href={`/equipment/${item.equipment.slug}`} className="flex min-w-0 flex-1 items-center gap-3">
                     <EquipmentImage
                       equipment={item.equipment}
-                      className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line"
+                      className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line"
                       sizes="56px"
                       fit="cover"
                     />
@@ -235,7 +235,7 @@ export default function TodayRoutine() {
                         <span className="mr-1 text-accent-strong">{i + 1}</span>
                         {item.equipment.nameKo}
                       </p>
-                      <p className="font-black italic text-accent-strong">
+                      <p className="font-extrabold text-accent-strong">
                         {item.sets}세트 × {item.reps}회
                       </p>
                       <p className="text-xs text-sub">
@@ -253,7 +253,7 @@ export default function TodayRoutine() {
                   <button
                     type="button"
                     onClick={() => swap(i)}
-                    className="h-11 shrink-0 rounded-md border border-line px-3 text-sm font-bold hover:bg-surface"
+                    className="h-11 shrink-0 rounded-xl border border-line px-3 text-sm font-bold hover:bg-surface"
                   >
                     바꾸기
                   </button>
@@ -265,20 +265,20 @@ export default function TodayRoutine() {
       )}
 
       {swapNotice && (
-        <p role="status" className="mt-3 rounded-lg bg-surface px-3 py-2 text-sm text-sub">
+        <p role="status" className="mt-3 rounded-2xl bg-surface px-3 py-2 text-sm text-sub">
           {swapNotice}
         </p>
       )}
 
       {routine.cardio && (
-        <div className="mt-4 rounded-lg bg-accent-bg p-4">
+        <div className="mt-4 rounded-2xl bg-accent-bg p-4">
           <p className="text-sm font-bold text-accent-strong">유산소</p>
           <p className="mt-1 text-sm">{routine.cardio}</p>
         </div>
       )}
 
       {doneCount === items.length && items.length > 0 && (
-        <p role="status" className="mt-4 rounded-lg bg-night p-4 text-center font-black italic text-white">
+        <p role="status" className="mt-4 rounded-2xl bg-night p-4 text-center font-extrabold text-white">
           오늘 루틴 완료! <span className="text-accent">수고했어요</span>
         </p>
       )}
@@ -319,14 +319,14 @@ function Segment<T extends string | number>({
   return (
     <div className="mt-4">
       <p className="mb-1.5 text-xs text-night-sub">{label}</p>
-      <div role="group" aria-label={label} className="grid grid-flow-col auto-cols-fr gap-1 rounded-lg bg-night-2 p-1">
+      <div role="group" aria-label={label} className="grid grid-flow-col auto-cols-fr gap-1 rounded-2xl bg-night-2 p-1">
         {options.map((o) => (
           <button
             key={String(o.value)}
             type="button"
             aria-pressed={o.value === value}
             onClick={() => onChange(o.value)}
-            className={`h-11 rounded-md text-sm font-bold transition-colors ${
+            className={`h-11 rounded-xl text-sm font-bold transition-colors ${
               o.value === value ? "bg-accent text-on-accent" : "text-night-sub hover:text-white"
             }`}
           >

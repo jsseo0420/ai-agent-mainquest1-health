@@ -44,14 +44,18 @@ export function Greeting() {
   return (
     <section className="pt-3">
       <p className="h-4 text-xs font-bold text-night-sub">{now ? formatDate(now) : ""}</p>
-      <h1 className="mt-1 break-keep text-2xl font-black italic leading-tight tracking-tight">
+      <h1 className="mt-1 break-keep text-2xl font-extrabold leading-tight tracking-tight">
         {me.nickname ? (
           <>
-            {me.nickname}님, 오늘도 <span className="text-accent">한 세트!</span>
+            {me.nickname}님, 왔어요?
+            <br />
+            <span className="text-accent">오늘도 같이 해 봐요</span>
           </>
         ) : (
           <>
-            기구 앞에서 <span className="text-accent">망설이지 마.</span>
+            헬스장 왔어요?
+            <br />
+            <span className="text-accent">같이 골라 봐요</span>
           </>
         )}
       </h1>
@@ -64,7 +68,7 @@ export function WeekCard() {
   const now = useToday();
 
   if (loading || !now) {
-    return <div className="h-[201px] rounded-lg border border-night-line bg-night-2" aria-busy />;
+    return <div className="h-[201px] rounded-2xl border border-night-line bg-night-2" aria-busy />;
   }
 
   const week = thisWeek(now);
@@ -90,7 +94,7 @@ export function WeekCard() {
   const when = ago === 0 ? "오늘" : ago === 1 ? "어제" : ago !== null && ago < 7 ? `${ago}일 전` : lastDate ? formatDate(lastDate) : "";
 
   return (
-    <section aria-labelledby="week-heading" className="rounded-lg border border-night-line bg-night-2">
+    <section aria-labelledby="week-heading" className="rounded-2xl border border-night-line bg-night-2">
       <Link href="/logs" className="block p-4 pb-3">
         <div className="flex items-baseline justify-between">
           <h2 id="week-heading" className="text-sm font-bold">
@@ -127,7 +131,7 @@ export function WeekCard() {
       <div className="border-t border-night-line">
         {first && firstEquipment ? (
           <Link href={`/equipment/${firstEquipment.slug}`} className="flex items-center gap-3 p-4 pt-3">
-            <EquipmentImage equipment={firstEquipment} className="h-12 w-12 shrink-0 rounded-md" sizes="48px" fit="cover" />
+            <EquipmentImage equipment={firstEquipment} className="h-12 w-12 shrink-0 rounded-xl" sizes="48px" fit="cover" />
             <div className="min-w-0">
               <p className="text-xs text-night-sub">
                 지난 운동 · {when}
@@ -135,7 +139,7 @@ export function WeekCard() {
               </p>
               <p className="truncate font-bold">{firstEquipment.nameKo}</p>
               <p className="text-sm">
-                <span className="font-black italic text-accent">
+                <span className="font-extrabold text-accent">
                   {first.weightKg}kg × {first.reps}회
                 </span>
                 {lastLogs.length > 1 && <span className="text-night-sub"> · 외 {lastLogs.length - 1}개 운동</span>}
@@ -173,11 +177,11 @@ export function QuickTiles() {
         <Link
           key={t.href}
           href={t.href}
-          className="flex min-h-24 flex-col justify-between gap-2 rounded-lg border border-night-line bg-night-2 p-4 transition-colors hover:border-accent"
+          className="flex min-h-24 flex-col justify-between gap-2 rounded-2xl border border-night-line bg-night-2 p-4 transition-colors hover:border-accent"
         >
           {t.icon}
           <span className="min-w-0">
-            <span className="block font-black italic">{t.title}</span>
+            <span className="block font-extrabold">{t.title}</span>
             <span className="block truncate text-xs text-night-sub">{t.sub}</span>
           </span>
         </Link>

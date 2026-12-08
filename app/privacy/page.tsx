@@ -140,7 +140,7 @@ export default function PrivacyPage() {
       <div className="mt-4 space-y-6 leading-relaxed">
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="font-black italic">{s.title}</h2>
+            <h2 className="font-extrabold">{s.title}</h2>
             <div className="mt-2 text-[15px]">{s.body}</div>
           </section>
         ))}

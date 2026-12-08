@@ -55,13 +55,13 @@ export default function FavoriteList({ onAdd }: { onAdd: () => void }) {
       </div>
 
       {loading ? null : items.length === 0 ? (
-        <div className="mt-4 rounded-lg bg-surface px-4 py-12 text-center">
+        <div className="mt-4 rounded-2xl bg-surface px-4 py-12 text-center">
           <p className="font-bold">아직 즐겨찾기한 기구가 없어요</p>
           <p className="mt-1 text-sm text-sub">기구 카드나 상세 화면의 ☆, 또는 위의 “+ 기구 추가”를 눌러 보세요.</p>
           <button
             type="button"
             onClick={onAdd}
-            className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 font-black italic text-on-accent hover:bg-accent-hover"
+            className="mt-4 inline-flex h-11 items-center rounded-2xl bg-accent px-5 font-extrabold text-on-accent hover:bg-accent-hover"
           >
             기구 둘러보기
           </button>
@@ -70,9 +70,9 @@ export default function FavoriteList({ onAdd }: { onAdd: () => void }) {
         <div className="space-y-6 pt-4">
           {shown.map((g) => (
             <section key={g.id} aria-labelledby={`fav-${g.id}`}>
-              <h2 id={`fav-${g.id}`} className="font-black italic">
+              <h2 id={`fav-${g.id}`} className="font-extrabold">
                 {g.name}{" "}
-                <span className="text-sm font-normal not-italic text-sub">
+                <span className="text-sm font-normal text-sub">
                   {g.items.filter((e) => activeIds.has(e.id)).length}
                 </span>
               </h2>
@@ -85,7 +85,7 @@ export default function FavoriteList({ onAdd }: { onAdd: () => void }) {
                     {/* 운동 기록 화면에서 이 기구가 선택된 빠른 입력 창이 바로 열린다 */}
                     <Link
                       href={`/logs?equipment=${e.id}`}
-                      className="flex h-11 items-center justify-center rounded-lg bg-night text-sm font-black italic text-white hover:bg-night-2"
+                      className="flex h-11 items-center justify-center rounded-2xl bg-night text-sm font-extrabold text-white hover:bg-night-2"
                     >
                       + 기록
                     </Link>
