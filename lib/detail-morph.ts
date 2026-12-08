@@ -1,31 +1,68 @@
 "use client";
 
-// 기구로 찾기·부위로 찾기에서 기구 카드를 누르면 기구 상세 화면 전체가 그 카드 자리에서 커지며 열리고,
+// 기구로 찾기·부위로 찾기에서 기구 카드를 누르면 기구 상세 화면이 그 카드 자리에서 커지며 열리고,
 // 상세의 V를 누르면 상세 화면 전체가 그 카드 자리로 줄어들며 닫힌다.
 //
-// 브라우저 View Transitions API로 화면 전체(root)를 찍어 두고, 새 화면(열 때)·옛 화면(닫을 때)을
-// 카드 크기의 둥근 사각형으로 잘라 보여 주다가 화면 전체로 넓힌다(또는 반대로 좁힌다). 카드 위치는 --morph-* 변수로 넘긴다.
-// 헤더·하단 메뉴·기록 추가 막대까지 한 덩어리로 움직이므로 일부만 늦게 뜨지 않는다.
-// React <ViewTransition>은 뒤로 가기(Next가 popstate에서 전환 없이 그림)에서 동작하지 않아서 쓰지 않는다.
-// 카드나 상세를 못 찾거나, 지원하지 않는 브라우저거나, 동작 줄이기 설정이면 애니메이션 없이 그냥 옮겨 간다.
+// 열 때: 화면을 찍어 두는 View Transitions를 쓰지 않는다. iOS Safari가 상세를 받아 오는 동안 찍어 둔 화면을
+// 어긋나게(홈은 맨 위, 팝업은 아래로 밀린 채) 보여 줘서 홈이 잠깐 보였다. 대신 카드 모양의 흰 판(위쪽은 헤더 색)을
+// 우리가 직접 카드 자리에서 화면 전체로 키우고(0.4초), 다 덮은 뒤 그 밑에서 상세로 옮겨 가고,
+// 상세와 첫 사진이 준비되면 판을 살짝 흐리며 걷어 낸다. 상세는 누르는 순간부터 미리 받아 둔다.
+// 닫을 때: 팝업이 숨겨진 채 남아 있어 기다릴 게 없으므로 View Transitions로 상세 화면 전체를 카드 자리로 줄인다.
+// 지원하지 않는 브라우저거나 동작 줄이기 설정이면 애니메이션 없이 그냥 옮겨 간다.
 // 카드 [data-morph-tile=slug](components/EquipmentTile), 상세 [data-morph-detail=slug](app/equipment/[slug]/page.tsx)
-// 모양: app/globals.css 의 detail-opening / detail-closing
+// 닫기 모양: app/globals.css 의 detail-closing
 
-function canAnimate() {
-  return (
-    typeof document.startViewTransition === "function" &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+const GROW_MS = 400;
+const FADE_MS = 180;
+
+function reduceMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** 카드를 누르면: 상세 화면이 카드 자리에서 커진다 */
-export function openDetailFromTile(slug: string, tile: HTMLElement, navigate: () => void) {
-  if (!canAnimate()) return navigate();
-  setCardRect(tile.getBoundingClientRect());
-  run("detail-opening", navigate, `[data-morph-detail="${CSS.escape(slug)}"]`, async (main) => {
-    // 첫 사진·영상이 준비될 때까지 아주 잠깐 기다려 빈 칸으로 커지지 않게 한다.
-    await firstMediaReady(main);
-  });
+function canAnimate() {
+  return typeof document.startViewTransition === "function" && !reduceMotion();
+}
+
+/** 카드를 누르면: 카드 자리에서 판이 커져 화면을 덮고, 그 밑에서 상세로 옮긴 뒤 판을 걷어 낸다 */
+export function openDetailFromTile(
+  slug: string,
+  tile: HTMLElement,
+  { prefetch, navigate }: { prefetch: () => void; navigate: () => void },
+) {
+  if (reduceMotion() || typeof tile.animate !== "function") return navigate();
+  prefetch();
+
+  const r = tile.getBoundingClientRect();
+  const from = `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px round 1rem)`;
+  const sheet = document.createElement("div");
+  sheet.setAttribute("aria-hidden", "true");
+  // 상세 맨 위 검정 헤더(56px) 아래는 흰 화면. 애니메이션 중 누르는 것은 막는다.
+  sheet.style.cssText =
+    "position:fixed;inset:0;z-index:100;pointer-events:auto;" +
+    "background:linear-gradient(var(--color-night) 0 56px, #fff 56px);" +
+    `clip-path:${from};`;
+  document.body.appendChild(sheet);
+
+  const grow = sheet.animate(
+    [
+      { clipPath: from, opacity: 0.4 },
+      { opacity: 1, offset: 0.3 },
+      { clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 },
+    ],
+    { duration: GROW_MS, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" },
+  );
+
+  const path = window.location.pathname;
+  grow.finished
+    .catch(() => {})
+    .then(async () => {
+      navigate();
+      const main = await waitForVisible(`[data-morph-detail="${CSS.escape(slug)}"]`, path, 3000);
+      if (main) await firstMediaReady(main);
+      const fade = sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: "ease-out", fill: "forwards" });
+      await fade.finished.catch(() => {});
+    })
+    .finally(() => sheet.remove());
 }
 
 /** 상세의 V를 누르면: 상세 화면이 열 때 눌렀던 카드 자리로 줄어든다 */
@@ -59,9 +96,9 @@ function setCardRect(r: DOMRect) {
   s.setProperty("--morph-left", `${r.left}px`);
 }
 
-// 주소가 바뀌고 대상이 보일 때까지 기다린다(최대 1초). 그동안 화면은 누르기 직전 모습으로 멈춰 있다.
-async function waitForVisible(selector: string, from: string): Promise<HTMLElement | null> {
-  for (let i = 0; i < 50; i++) {
+// 주소가 바뀌고 대상이 보일 때까지 기다린다(기본 최대 1초).
+async function waitForVisible(selector: string, from: string, maxMs = 1000): Promise<HTMLElement | null> {
+  for (let i = 0; i < maxMs / 20; i++) {
     if (window.location.pathname !== from) {
       const found = [...document.querySelectorAll<HTMLElement>(selector)].find((el) => el.checkVisibility());
       if (found) return found;
