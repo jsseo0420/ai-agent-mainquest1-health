@@ -884,6 +884,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 프론트 레이즈",
     nameEn: "Dumbbell Front Raise",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-front-raise.mp4",
+      alt: "양손에 덤벨을 든 실루엣이 어깨 높이로 앞으로 뻗은 팔을 허벅지 앞까지 내렸다가 다시 어깨 높이까지 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-front-raise.jpg",
       alt: "선 자세의 실루엣이 덤벨을 든 양팔을 앞으로 어깨 높이까지 들어 올리고, 어깨 앞쪽이 주황색으로 강조된 그림",
@@ -910,6 +914,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "페이스 풀",
     nameEn: "Cable Face Pull",
     type: "machine",
+    video: {
+      src: "/videos/face-pull.mp4",
+      alt: "케이블 기둥을 마주 선 실루엣이 얼굴 높이 로프를 앞으로 팔을 뻗어 놓았다가 팔꿈치를 높이 벌리며 얼굴 쪽으로 당기는 영상",
+    },
     illustration: {
       src: "/images/equipment/face-pull-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 얼굴 높이 도르래의 로프를 팔꿈치를 높이 벌린 채 얼굴 쪽으로 당기고, 어깨 뒤쪽이 주황색으로 강조된 그림",
@@ -936,6 +944,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 오버헤드 프레스",
     nameEn: "Barbell Overhead Press",
     type: "free-weight",
+    video: {
+      src: "/videos/barbell-overhead-press.mp4",
+      alt: "선 채로 머리 위로 든 바벨을 쇄골 앞까지 내렸다가 팔을 쭉 펴며 다시 머리 위로 밀어 올리는 실루엣 영상",
+    },
     illustration: {
       src: "/images/equipment/barbell-overhead-press.jpg",
       alt: "선 자세의 실루엣이 바벨을 머리 위로 똑바로 밀어 올리고, 어깨 위쪽 근육이 주황색으로 강조된 그림",
@@ -963,6 +975,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 비하인드 넥 프레스",
     nameEn: "Barbell Behind-the-Neck Press",
     type: "free-weight",
+    video: {
+      src: "/videos/behind-neck-press.mp4",
+      alt: "벤치에 앉은 실루엣을 뒤에서 본 모습으로, 바벨을 머리 위로 밀어 올렸다가 머리 뒤 귀 높이까지 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/behind-neck-press.jpg",
       alt: "평벤치에 앉은 실루엣을 뒤에서 본 모습으로, 바벨을 목 뒤에 두고 넓게 잡았으며 어깨 근육이 주황색으로 강조된 그림",
@@ -990,6 +1006,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "아놀드 프레스",
     nameEn: "Arnold Press",
     type: "free-weight",
+    video: {
+      src: "/videos/arnold-press.mp4",
+      alt: "등받이 벤치에 앉아 턱 앞의 덤벨을 손목을 돌리며 머리 위로 밀어 올렸다가 다시 턱 앞으로 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/arnold-press.jpg",
       alt: "등받이 벤치에 앉은 실루엣이 덤벨 두 개를 손등이 앞을 보게 턱 앞에 든 시작 자세이고, 어깨 근육이 주황색으로 강조된 그림",
@@ -1016,6 +1036,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 레터럴 레이즈",
     nameEn: "Cable Lateral Raise",
     type: "machine",
+    video: {
+      src: "/videos/cable-lateral-raise.mp4",
+      alt: "케이블 기둥 옆에 서서 몸 앞을 지나는 손잡이를 한 팔로 어깨 높이에서 골반 앞까지 내렸다가 다시 옆으로 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/cable-lateral-raise.jpg",
       alt: "케이블 기둥 옆에 선 실루엣이 맨 아래 도르래에서 몸 앞을 지나온 손잡이를 한 팔로 옆으로 들어 올리고, 어깨 옆쪽이 주황색으로 강조된 그림",
@@ -1042,6 +1066,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 리어 델트 레이즈",
     nameEn: "Dumbbell Rear Delt Raise",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-rear-delt-raise.mp4",
+      alt: "상체를 숙인 채 덤벨을 든 양팔을 옆으로 어깨 높이까지 벌려 들었다가 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-rear-delt-raise.jpg",
       alt: "상체를 깊이 숙인 실루엣이 덤벨을 든 양팔을 옆으로 벌려 들고, 어깨 뒤쪽이 주황색으로 강조된 그림",
