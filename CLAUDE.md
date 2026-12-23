@@ -16,7 +16,7 @@
 
 - `components/Splash.tsx`: 앱 시작 화면. 레이아웃에서 그리며, 함께 넣는 인라인 스크립트(`lib/storage/onboarding.ts`의 `startupScript`)가 화면이 그려지기 전에 ① 첫 방문자를 `/welcome`으로 보내고 ② 세션 첫 화면이면 스플래시를 띄운다
 - `app/welcome/`: 첫 방문 온보딩
-- `app/@modal/`: 홈 위 팝업. 앱 안에서 `/today`·`/equipment`·`/muscles`·`/routine`·`/gym`으로 이동하면 `(.)xxx`가 가로채 `components/PageModal.tsx` 팝업으로 띄우고, 주소로 바로 들어오면 원래 `app/xxx/page.tsx`가 열린다. `page.tsx`·`[...catchAll]`은 다른 화면으로 가면 팝업을 닫는 빈 자리. 이 화면들 안에서 주소의 검색 조건을 바꿀 때는 `router.replace` 대신 `window.history.replaceState`를 쓴다(팝업이 다시 뜨지 않게). 팝업 안 스크롤은 `window.scrollTo` 대신 `scrollToTop()`(PageModal), 하단 메뉴 위 고정 막대는 `bottom-[var(--bottom-nav-h,3.5rem)]`
+- `app/@modal/`: 홈 위 팝업. 앱 안에서 `/today`·`/equipment`·`/muscles`·`/routine`·`/gym`·`/news`로 이동하면 `(.)xxx`가 가로채 `components/PageModal.tsx` 팝업으로 띄우고, 주소로 바로 들어오면 원래 `app/xxx/page.tsx`가 열린다. `page.tsx`·`[...catchAll]`은 다른 화면으로 가면 팝업을 닫는 빈 자리. 이 화면들 안에서 주소의 검색 조건을 바꿀 때는 `router.replace` 대신 `window.history.replaceState`를 쓴다(팝업이 다시 뜨지 않게). 팝업 안 스크롤은 `window.scrollTo` 대신 `scrollToTop()`(PageModal), 하단 메뉴 위 고정 막대는 `bottom-[var(--bottom-nav-h,3.5rem)]`
 - `components/Logo.tsx`: MAPSCLE 로고. 온보딩·홈은 `bg-night`(검정), 나머지는 흰 배경
 - `components/FavoritesPopup.tsx`: 헤더 오른쪽 위 별 버튼(`FavoritesButton`)과 즐겨찾기 팝업. 팝업은 레이아웃에서 한 번 그리고 `openFavorites()`로 연다. 예전 `/favorites` 주소는 홈으로 옮긴 뒤 팝업을 연다. "+ 기구 추가"는 팝업 위에 `FavoritePicker.tsx`(기구 고르기 창)를 겹쳐 연다
 - `app/`: 화면. 서버 컴포넌트가 기본이고, 상태·브라우저 API가 필요한 부분만 `"use client"` 파일로 분리한다 (예: `EquipmentBrowser.tsx`, `MuscleFinder.tsx`)
@@ -27,6 +27,7 @@
 - `lib/supabase/client.ts`: 브라우저용 Supabase 클라이언트. 환경변수가 없으면 `null`
 - `lib/routine/`: 결과지로 루틴 추천(`/routine`). 수치 판정(`assess.ts`), 프롬프트(`prompts.ts`), 도감 밖 운동 제거(`filter.ts`), 서버 전용 Gemini 호출(`gemini.ts`, `app/api/routine/*`에서만 import)
 - `lib/chat/`: 운동 물어보기(`/chat`). 실습 저장소(mapscle-rag)에서 옮긴 순수 TS 검색(`analyze`·`bm25`·`search`), 도감 → 청크(`chunks.ts`), 엄격 인용 프롬프트(`prompt.ts`), 규칙 거절(`refusal.ts`). 서버 전용은 `embed.ts`·`answer.ts`·`store.ts`·`rate-limit.ts`(`app/api/chat`에서만 import). 도감을 고치면 `npm run chat:embed`로 `vectors.json`을 다시 만들고, `npm run chat:eval`로 검색 회귀를 확인한다. 떠 있는 버튼은 `components/ChatFab.tsx`(팝업 닫힘 흡수·테두리 반짝임 신호는 `lib/chat/fab.ts`, 키프레임은 `globals.css`의 `fab-*`), 앱 안에서 열면 `app/@modal/(.)chat`이 가로채 `components/ChatModal.tsx`(반투명 전체 팝업, 닫기 오른쪽 위)로 띄운다, 대화·👍/👎·AI 질문 동의(`useChatConsent`, 동의 창 `app/chat/ChatConsent.tsx`, 철회 `app/account/ChatConsentRow.tsx`) 저장은 `lib/storage/chat.ts`. 동의 문구를 바꾸면 `CONSENT_VERSION`을 올린다
+- `lib/news/load.ts`: 이번 주 헬스 소식(`/news`, 홈 카드 `app/news/NewsCard.tsx`). 뉴스레터 에이전트가 만든 JSON(`NEWS_FEED_URL`)을 서버에서 읽고 검사한다. 못 읽으면 `null`이고 홈 카드를 숨긴다. `sample.json`은 개발용
 - `lib/today/generate.ts`: 오늘의 루틴(`/today`) 생성 규칙. LLM 없이 부위·목표·시간·기록·즐겨찾기로 고른다. 기록 입력 창은 `components/LogSheet.tsx`를 운동 기록과 함께 쓴다
 - `supabase/migrations/`: DB 스키마와 RLS 정책 SQL
 - `supabase/email-templates/`: Supabase 인증 메일 문구. 대시보드(Authentication → Emails)에서 바꾸려면 custom SMTP가 있어야 해서 지금은 쓰지 않는다(기본 문구 사용). 비밀번호 재설정은 `getRecoveryRequestClient()`(implicit)로 요청해야 메일 링크가 다른 브라우저에서도 열린다
