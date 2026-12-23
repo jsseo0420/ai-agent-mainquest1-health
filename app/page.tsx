@@ -3,9 +3,10 @@ import { FavoritesButton } from "@/components/FavoritesPopup";
 import Logo from "@/components/Logo";
 import SearchForm from "@/components/SearchForm";
 import { Greeting, QuickTiles, WeekCard } from "./HomeMe";
+import NewsCard from "./news/NewsCard";
 import TodayRoutinePicker from "./TodayRoutinePicker";
 
-// 홈 대시보드: 인사말 → 검색 → 이번 주 운동·지난 운동 → 오늘의 루틴 → 바로가기 4개.
+// 홈 대시보드: 인사말 → 검색 → 이번 주 운동·지난 운동 → 오늘의 루틴 → 이번 주 헬스 소식 → 바로가기 4개.
 // 기록·닉네임에 따라 바뀌는 부분은 HomeMe.tsx(클라이언트)에서 그린다.
 export default function Home() {
   return (
@@ -28,6 +29,8 @@ export default function Home() {
       <div className="mt-3">
         <TodayRoutinePicker />
       </div>
+
+      <NewsCard />
 
       <h2 className="mt-7 text-sm font-bold text-night-sub">뭘 찾아볼까요?</h2>
       <div className="mt-2">
