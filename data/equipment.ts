@@ -1098,6 +1098,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "스미스 머신 스쿼트",
     nameEn: "Smith Machine Squat",
     type: "machine",
+    video: {
+      src: "/videos/smith-machine-squat.mp4",
+      alt: "스미스 머신 바벨을 등에 멘 실루엣이 허벅지가 바닥과 평행한 자세에서 일어섰다가 다시 천천히 앉는 영상",
+    },
     illustration: {
       src: "/images/equipment/smith-machine-squat-illust.jpg",
       alt: "스미스 머신의 두 레일 사이에서 바벨을 등 위에 멘 실루엣을 뒤에서 비스듬히 본 모습으로, 허벅지가 바닥과 평행할 때까지 앉으며, 엉덩이와 허벅지 앞쪽이 주황색으로 강조된 그림",
@@ -1192,6 +1196,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 익스텐션",
     nameEn: "Leg Extension",
     type: "machine",
+    video: {
+      src: "/videos/leg-extension.mp4",
+      alt: "레그 익스텐션 머신에 앉아 편 다리를 무릎을 굽혀 깊게 내렸다가 다시 앞으로 쭉 펴는 영상",
+    },
     illustration: {
       src: "/images/equipment/leg-extension-illust.jpg",
       alt: "레그 익스텐션 머신에 앉은 실루엣이 발목 패드를 걸고 무릎을 펴서 다리를 앞으로 뻗으며, 허벅지 앞쪽이 주황색으로 강조된 그림",
@@ -1222,6 +1230,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "레그 컬",
     nameEn: "Leg Curl",
     type: "machine",
+    video: {
+      src: "/videos/leg-curl.mp4",
+      alt: "레그 컬 벤치에 엎드려 무릎을 굽혀 뒤꿈치를 엉덩이 쪽으로 당겼다가 다리를 거의 펴질 때까지 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/leg-curl-illust.jpg",
       alt: "꺾인 벤치에 엎드려 앞 손잡이를 잡은 실루엣이 발목 패드를 걸고 무릎을 굽혀 발뒤꿈치를 엉덩이 쪽으로 당기며, 허벅지 뒤쪽이 주황색으로 강조된 그림",
@@ -1252,6 +1264,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "핵 스쿼트 머신",
     nameEn: "Hack Squat Machine",
     type: "machine",
+    video: {
+      src: "/videos/hack-squat.mp4",
+      alt: "핵 스쿼트 머신 등판에 등을 댄 실루엣이 깊게 앉았다가 발판을 밀어 일어서는 영상",
+    },
     illustration: {
       src: "/images/equipment/hack-squat-illust.jpg",
       alt: "45도 등판에 등을 대고 어깨 패드 아래 손잡이를 잡은 실루엣이 큰 발판에 발을 올려 무릎을 굽히며 앉고, 허벅지가 주황색으로 강조된 그림",
@@ -1283,6 +1299,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 스쿼트 (고블릿)",
     nameEn: "Dumbbell Goblet Squat",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-squat.mp4",
+      alt: "덤벨 하나를 가슴 앞에 세워 든 실루엣이 허벅지가 바닥과 평행한 자세에서 똑바로 일어섰다가 다시 천천히 앉는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-squat.jpg",
       alt: "실루엣이 덤벨 하나를 가슴 앞에 세워 두 손으로 쥐고 허벅지가 바닥과 평행하게 앉았으며, 허벅지 앞쪽과 엉덩이가 주황색으로 강조된 그림",
@@ -1335,6 +1355,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 루마니안 데드리프트",
     nameEn: "Dumbbell Romanian Deadlift",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-romanian-deadlift.mp4",
+      alt: "덤벨 두 개를 든 실루엣이 무릎 각도를 유지한 채 엉덩이를 뒤로 빼며 상체를 숙였다가 엉덩이를 앞으로 밀어 똑바로 서는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-romanian-deadlift.jpg",
       alt: "실루엣이 무릎을 살짝 굽히고 엉덩이를 뒤로 뺀 채 상체를 숙여 덤벨 두 개를 다리 앞으로 내리고, 엉덩이와 허벅지 뒤쪽이 주황색으로 강조된 그림",
@@ -1389,6 +1413,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "힙 어브덕션/어덕션 머신",
     nameEn: "Hip Abduction / Adduction Machine",
     type: "machine",
+    video: {
+      src: "/videos/hip-abduction-adduction.mp4",
+      alt: "힙 어브덕션 머신에 앉은 실루엣이 넓게 벌린 두 다리를 안으로 모았다가 패드를 밀어 다시 바깥으로 벌리는 영상",
+    },
     illustration: {
       src: "/images/equipment/hip-abduction-adduction-illust.jpg",
       alt: "힙 어브덕션 머신에 앉은 실루엣을 정면에서 본 모습으로, 양 무릎을 바깥으로 넓게 벌리며, 엉덩이 바깥쪽이 주황색으로 강조된 그림",
@@ -1421,7 +1449,7 @@ export const equipmentList: Equipment[] = [
     type: "machine",
     illustration: {
       src: "/images/equipment/hip-thrust-machine-illust.jpg",
-      alt: "힙 쓰러스트 머신의 낮은 패드에 등을 기댄 실루엣이 골반 위 롤러 패드를 받치고 발판을 밀어 엉덩이를 들어 올리며, 엉덩이가 주황색으로 강조된 그림",
+      alt: "낮은 벤치 패드에 어깨뼈를 걸치고 누운 실루엣이 원판이 달린 레버의 롤러를 골반 위에 얹고 손잡이를 잡은 채 발판에 발을 올려 엉덩이를 내린 자세이고, 엉덩이가 주황색으로 강조된 그림",
     },
     equipmentPhoto: {
       src: "/images/equipment/hip-thrust-machine.jpg",
@@ -1449,13 +1477,17 @@ export const equipmentList: Equipment[] = [
     nameKo: "스탠딩 힙 어브덕션 머신",
     nameEn: "Standing Hip Abduction Machine",
     type: "machine",
+    video: {
+      src: "/videos/standing-hip-abduction.mp4",
+      alt: "발판에 한 발로 서서 손잡이를 잡고, 무릎 위 바깥에 롤러 패드를 댄 오른다리를 곧게 편 채 옆으로 들었다가 천천히 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/standing-hip-abduction-illust.jpg",
-      alt: "스탠딩 힙 어브덕션 머신의 평평한 발판에 선 실루엣을 뒤에서 비스듬히 본 모습으로, 손잡이를 잡고 무릎을 살짝 굽힌 채 다리를 넓게 벌려 허벅지 바깥의 세로 패드를 밀며, 엉덩이가 주황색으로 강조된 그림",
+      alt: "스탠딩 힙 어브덕션 머신의 발판에 선 실루엣을 뒤에서 비스듬히 본 모습으로, 가슴 높이 손잡이를 잡고 골반 옆 둥근 회전축에 달린 레버의 롤러 패드를 오른쪽 무릎 위 바깥에 댄 채 오른다리를 옆으로 들며, 엉덩이가 주황색으로 강조된 그림",
     },
     equipmentPhoto: {
       src: "/images/equipment/standing-hip-abduction.jpg",
-      alt: "넓은 발판 옆에 다리 바깥을 받치는 패드가 레버에 달리고, 위쪽에 손잡이 프레임과 원판 거는 봉이 있는 스탠딩 힙 어브덕션 머신",
+      alt: "넓은 발판 옆 골반 높이에 둥근 회전축이 있고, 거기서 아래로 내려온 레버 끝에 롤러 패드가 달리며, 가슴 높이 손잡이와 뒤쪽 무게 추가 있는 한 다리용 스탠딩 힙 어브덕션 머신",
     },
     primaryMuscles: ["glutes"],
     secondaryMuscles: [],
@@ -1479,6 +1511,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "프리처 컬 머신",
     nameEn: "Preacher Curl Machine",
     type: "machine",
+    video: {
+      src: "/videos/preacher-curl.mp4",
+      alt: "프리처 컬 머신에 앉아 위팔을 패드에 올리고 손잡이를 앞으로 내려 팔을 폈다가 다시 얼굴 쪽으로 말아 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/preacher-curl-illust.jpg",
       alt: "프리처 컬 머신에 앉은 실루엣이 위팔을 비스듬한 패드에 올리고 손잡이를 어깨 쪽으로 들어 올리며, 위팔 앞쪽 이두근이 주황색으로 강조된 그림",
@@ -1639,6 +1675,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "카프 레이즈 머신",
     nameEn: "Calf Raise Machine",
     type: "machine",
+    video: {
+      src: "/videos/calf-raise.mp4",
+      alt: "어깨 패드 아래 서서 손잡이를 잡고, 무릎을 편 채 발판 끝에서 발뒤꿈치를 내렸다가 다시 까치발로 올라서는 영상",
+    },
     illustration: {
       src: "/images/equipment/calf-raise-illust.jpg",
       alt: "카프 레이즈 머신을 마주 보고 어깨 패드 아래 선 실루엣이 손잡이를 잡고 작은 발판 끝에서 발뒤꿈치를 높이 들어 까치발을 하며, 종아리가 주황색으로 강조된 그림",
