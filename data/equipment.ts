@@ -1725,6 +1725,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "앱도미널 크런치 머신",
     nameEn: "Abdominal Crunch Machine",
     type: "machine",
+    video: {
+      src: "/videos/ab-crunch.mp4",
+      alt: "앱도미널 크런치 머신에 앉은 실루엣이 어깨 패드와 손잡이를 잡은 채 상체를 앞으로 둥글게 말았다가 천천히 등을 펴는 영상",
+    },
     illustration: {
       src: "/images/equipment/ab-crunch-illust.jpg",
       alt: "앱도미널 크런치 머신에 등을 기대고 앉은 실루엣이 발목을 앞쪽 롤러에 걸고 머리 양옆의 손잡이를 잡은 채 상체를 앞으로 둥글게 말며, 배 앞쪽 복근이 주황색으로 강조된 그림",
@@ -1755,8 +1759,12 @@ export const equipmentList: Equipment[] = [
     nameKo: "캡틴스 체어 레그레이즈",
     nameEn: "Captain's Chair Leg Raise",
     type: "machine",
+    video: {
+      src: "/videos/captains-chair-leg-raise.mp4",
+      alt: "캡틴스 체어에 등을 대고 팔뚝을 받침에 올린 실루엣이 엉덩이 높이로 올린 무릎을 천천히 펴며 다리를 아래로 늘어뜨렸다가 다시 끌어올리는 영상",
+    },
     illustration: {
-      src: "/images/equipment/captains-chair-leg-raise-illust.jpg",
+      src: "/images/equipment/captains-chair-leg-raise-illust-v2.jpg",
       alt: "캡틴스 체어 등받이에 등을 대고 팔꿈치 받침에 팔을 올려 손잡이를 잡은 실루엣이 발을 바닥에서 떼고 무릎을 엉덩이 높이까지 들어 올리며, 복근이 주황색으로 강조된 그림",
     },
     equipmentPhoto: {
@@ -1786,6 +1794,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 크런치",
     nameEn: "Cable Crunch",
     type: "machine",
+    video: {
+      src: "/videos/cable-crunch.mp4",
+      alt: "케이블 기둥을 마주 보고 무릎 꿇은 실루엣이 로프를 얼굴 앞에 고정한 채, 배를 말아 팔꿈치가 허벅지에 닿을 만큼 숙였다가 천천히 올라오는 영상",
+    },
     illustration: {
       src: "/images/equipment/cable-crunch-v2.jpg",
       alt: "케이블 기둥을 마주 보고 매트에 무릎 꿇은 실루엣이 맨 위 도르래의 로프를 잡고 등을 둥글게 말아 숙이며, 복근이 주황색으로 강조된 그림",

@@ -141,9 +141,13 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 ### 복근
 | ID | 운동 | 넣을 문장 |
 |---|---|---|
-| `ab-crunch` | 앱도미널 크런치 머신 | Seated with the chest against the pads, the figure curls the upper body forward and down by rounding the spine, then slowly returns upright. |
+| `ab-crunch` | 앱도미널 크런치 머신 | Seated with the shoulder pads on the shoulders and both hands on the handles, the figure uncurls the spine until the back touches the backrest, then curls the upper body forward and down again by rounding the spine. The pads, handles, and lever arm move with the shoulders as one solid piece. |
 | `captains-chair-leg-raise` | 캡틴스 체어 레그레이즈 | Supported on the forearm pads with the back against the backrest, the figure raises the bent knees up toward the chest, then slowly lowers them. |
 | `cable-crunch` | 케이블 크런치 | Kneeling below a high cable pulley holding the rope beside the head, the figure crunches the elbows down toward the knees, then slowly rises back up. |
+
+- 앱도미널 크런치 머신 (2026-12-29): 그림이 몸을 만 자세라 "펴기 → 말기" 순서로 적으니 어깨 패드와 손잡이가 몸에 잘 붙어서 움직였다. 무게 추는 멈춰 있으라고 적었는데도 앞쪽에서 몸을 펼 때 올라가고 말 때 내려가서 실제와 반대였다. 추가 바닥에 멈춰 있는 7.0초(가장 깊게 만 자세)~끝(등을 편 자세)만 골라 앞으로, 거꾸로 이어 붙였다(5.9초).
+- 캡틴스 체어 레그레이즈 (2026-12-29): 원래 그림은 기구가 낮아 다리를 펴면 발이 바닥을 뚫었다. 기구 기둥만 길게 늘인 그림(`captains-chair-leg-raise-illust-v2.jpg`)으로 바꾸고 시작 이미지로 썼다. 올리는 구간은 무릎을 편 채 다리를 들어 올려서 쓰지 않았다. 내리는 구간(1.25~4.04초)을 앞으로, 거꾸로 이어 붙였다(5.6초). 다시 받을 때는 "올릴 때 무릎을 먼저 굽히고, 발이 무릎보다 앞으로 나가지 않는다"를 넣는다.
+- 케이블 크런치 (2026-12-30): 그림보다 더 깊이 숙이게 하면 팔이 앞으로 내려가 팔로 당기는 모습이 됐다. 팔을 얼굴 앞에 고정하라고 자세히 적고 등을 편 자세에서 시작해도 똑같았고, 케이블 기둥까지 사라졌다. 그래서 첫 영상에서 팔이 얼굴 앞에 있는 장면(그림 자세) 하나를 골라 스크립트로 변형해 전체 움직임을 만들었다. 머리·팔·손은 한 덩어리로 돌리고 허리만 둥글게 휘었으며, 케이블과 로프는 새로 그렸다. 허리를 쭉 펴는 구간은 사용자 요청으로 빼고, 등이 말린 자세에서 팔꿈치가 허벅지에 닿는 자세까지만 오간다(4.75초).
 
 ---
 
