@@ -45,7 +45,7 @@ export default function PageModal({ title, children }: { title: string; children
         role="dialog"
         aria-modal="true"
         aria-labelledby="page-modal-title"
-        className="relative mx-auto flex h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white"
+        className="relative mx-auto flex h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-paper"
       >
         <div ref={scrollRef} data-sheet-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <header className="sticky top-0 z-20 -mx-4 flex h-14 items-center gap-1 bg-night pl-4 pr-2 text-white">

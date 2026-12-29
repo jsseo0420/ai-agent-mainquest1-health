@@ -18,7 +18,7 @@ export default function PageHeader({ title, backHref, backLabel = "뒤로", back
   return (
     <header
       className={`sticky top-0 z-10 -mx-4 flex h-14 items-center gap-1 border-b px-2 backdrop-blur ${
-        dark ? "border-night bg-night text-white" : "border-line bg-white/95"
+        dark ? "border-night bg-night text-white" : "border-line bg-paper/95"
       }`}
     >
       {backHref && (

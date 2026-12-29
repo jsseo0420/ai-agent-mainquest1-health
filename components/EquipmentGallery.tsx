@@ -38,7 +38,7 @@ export default function EquipmentGallery({
         fill
         sizes="(max-width: 640px) 100vw, 640px"
         priority={i === 0}
-        className="object-contain"
+        className={`object-contain ${s.kind === "illustration" ? "art-on-dark" : ""}`}
       />
     );
   }
@@ -47,7 +47,7 @@ export default function EquipmentGallery({
     return <EquipmentImage equipment={equipment} className={className} priority />;
   }
   if (slides.length === 1) {
-    return <div className={`relative overflow-hidden bg-white ${className}`}>{content(slides[0], 0)}</div>;
+    return <div className={`relative overflow-hidden bg-paper ${className}`}>{content(slides[0], 0)}</div>;
   }
 
   function go(i: number) {
@@ -57,7 +57,7 @@ export default function EquipmentGallery({
 
   return (
     <div>
-      <div className={`relative overflow-hidden bg-white ${className}`}>
+      <div className={`relative overflow-hidden bg-paper ${className}`}>
         <div
           ref={scroller}
           onScroll={(e) => {

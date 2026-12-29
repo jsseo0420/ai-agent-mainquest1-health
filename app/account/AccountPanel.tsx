@@ -183,15 +183,15 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   }
 
   return (
-    <section aria-labelledby="delete-heading" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4">
-      <h2 id="delete-heading" className="font-bold text-red-800">
+    <section aria-labelledby="delete-heading" className="mt-6 rounded-2xl border border-red-900 bg-red-950/50 p-4">
+      <h2 id="delete-heading" className="font-bold text-red-200">
         정말 탈퇴할까요?
       </h2>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-red-900">
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-red-100">
         <li>계정과 닉네임, 계정에 저장된 즐겨찾기·운동 기록이 모두 지워져요.</li>
         <li>지운 뒤에는 되돌릴 수 없어요.</li>
       </ul>
-      <label htmlFor="delete-confirm" className="mt-3 block text-sm font-medium text-red-900">
+      <label htmlFor="delete-confirm" className="mt-3 block text-sm font-medium text-red-100">
         계속하려면 <b>탈퇴</b>라고 입력하세요
       </label>
       <input
@@ -201,10 +201,10 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
           setConfirmText(e.target.value);
           setError(null);
         }}
-        className="mt-1 h-11 w-full rounded-2xl border border-red-200 bg-white px-3 text-base outline-none focus:border-red-500"
+        className="mt-1 h-11 w-full rounded-2xl border border-red-900 bg-paper px-3 text-base outline-none focus:border-red-500"
       />
       {error && (
-        <p role="alert" className="mt-1 text-sm text-red-700">
+        <p role="alert" className="mt-1 text-sm text-red-300">
           {error}
         </p>
       )}
@@ -216,7 +216,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             setConfirmText("");
             setError(null);
           }}
-          className="h-12 flex-1 rounded-2xl border border-line bg-white font-bold"
+          className="h-12 flex-1 rounded-2xl border border-line bg-paper font-bold"
         >
           취소
         </button>
@@ -325,7 +325,7 @@ function AuthForm() {
   }
 
   const inputClass =
-    "h-12 w-full rounded-2xl border border-line bg-white px-3 text-base outline-none focus:border-accent";
+    "h-12 w-full rounded-2xl border border-line bg-paper px-3 text-base outline-none focus:border-accent";
 
   return (
     <div className="mt-5">
@@ -344,7 +344,7 @@ function AuthForm() {
               aria-selected={mode === m}
               onClick={() => switchMode(m)}
               className={`h-11 rounded-xl font-bold transition-colors ${
-                mode === m ? "bg-night text-white" : "text-sub"
+                mode === m ? "bg-night-line text-white" : "text-sub"
               }`}
             >
               {m === "signIn" ? "로그인" : "회원가입"}
@@ -402,7 +402,7 @@ function AuthForm() {
         )}
 
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-red-400">
             {error}
           </p>
         )}

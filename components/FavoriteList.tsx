@@ -85,7 +85,7 @@ export default function FavoriteList({ onAdd }: { onAdd: () => void }) {
                     {/* 운동 기록 화면에서 이 기구가 선택된 빠른 입력 창이 바로 열린다 */}
                     <Link
                       href={`/logs?equipment=${e.id}`}
-                      className="flex h-11 items-center justify-center rounded-2xl bg-night text-sm font-extrabold text-white hover:bg-night-2"
+                      className="flex h-11 items-center justify-center rounded-2xl bg-night-2 text-sm font-extrabold text-white hover:bg-night-line"
                     >
                       + 기록
                     </Link>

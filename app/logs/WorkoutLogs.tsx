@@ -200,7 +200,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
         </p>
         {log.memo && <p className="mt-1 text-sm text-sub">{log.memo}</p>}
         {error && (
-          <p role="alert" className="mt-1 text-xs text-red-600">
+          <p role="alert" className="mt-1 text-xs text-red-400">
             {error}
           </p>
         )}
@@ -210,7 +210,7 @@ function LogItem({ log }: { log: WorkoutLog }) {
         onClick={async () => {
           if (window.confirm("이 기록을 삭제할까요?")) setError(await deleteWorkoutLog(log.id));
         }}
-        className="h-11 shrink-0 rounded-xl px-3 text-sm text-sub hover:bg-surface hover:text-red-600"
+        className="h-11 shrink-0 rounded-xl px-3 text-sm text-sub hover:bg-surface hover:text-red-400"
       >
         삭제
       </button>

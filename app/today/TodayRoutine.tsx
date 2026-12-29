@@ -278,7 +278,7 @@ export default function TodayRoutine() {
       )}
 
       {doneCount === items.length && items.length > 0 && (
-        <p role="status" className="mt-4 rounded-2xl bg-night p-4 text-center font-extrabold text-white">
+        <p role="status" className="mt-4 rounded-2xl bg-night-2 p-4 text-center font-extrabold text-white">
           오늘 루틴 완료! <span className="text-accent">수고했어요</span>
         </p>
       )}

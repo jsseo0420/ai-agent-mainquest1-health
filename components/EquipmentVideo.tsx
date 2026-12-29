@@ -42,7 +42,7 @@ export default function EquipmentVideo({ video, fallbackPoster }: { video: Video
   }, [playing]);
 
   return (
-    <div className="relative h-full w-full bg-white">
+    <div className="relative h-full w-full bg-paper">
       <video
         ref={ref}
         muted
@@ -52,7 +52,7 @@ export default function EquipmentVideo({ video, fallbackPoster }: { video: Video
         poster={video.poster ?? fallbackPoster}
         aria-label={video.alt}
         onError={() => setFailed(true)}
-        className="h-full w-full object-contain"
+        className="art-on-dark h-full w-full object-contain"
       >
         <source src={video.src} type="video/mp4" />
       </video>

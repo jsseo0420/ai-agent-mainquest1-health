@@ -31,7 +31,7 @@ export default function EquipmentTile({ equipment, morph = false }: { equipment:
             navigate: () => router.push(href),
           });
         }}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-accent active:bg-surface"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper transition-colors hover:border-accent active:bg-surface"
       >
         <EquipmentImage
           equipment={equipment}

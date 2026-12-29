@@ -30,7 +30,7 @@ export default function FavoriteStar({
       >
         <span
           className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-            active ? "bg-accent text-on-accent" : "bg-white/90 text-ink shadow-sm"
+            active ? "bg-accent text-on-accent" : "bg-night/70 text-white"
           }`}
         >
           <span className="[&_svg]:h-[18px] [&_svg]:w-[18px]">
@@ -39,7 +39,7 @@ export default function FavoriteStar({
         </span>
       </button>
       {error && (
-        <p role="alert" className="absolute right-1 top-11 w-40 rounded-xl bg-night px-2 py-1 text-xs text-white">
+        <p role="alert" className="absolute right-1 top-11 w-40 rounded-xl bg-night-line px-2 py-1 text-xs text-white">
           {error}
         </p>
       )}

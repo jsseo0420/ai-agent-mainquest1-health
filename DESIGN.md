@@ -6,7 +6,8 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 
 ## 1. 분위기
 
-- **검정 + 오렌지 레드.** 헬스장의 에너지를 내되, 입문자가 겁먹지 않게 **친구처럼 가볍게** 말한다.
+- **애니 한 편을 보듯 편하게.** 다른 헬스앱의 딱딱한 설명서 느낌을 피한다. 긴 글보다 장면과 자막, 주인공 캐릭터로 알려 준다(2026-12-30 확정).
+- **화면 전체가 검정 + 오렌지 레드.** 헬스장의 에너지를 내되, 입문자가 겁먹지 않게 **친구처럼 가볍게** 말한다.
 - 강하게 보이는 건 색과 굵기로 하고, 모양과 말투는 부드럽게 한다. 기울인 글자, 명령조, 영어 라벨은 쓰지 않는다.
 - 한 화면에서 주황은 "지금 누를 것" 하나와 "핵심 숫자·단어" 몇 개에만 쓴다. 주황이 많아지면 아무것도 강조되지 않는다.
 
@@ -19,36 +20,31 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | `accent` | `#ff4d2e` | 주요 버튼 면, 고른 칩, 검정 배경 위 강조 글자, 자극 부위 |
 | `accent-hover` | `#ff6a4f` | 주요 버튼 hover |
 | `on-accent` | `#131313` | `bg-accent` 위 글자·아이콘 (흰 글자 금지) |
-| `accent-strong` | `#c93014` | **흰 배경 위** 강조 글자·아이콘 (대비 4.5:1 이상) |
-| `accent-soft` | `#ffb8a8` | 연한 강조 선·장식 |
-| `accent-bg` | `#fff0ec` | 흰 배경 위 강조 상자(완료 안내, 자극 부위 태그) |
-| `night` | `#131313` | 검정 영역 배경 (온보딩, 홈, 화면 머리) |
-| `night-2` | `#1f1f1f` | 검정 영역 위 카드·입력칸 |
+| `accent-strong` | `#ff6a4f` | 화면 바탕(`paper`) 위 강조 글자·아이콘 |
+| `accent-soft` | `#8a3524` | 연한 강조 선·장식 |
+| `accent-bg` | `#2e1914` | 화면 바탕 위 강조 상자(완료 안내, 자극 부위 태그) |
+| `paper` | `#131313` | 모든 화면·카드·시트의 바탕 |
+| `night` | `#131313` | 화면 머리, 온보딩, 홈 배경 (`paper`와 같은 색) |
+| `night-2` | `#1f1f1f` | 바탕 위에 도드라져야 하는 카드·안내 상자·입력칸 |
 | `night-line` | `#2e2e2e` | 검정 영역 위 테두리·구분선 |
 | `night-sub` | `#9a9a9a` | 검정 영역 위 보조 글자 |
-| `ink` | `#1c1b1a` | 흰 배경 위 본문 글자 |
-| `sub` | `#6b6763` | 흰 배경 위 보조 글자 |
-| `line` | `#e7e5e2` | 흰 배경 위 테두리·구분선 |
-| `surface` | `#f6f5f3` | 흰 배경 위 옅은 상자 (빈 상태, 안내, 눌림) |
-| `body` / `muscle` | `#e4e2df` / `#cdc9c4` | 흰 배경 위 인체 그림 |
+| `ink` | `#ffffff` | 본문 글자 |
+| `sub` | `#a3a3a3` | 보조 글자 |
+| `line` | `#2e2e2e` | 테두리·구분선 |
+| `surface` | `#1f1f1f` | 바탕보다 조금 밝은 상자 (빈 상태, 안내, 눌림) |
+| `body` / `muscle` | `#2a2a2a` / `#575757` | 인체 그림 |
 | `body-dark` / `muscle-dark` | `#2a2a2a` / `#575757` | 검정 배경 위 인체 그림 |
 
 - 코드에 hex를 직접 쓰지 않고 토큰(`bg-accent`, `text-sub` 등)을 쓴다. 예외는 `shadow-[…#ff4d2e]` 같은 빛 효과뿐이다.
-- 오류는 Tailwind 빨강을 쓴다: 글자 `text-red-600`, 입력칸 테두리 `border-red-400`, 상자 `bg-red-50` + `text-red-700`.
-- 어두운 막(팝업 뒤): `bg-black/50`. 반투명 머리·탭바: `bg-white/95` 또는 `bg-night/95` + `backdrop-blur`.
+- 오류는 Tailwind 빨강을 쓴다: 글자 `text-red-400`, 입력칸 테두리 `border-red-400`, 상자 `bg-red-950/50` + `text-red-300`.
+- 어두운 막(팝업 뒤): `bg-black/50`. 반투명 머리·탭바: `bg-paper/95` + `backdrop-blur`.
 
-### 검정 영역과 흰 영역
+### 바탕과 상자
 
-- **검정(`night`)**: 온보딩, 홈 전체, 화면 위쪽 머리(`PageHeader`)와 그 아래 이어지는 제목·검색·필터 영역. 화면 폭 끝까지 칠한다(`-mx-4 bg-night px-4`).
-- **흰색**: 목록, 상세 내용, 폼, 시트·팝업 본문.
-- 같은 역할이라도 영역에 따라 짝이 바뀐다.
-
-| 역할 | 검정 영역 | 흰 영역 |
-|---|---|---|
-| 본문 글자 | `text-white` | `text-ink` |
-| 보조 글자 | `text-night-sub` | `text-sub` |
-| 강조 글자 | `text-accent` | `text-accent-strong` |
-| 카드·입력칸 | `bg-night-2` + `border-night-line` | `bg-white` + `border-line` (옅은 상자는 `bg-surface`) |
+- 모든 화면의 바탕은 `bg-paper`다. 글자는 `text-ink`, 보조 글자는 `text-sub`, 강조 글자는 `text-accent`나 `text-accent-strong`을 쓴다.
+- 바탕 위에 도드라져야 하는 상자는 `bg-night-2`나 `bg-surface`, 그 위에서 한 번 더 도드라져야 하면 `bg-night-line`을 쓴다. `bg-night` 상자는 바탕에 묻힌다.
+- `night-*` 토큰을 쓰는 예전 코드와 `ink`·`line` 토큰을 쓰는 코드는 이제 같은 어두운 색이다. 새 코드는 `paper`·`ink`·`sub`·`line`·`surface`를 쓴다.
+- 기본 입력칸(날짜 고르기 등)도 어둡게 나오도록 `html`에 `color-scheme: dark`를 둔다.
 
 ## 3. 글자
 
@@ -126,25 +122,28 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | 이름 | 모양 |
 |---|---|
 | 주요 버튼 | `h-12 rounded-full bg-accent font-extrabold text-on-accent hover:bg-accent-hover` (화면에 하나) |
-| 보조 버튼 | `h-12 rounded-2xl border border-line font-bold hover:bg-surface` (검정 영역은 `border-night-line hover:border-accent`) |
+| 보조 버튼 | `h-12 rounded-2xl border border-line font-bold hover:bg-surface` (홈에서는 `border-night-line hover:border-accent`) |
 | 글자 버튼 | `h-11` 안에 `text-sm` + `underline underline-offset-4`, 또는 `text-accent-strong font-bold` |
 | 칩 | `h-11 rounded-full px-4 text-sm font-bold`. 꺼짐: `border` / 켜짐: `bg-accent text-on-accent` + 체크 아이콘, `aria-pressed` |
-| 카드 | 흰 영역 `rounded-2xl border border-line bg-white`, 검정 영역 `rounded-2xl border border-night-line bg-night-2`, 안쪽 `p-4`~`p-5` |
+| 카드 | `rounded-2xl border border-line bg-paper`, 도드라져야 하면 `bg-night-2`, 안쪽 `p-4`~`p-5` |
 | 입력칸 | `h-12 w-full rounded-2xl border border-line px-3 text-base focus:border-accent`, 오류 `aria-invalid` → `border-red-400` |
+| 홈 포스터 | `app/SceneHero.tsx`: 인사말 아래 4:5 큰 그림, 아래쪽 어두운 그라데이션 위에 운동 이름(`text-3xl font-extrabold`)·한 줄 설명·주황 버튼 |
 | 화면 머리 | `components/PageHeader.tsx`: 검정 `h-14`, 왼쪽 뒤로, 제목 `text-lg font-extrabold`, 오른쪽 즐겨찾기 별 |
 | 하단 탭바 | `components/BottomNav.tsx`: 홈·운동 기록·내 정보, `h-14`, 지금 탭은 주황 |
-| 시트·팝업 | 뒤에 `bg-black/50`, 아래에서 올라오는 `rounded-t-2xl` 흰 상자(높이 92dvh), 위쪽 검정 머리에 제목과 닫기(✕). Esc·바깥 터치로 닫힘 (`PageModal`, `FavoritesPopup`, `LogSheet`) |
+| 시트·팝업 | 뒤에 `bg-black/50`, 아래에서 올라오는 `rounded-t-2xl bg-paper` 상자(높이 92dvh), 위쪽 검정 머리에 제목과 닫기(✕). Esc·바깥 터치로 닫힘 (`PageModal`, `FavoritesPopup`, `LogSheet`) |
 | 기구 타일 | `components/EquipmentTile.tsx`: 2열, 4:3 그림 + 이름 + 종류·주동근 태그, 오른쪽 위 별 |
 | 빈 상태 | `rounded-2xl bg-surface px-4 py-12 text-center`: 굵은 한 줄 + 보조 설명 + 할 일 버튼 하나 |
+| 장면 보기 | `components/ScenePlayer.tsx`: 화면 폭 정사각형 영상, 위쪽 진행 막대, 아래 가운데 자막(`text-xl font-extrabold` 흰 글자 + 검은 외곽선 `.scene-caption`, 두 줄까지), 좌우를 눌러 장면 이동 |
 | 세그먼트 | 검정 영역 안 `bg-night-2` 띠에 `rounded-xl` 버튼, 고른 것만 `bg-accent` |
 
 ## 7. 아이콘과 이미지
 
 - **아이콘**: 코드 안 SVG, `fill="none" stroke="currentColor" strokeWidth="2"`, 끝은 `strokeLinecap="round"`. 하단 탭 `h-6 w-6`, 바로가기 `h-7 w-7 text-accent`. 체크 표시만 `strokeWidth="3"`. 이모지는 화면에 쓰지 않는다.
-- **동작 그림**(`illustration`): 실루엣 인물 + 자극 부위만 주황. 목록 썸네일과 상세 첫 장에 쓴다.
+- **주인공 캐릭터**: 모든 새 그림·영상에 같은 인물을 쓴다. 기준은 `docs/character/mapscle-hero-sheet.png`. 어두운 콘크리트 헬스장, 천장 조명, 가는 청록 테두리 빛, 차분한 표정. 자극 부위만 주황으로 빛난다.
+- **동작 그림**(`illustration`): 예전 실루엣 그림(흰 배경). 새 캐릭터 그림으로 바꿀 때까지 `.art-on-dark`(색 뒤집기)로 어두운 화면에 맞춘다. 바꾼 운동에는 이 클래스를 쓰지 않는다.
 - **기구 사진**(`equipmentPhoto`): 흰 배경 스튜디오 제품 사진, 4:3. 만드는 법은 `docs/equipment_photo_prompts.md`.
 - **동작 영상**: 상세 맨 위, 4:3, 끊김 없이 반복. 만드는 법은 `exercise-video` 스킬과 `docs/exercise_video_prompts.md`.
-- 인체 지도(`BodyMap.tsx`)는 흰 배경이면 `body`/`muscle`, 검정 배경이면 `body-dark`/`muscle-dark`, 고른 부위는 `accent`.
+- 인체 지도(`BodyMap.tsx`)는 `body`/`muscle`, 고른 부위는 `accent`.
 
 ## 8. 움직임
 
@@ -167,7 +166,8 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 - 기울인 글자, `font-black` (둘 다 로고만 예외)
 - 보라·파랑 그라데이션, 그라데이션 글자, 크림·베이지 배경
 - 카드 안에 또 카드, 모든 카드에 그림자
-- 흰 배경 위 `text-accent` 글자 (대비 부족 → `text-accent-strong`), `bg-accent` 위 흰 글자 (→ `text-on-accent`)
+- 흰 화면·흰 카드(`bg-white`). 토글 손잡이와 온보딩의 흰 버튼만 예외다
+- `bg-accent` 위 흰 글자 (→ `text-on-accent`)
 - 44px보다 작은 터치 영역, 16px보다 작은 입력칸 글자
 - 375px에서 가로로 넘치는 요소
 - 제목 위의 작은 영어 대문자 라벨

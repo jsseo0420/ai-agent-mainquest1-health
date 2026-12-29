@@ -39,7 +39,7 @@ export default async function NewsList() {
 
 function NewsArticle({ item, open }: { item: NewsItem; open: boolean }) {
   return (
-    <details open={open} className="group rounded-2xl border border-line bg-white">
+    <details open={open} className="group rounded-2xl border border-line bg-paper">
       <summary className="flex cursor-pointer list-none items-start gap-3 rounded-2xl p-4 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1">
           <span className="block text-xs text-sub">

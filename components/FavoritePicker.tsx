@@ -35,7 +35,7 @@ export default function FavoritePicker({ onDone }: { onDone: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="favorite-picker-title"
-      className="absolute inset-0 z-10 flex flex-col bg-white"
+      className="absolute inset-0 z-10 flex flex-col bg-paper"
     >
       <header className="flex h-14 shrink-0 items-center gap-1 bg-night px-2 text-white">
         <button
