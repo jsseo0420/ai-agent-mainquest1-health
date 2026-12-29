@@ -1571,6 +1571,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "해머 컬",
     nameEn: "Hammer Curl",
     type: "free-weight",
+    video: {
+      src: "/videos/hammer-curl.mp4",
+      alt: "선 자세로 팔꿈치를 옆구리에 붙이고 손바닥이 서로 마주 보게 덤벨을 쥔 채, 팔을 허벅지 옆까지 내렸다가 다시 어깨 앞으로 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/hammer-curl.jpg",
       alt: "선 자세의 실루엣이 덤벨 두 개를 망치처럼 세로로 쥐고 어깨 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
@@ -1597,6 +1601,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 컬",
     nameEn: "Cable Curl",
     type: "machine",
+    video: {
+      src: "/videos/cable-curl.mp4",
+      alt: "케이블 기둥을 마주 보고 서서 팔꿈치를 옆구리에 붙인 채, 맨 아래 도르래에 연결된 바를 허벅지 앞까지 내렸다가 다시 가슴 쪽으로 말아 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/cable-curl-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 맨 아래 도르래에 연결된 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 가슴 쪽으로 들어 올리고, 이두근이 주황색으로 강조된 그림",
@@ -1623,6 +1631,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "케이블 푸시다운",
     nameEn: "Cable Triceps Pushdown",
     type: "machine",
+    video: {
+      src: "/videos/cable-pushdown.mp4",
+      alt: "케이블 기둥을 마주 보고 서서 팔꿈치를 옆구리에 붙인 채, 맨 위 도르래에 연결된 바를 아래팔이 바닥과 평행해질 때까지 올렸다가 다시 허벅지 앞까지 밀어 내리는 영상",
+    },
     illustration: {
       src: "/images/equipment/cable-pushdown-v2.jpg",
       alt: "케이블 기둥을 마주 선 실루엣이 맨 위 도르래에서 내려온 짧은 일자 바를 팔꿈치를 옆구리에 붙인 채 허벅지 앞까지 밀어 내리고, 삼두근이 주황색으로 강조된 그림",
@@ -1649,6 +1661,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 오버헤드 익스텐션",
     nameEn: "Dumbbell Overhead Triceps Extension",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-overhead-extension.mp4",
+      alt: "벤치에 앉아 덤벨 하나를 두 손으로 쥐고 팔꿈치를 머리 옆에 세운 채, 머리 뒤의 덤벨을 머리 위로 들어 올렸다가 다시 천천히 내리는 모습을 뒤에서 본 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-overhead-extension.jpg",
       alt: "벤치에 앉은 실루엣을 뒤에서 본 모습으로, 덤벨 하나를 두 손으로 머리 뒤에서 쥐고 팔꿈치를 위로 세웠으며 위팔 뒤쪽 삼두근이 주황색으로 강조된 그림",
