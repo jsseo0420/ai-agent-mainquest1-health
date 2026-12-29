@@ -142,7 +142,7 @@ export default function RoutineRecommender() {
   }
 
   const errorBox = error && (
-    <p role="alert" className="mt-4 rounded-2xl bg-red-50 p-3 text-sm text-red-700">
+    <p role="alert" className="mt-4 rounded-2xl bg-red-950/50 p-3 text-sm text-red-300">
       {error}
     </p>
   );
@@ -254,7 +254,7 @@ export default function RoutineRecommender() {
                     placeholder="모름"
                     onChange={(e) => setInputs((prev) => ({ ...prev, [f.key]: e.target.value }))}
                     className={`h-12 w-full rounded-2xl border px-3 text-base font-bold outline-none focus:border-accent ${
-                      empty ? "border-dashed border-accent bg-accent-bg" : "border-line bg-white"
+                      empty ? "border-dashed border-accent bg-accent-bg" : "border-line bg-paper"
                     }`}
                   />
                 </div>
@@ -263,7 +263,7 @@ export default function RoutineRecommender() {
           </div>
 
           {consistencyWarnings(toMeasurements(inputs)).map((w) => (
-            <p key={w} className="mt-3 rounded-2xl bg-amber-50 p-3 text-sm text-amber-800">
+            <p key={w} className="mt-3 rounded-2xl bg-amber-950/50 p-3 text-sm text-amber-200">
               {w}
             </p>
           ))}
@@ -501,7 +501,7 @@ function RoutineResult({
         <p className="mt-4 text-sm leading-relaxed text-night-sub">{routine.summary}</p>
       </div>
 
-      <div role="tablist" aria-label="요일" className="sticky top-14 z-10 -mx-4 flex border-b border-line bg-white px-4">
+      <div role="tablist" aria-label="요일" className="sticky top-14 z-10 -mx-4 flex border-b border-line bg-paper px-4">
         {routine.days.map((d, i) => (
           <button
             key={d.title}
@@ -546,7 +546,7 @@ function RoutineResult({
                   <p className="mt-2 text-sm text-sub">{ex.reason}</p>
                   <Link
                     href={`/logs?equipment=${equipment.id}`}
-                    className="mt-2 flex h-11 items-center justify-center rounded-xl bg-night text-sm font-extrabold text-white hover:bg-night-2"
+                    className="mt-2 flex h-11 items-center justify-center rounded-xl bg-night-2 text-sm font-extrabold text-white hover:bg-night-line"
                   >
                     + 기록
                   </Link>
@@ -564,7 +564,7 @@ function RoutineResult({
         </div>
       )}
       {routine.caution && (
-        <div className="mt-3 flex gap-3 rounded-2xl bg-night p-4 text-white">
+        <div className="mt-3 flex gap-3 rounded-2xl bg-night-2 p-4 text-white">
           <span aria-hidden className="font-extrabold text-accent">
             !
           </span>

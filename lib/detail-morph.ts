@@ -6,7 +6,7 @@
 // 둘 다 화면을 찍어 두는 View Transitions를 쓰지 않는다. iOS Safari가 찍어 둔 화면을 어긋나게 보여 줘서
 // (홈이 잠깐 보이거나, 내려 둔 상세가 밀려 검은 띠가 생기거나) 깜빡였고, 찍는 동안 팝업 스크롤 복원이 늦어져
 // 목록이 맨 위에 떴다가 튀었다. 대신 실제 화면 위에 우리가 그린 덮개를 움직인다.
-// 열 때: 카드 모양의 흰 판(위쪽은 헤더 색)을 카드 자리에서 화면 전체로 키우고(0.4초), 다 덮은 뒤 그 밑에서 상세로 옮겨 가고,
+// 열 때: 카드 모양의 판을 카드 자리에서 화면 전체로 키우고(0.4초), 다 덮은 뒤 그 밑에서 상세로 옮겨 가고,
 //   상세와 첫 사진이 준비되면 판을 살짝 흐리며 걷어 낸다. 상세는 누르는 순간부터 미리 받아 둔다.
 // 닫을 때: 지금 상세 화면을 그대로 복사한 덮개를 씌우고, 그 밑에서 뒤로 가 목록 스크롤이 되돌려지면
 //   덮개를 그 카드 자리로 줄이며 흐리게 없앤다(0.34초).
@@ -33,10 +33,10 @@ export function openDetailFromTile(
   const from = cardClip(tile.getBoundingClientRect());
   const sheet = document.createElement("div");
   sheet.setAttribute("aria-hidden", "true");
-  // 상세 맨 위 검정 헤더(56px) 아래는 흰 화면. 애니메이션 중 누르는 것은 막는다.
+  // 상세 맨 위 검정 헤더(56px) 아래는 화면 바탕색(paper). 애니메이션 중 누르는 것은 막는다.
   sheet.style.cssText =
     "position:fixed;inset:0;z-index:100;pointer-events:auto;" +
-    "background:linear-gradient(var(--color-night) 0 56px, #fff 56px);" +
+    `background:linear-gradient(var(--color-night) 0 56px, var(--color-paper) 56px);` +
     `clip-path:${from};`;
   document.body.appendChild(sheet);
 
@@ -94,7 +94,7 @@ function copyOfScreen(main: HTMLElement) {
   const cover = document.createElement("div");
   cover.setAttribute("aria-hidden", "true");
   cover.inert = true;
-  cover.style.cssText = "position:fixed;inset:0;z-index:100;overflow:hidden;background:#fff;pointer-events:auto;";
+  cover.style.cssText = `position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--color-paper);pointer-events:auto;`;
   // 레이아웃의 본문 칸(app/layout.tsx)과 같은 폭·여백으로 놓고, 내려 본 만큼 위로 올린다.
   const column = document.createElement("div");
   column.className = "mx-auto max-w-xl px-4";

@@ -71,11 +71,11 @@ export default function ChatModal({ title, children }: { title: string; children
       role="dialog"
       aria-modal="true"
       aria-labelledby="chat-modal-title"
-      className="fixed inset-0 z-50 bg-white/85 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 bg-paper/85 backdrop-blur-[2px]"
     >
       <div className="mx-auto flex h-dvh max-w-xl flex-col">
         {/* 제목줄은 뒤 화면의 글자와 겹쳐 읽기 어렵지 않게 조금 더 불투명하게 */}
-        <header className="flex h-14 shrink-0 items-center gap-1 border-b border-line/60 bg-white/90 pl-4 pr-2">
+        <header className="flex h-14 shrink-0 items-center gap-1 border-b border-line/60 bg-paper/90 pl-4 pr-2">
           <h2
             id="chat-modal-title"
             ref={titleRef}
@@ -88,7 +88,7 @@ export default function ChatModal({ title, children }: { title: string; children
             type="button"
             onClick={close}
             aria-label="닫기"
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night text-white hover:bg-night-2"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-night-2 text-white hover:bg-night-line"
           >
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />

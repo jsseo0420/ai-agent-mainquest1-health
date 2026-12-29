@@ -109,7 +109,7 @@ export default function LogSheet({
   }
 
   const inputClass =
-    "h-12 w-full rounded-2xl border border-line bg-white px-3 text-base outline-none focus:border-accent aria-[invalid=true]:border-red-400";
+    "h-12 w-full rounded-2xl border border-line bg-paper px-3 text-base outline-none focus:border-accent aria-[invalid=true]:border-red-400";
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col justify-end">
@@ -120,7 +120,7 @@ export default function LogSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="log-sheet-title"
-        className="relative mx-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2"
+        className="relative mx-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-paper px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2"
       >
         <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-line" aria-hidden />
         <div className="flex items-center justify-between">
@@ -200,7 +200,7 @@ export default function LogSheet({
           </div>
 
           {saveError && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-400">
               {saveError}
             </p>
           )}
@@ -244,7 +244,7 @@ function Stepper({
   return (
     <Field label={label} htmlFor={id} error={error}>
       <div
-        className={`flex h-12 items-center rounded-2xl border bg-white ${error ? "border-red-400" : "border-line"} focus-within:border-accent`}
+        className={`flex h-12 items-center rounded-2xl border bg-paper ${error ? "border-red-400" : "border-line"} focus-within:border-accent`}
       >
         <button
           type="button"
@@ -298,7 +298,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p role="alert" className="mt-1 text-xs text-red-600">
+        <p role="alert" className="mt-1 text-xs text-red-400">
           {error}
         </p>
       )}

@@ -33,7 +33,7 @@ export default function DetailTabs({ tabs }: { tabs: DetailTab[] }) {
         id={`${baseId}-bar`}
         role="tablist"
         aria-label="기구 정보"
-        className="sticky top-14 z-10 -mx-4 flex scroll-mt-14 gap-5 border-b border-line bg-white px-4"
+        className="sticky top-14 z-10 -mx-4 flex scroll-mt-14 gap-5 border-b border-line bg-paper px-4"
       >
         {tabs.map((t) => {
           const selected = t.id === active;

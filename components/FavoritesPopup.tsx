@@ -114,7 +114,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="favorites-title"
         onClick={closeOnLink}
-        className="relative mx-auto flex h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white"
+        className="relative mx-auto flex h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-paper"
       >
         <header className="flex h-14 shrink-0 items-center gap-1 bg-night pl-4 pr-2 text-white">
           <h2

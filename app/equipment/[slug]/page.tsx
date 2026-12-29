@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
@@ -7,6 +8,7 @@ import EquipmentGallery from "@/components/EquipmentGallery";
 import FavoriteButton from "@/components/FavoriteButton";
 import PageHeader from "@/components/PageHeader";
 import PhotoCredit from "@/components/PhotoCredit";
+import ScenePlayer from "@/components/ScenePlayer";
 import DetailTabs from "./DetailTabs";
 import {
   equipmentList,
@@ -15,6 +17,7 @@ import {
   getEquipmentByLegacySlug,
 } from "@/data/equipment";
 import { getMuscle, type MuscleId } from "@/data/muscles";
+import { getSceneGuide } from "@/data/scenes";
 
 export function generateStaticParams() {
   return equipmentList.map((e) => ({ slug: e.slug }));
@@ -57,6 +60,9 @@ async function EquipmentDetail({
     notFound();
   }
 
+  // 애니풍 장면이 있는 운동은 맨 위에서 장면 보기가 나온다(data/scenes.ts).
+  const guide = getSceneGuide(slug);
+
   const steps = (
     <section aria-label="운동 자세">
       <ol className="space-y-3">
@@ -86,7 +92,7 @@ async function EquipmentDetail({
       <button
         type="button"
         data-go-tab="cautions"
-        className="mt-2 flex h-12 w-full items-center justify-between rounded-2xl bg-night px-4 text-left text-sm text-white"
+        className="mt-2 flex h-12 w-full items-center justify-between rounded-2xl bg-night-2 px-4 text-left text-sm text-white"
       >
         <span>
           <span className="font-bold text-accent">주의사항 {equipment.cautions.length}개</span>를 꼭 확인하세요
@@ -137,7 +143,7 @@ async function EquipmentDetail({
     <section aria-label="주의사항">
       <ul className="space-y-2">
         {equipment.cautions.map((c, i) => (
-          <li key={i} className="flex gap-3 rounded-2xl bg-night p-4 text-white">
+          <li key={i} className="flex gap-3 rounded-2xl bg-night-2 p-4 text-white">
             <span aria-hidden className="font-extrabold text-accent">
               !
             </span>
@@ -166,7 +172,10 @@ async function EquipmentDetail({
   return (
     // data-morph-detail: 기구로 찾기·부위로 찾기에서 누른 카드에서 커지며 열리고, V를 누르면 그 카드로 줄어든다
     // (lib/detail-morph.ts). 다른 곳(즐겨찾기·오늘의 루틴 등)에서 오면 짝이 없어서 바로 바뀐다.
-    <main className="bg-white pb-20" data-morph-detail={equipment.slug}>
+    <main
+      className="bg-paper pb-20"
+      data-morph-detail={equipment.slug}
+    >
       <PageHeader
         title={equipment.nameKo}
         backHref="/equipment"
@@ -176,22 +185,46 @@ async function EquipmentDetail({
         tone="dark"
       />
 
-      <figure className="-mx-4 bg-night px-4 pb-4 pt-1 text-white">
-        <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-2xl" />
-        <figcaption className="mt-3 flex items-baseline justify-between gap-3">
-          <span className="text-sm text-night-sub">
-            {equipment.nameEn} · {equipmentTypeName(equipment.type)}
-          </span>
-          {!equipment.video && !equipment.illustration && !equipment.equipmentPhoto && (
-            <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>
-          )}
-        </figcaption>
-        {equipment.equipmentPhoto?.credit && (
-          <div className="[&_a]:text-night-sub [&_figcaption]:text-night-sub">
-            <PhotoCredit credit={equipment.equipmentPhoto.credit} />
+      {guide && (
+        <div className="-mx-4">
+          <ScenePlayer guide={guide} />
+          <div className="px-4 pb-4 pt-3">
+            <p className="text-[15px]">
+              <strong className="font-extrabold text-accent">{guide.feel.muscles}</strong>
+              {guide.feel.rest}
+            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <Image
+                src="/images/scenes/guide.jpg"
+                alt=""
+                width={56}
+                height={56}
+                className="h-14 w-14 shrink-0 rounded-full border border-night-line"
+              />
+              <p className="break-keep rounded-2xl bg-night-2 px-4 py-3 text-sm leading-relaxed">{guide.say}</p>
+            </div>
           </div>
-        )}
-      </figure>
+        </div>
+      )}
+
+      {!guide && (
+        <figure className="-mx-4 bg-night px-4 pb-4 pt-1 text-white">
+          <EquipmentGallery equipment={equipment} className="aspect-[4/3] w-full rounded-2xl" />
+          <figcaption className="mt-3 flex items-baseline justify-between gap-3">
+            <span className="text-sm text-night-sub">
+              {equipment.nameEn} · {equipmentTypeName(equipment.type)}
+            </span>
+            {!equipment.video && !equipment.illustration && !equipment.equipmentPhoto && (
+              <span className="shrink-0 text-xs text-night-sub">사진 준비 중</span>
+            )}
+          </figcaption>
+          {equipment.equipmentPhoto?.credit && (
+            <div className="[&_a]:text-night-sub [&_figcaption]:text-night-sub">
+              <PhotoCredit credit={equipment.equipmentPhoto.credit} />
+            </div>
+          )}
+        </figure>
+      )}
 
       <DetailTabs
         tabs={[
@@ -203,14 +236,14 @@ async function EquipmentDetail({
       />
 
       {/* 자세를 보다가 바로 기록할 수 있게 하단 메뉴 위에 고정한다 */}
-      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl gap-2 px-4 py-2">
           <FavoriteButton equipmentId={equipment.id} compact />
           <Link
             href={`/logs?equipment=${equipment.id}`}
             className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-accent font-extrabold text-on-accent hover:bg-accent-hover"
           >
-            + 기록 추가
+            {guide ? "나도 해 볼래요" : "+ 기록 추가"}
           </Link>
         </div>
       </div>

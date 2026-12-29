@@ -21,7 +21,7 @@ export default function ChatConsentRow() {
               withdrawChat();
               setConfirming(false);
             }}
-            className="h-11 flex-1 rounded-full bg-night font-extrabold text-white"
+            className="h-11 flex-1 rounded-full bg-night-line font-extrabold text-white"
           >
             철회할게요
           </button>

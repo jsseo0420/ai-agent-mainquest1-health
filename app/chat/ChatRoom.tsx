@@ -114,7 +114,7 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
       {consent === "none" && <ChatConsent onAgree={agreeChat} onDecline={() => (inModal ? router.back() : router.push("/"))} />}
       {messages.length === 0 ? (
         <section className="pt-6">
-          <div className="rounded-2xl bg-night p-5 text-white">
+          <div className="rounded-2xl bg-night-2 p-5 text-white">
             <p className="text-lg font-extrabold">
               {about ? `${about.nameKo.replace(/\s*\(.*\)/, "")}, 뭐가 궁금해요?` : "운동, 뭐든 물어봐요"}
             </p>
@@ -135,7 +135,7 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
                 <button
                   type="button"
                   onClick={() => ask(q)}
-                  className="flex min-h-11 w-full items-center rounded-2xl border border-line bg-white/70 px-4 py-2 text-left hover:bg-surface"
+                  className="flex min-h-11 w-full items-center rounded-2xl border border-line bg-paper/70 px-4 py-2 text-left hover:bg-surface"
                 >
                   {q}
                 </button>
@@ -159,7 +159,7 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
           </div>
           {messages.map((m) =>
             m.role === "user" ? (
-              <p key={m.id} className="ml-10 self-end whitespace-pre-wrap rounded-2xl rounded-br-md bg-night px-4 py-3 text-white">
+              <p key={m.id} className="ml-10 self-end whitespace-pre-wrap rounded-2xl rounded-br-md bg-night-line px-4 py-3 text-white">
                 {m.text}
               </p>
             ) : (
@@ -172,7 +172,7 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
               <p className="text-xs text-sub">{about.nameKo.replace(/\s*\(.*\)/, "")}도 물어볼까요?</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {starters.map((q) => (
-                  <button key={q} type="button" onClick={() => ask(q)} className="h-11 rounded-full border border-line bg-white/70 px-4 text-sm hover:bg-surface">
+                  <button key={q} type="button" onClick={() => ask(q)} className="h-11 rounded-full border border-line bg-paper/70 px-4 text-sm hover:bg-surface">
                     {q}
                   </button>
                 ))}
@@ -188,8 +188,8 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
       <div
         className={
           inModal
-            ? "sticky bottom-0 z-10 -mx-4 mt-auto border-t border-line/70 bg-white/85 pb-[env(safe-area-inset-bottom)] backdrop-blur"
-            : "fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-white/95 backdrop-blur"
+            ? "sticky bottom-0 z-10 -mx-4 mt-auto border-t border-line/70 bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+            : "fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-paper/95 backdrop-blur"
         }
       >
         <form
@@ -222,7 +222,7 @@ export default function ChatRoom({ inModal = false }: { inModal?: boolean }) {
               <button
                 type="button"
                 onClick={stop}
-                className="h-12 shrink-0 rounded-full bg-night px-5 font-extrabold text-white"
+                className="h-12 shrink-0 rounded-full bg-night-line px-5 font-extrabold text-white"
               >
                 멈추기
               </button>
@@ -260,7 +260,7 @@ function AnswerBubble({ message: m, onAsk }: { message: Answer; onAsk: (q: strin
         {m.status === "error" && (
           <div className="mt-1">
             <p className="text-accent-strong">{m.error}</p>
-            <button type="button" onClick={() => onAsk(m.question)} className="mt-2 h-11 rounded-full border border-line bg-white px-4 text-sm font-bold">
+            <button type="button" onClick={() => onAsk(m.question)} className="mt-2 h-11 rounded-full border border-line bg-paper px-4 text-sm font-bold">
               다시 물어보기
             </button>
           </div>
@@ -273,7 +273,7 @@ function AnswerBubble({ message: m, onAsk }: { message: Answer; onAsk: (q: strin
             <SourceChip key={s.href} source={s} />
           ))}
           {m.refusal.suggestions.map((q) => (
-            <button key={q} type="button" onClick={() => onAsk(q)} className="h-11 rounded-full border border-line bg-white/70 px-4 text-sm hover:bg-surface">
+            <button key={q} type="button" onClick={() => onAsk(q)} className="h-11 rounded-full border border-line bg-paper/70 px-4 text-sm hover:bg-surface">
               {q}
             </button>
           ))}

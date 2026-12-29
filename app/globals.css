@@ -5,21 +5,22 @@
   --color-accent: #ff4d2e; /* 버튼·강조 면. 위 글자는 on-accent(검정) */
   --color-accent-hover: #ff6a4f;
   --color-on-accent: #131313;
-  --color-accent-strong: #c93014; /* 흰 배경 위 글자·아이콘 (대비 4.5 이상) */
-  --color-accent-soft: #ffb8a8;
-  --color-accent-bg: #fff0ec;
+  --color-accent-strong: #ff6a4f; /* 화면 바탕 위 강조 글자·아이콘 */
+  --color-accent-soft: #8a3524;
+  --color-accent-bg: #2e1914;
   --color-night: #131313; /* 온보딩·홈 배경. 일러스트 배경색과 같다 */
   --color-night-2: #1f1f1f;
   --color-night-line: #2e2e2e;
   --color-night-sub: #9a9a9a;
-  --color-body: #e4e2df;
-  --color-muscle: #cdc9c4;
+  --color-paper: #131313; /* 화면·카드·시트 바탕. 이 값과 아래 네 값으로 밝은 화면/어두운 화면이 정해진다 */
+  --color-body: #2a2a2a;
+  --color-muscle: #575757;
   --color-body-dark: #2a2a2a; /* 검정 배경 위 인체 그림 */
   --color-muscle-dark: #575757;
-  --color-ink: #1c1b1a;
-  --color-sub: #6b6763;
-  --color-line: #e7e5e2;
-  --color-surface: #f6f5f3;
+  --color-ink: #ffffff;
+  --color-sub: #a3a3a3;
+  --color-line: #2e2e2e;
+  --color-surface: #1f1f1f;
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
     -apple-system, sans-serif;
 }
@@ -86,8 +87,24 @@
   }
 }
 
+/* 영상 위 자막의 검은 외곽선 */
+.scene-caption {
+  -webkit-text-stroke: 5px #0a0a0a;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.8);
+}
+
+html {
+  color-scheme: dark; /* 날짜 고르기 같은 기본 입력칸과 스크롤바도 어둡게 */
+}
+
+/* 흰 배경에 그린 예전 실루엣 그림·영상을 어두운 화면에 맞춘다. 애니풍 영상으로 모두 바꾸면 지운다 */
+.art-on-dark {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;

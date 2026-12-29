@@ -502,7 +502,7 @@ export default function Survey({ onBack, onFinish }: { onBack: () => void; onFin
             type="button"
             disabled={primary.disabled}
             onClick={primary.onClick}
-            className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-extrabold text-night transition-colors hover:bg-accent-bg disabled:bg-night-2 disabled:text-night-sub"
+            className="flex h-14 w-full items-center justify-center rounded-full bg-white text-lg font-extrabold text-night transition-colors hover:bg-white/90 disabled:bg-night-2 disabled:text-night-sub"
           >
             {primary.label}
           </button>

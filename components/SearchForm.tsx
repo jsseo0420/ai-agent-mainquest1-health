@@ -19,7 +19,7 @@ export default function SearchForm({ tone = "light" }: { tone?: "light" | "dark"
         className={`h-12 w-full rounded-2xl border pl-11 pr-14 text-base outline-none focus:border-accent ${
           tone === "dark"
             ? "border-night-line bg-night-2 text-white placeholder:text-night-sub"
-            : "border-line bg-surface focus:bg-white"
+            : "border-line bg-surface focus:bg-paper"
         }`}
       />
       <PhotoSearch tone={tone} />

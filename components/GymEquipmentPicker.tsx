@@ -51,7 +51,7 @@ export default function GymEquipmentPicker({ missing, onChange, tone = "light" }
                 {allOn ? "모두 끄기" : "모두 켜기"}
               </button>
             </div>
-            <ul className={`mt-1 overflow-hidden rounded-2xl border ${dark ? "border-night-line bg-night-2" : "border-line bg-white"}`}>
+            <ul className={`mt-1 overflow-hidden rounded-2xl border ${dark ? "border-night-line bg-night-2" : "border-line bg-paper"}`}>
               {items.map((e, i) => {
                 const on = !off.has(e.id);
                 return (

@@ -4,6 +4,7 @@ import Logo from "@/components/Logo";
 import SearchForm from "@/components/SearchForm";
 import { Greeting, QuickTiles, WeekCard } from "./HomeMe";
 import NewsCard from "./news/NewsCard";
+import SceneHero from "./SceneHero";
 import TodayRoutinePicker from "./TodayRoutinePicker";
 
 // 홈 대시보드: 인사말 → 검색 → 이번 주 운동·지난 운동 → 오늘의 루틴 → 이번 주 헬스 소식 → 바로가기 4개.
@@ -17,6 +18,8 @@ export default function Home() {
       </header>
 
       <Greeting />
+
+      <SceneHero />
 
       <div className="mt-4">
         <SearchForm tone="dark" />
