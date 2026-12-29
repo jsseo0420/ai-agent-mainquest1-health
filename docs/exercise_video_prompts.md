@@ -45,6 +45,9 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 | `chest-dips` | 체스트 딥스 | Supporting the body on parallel bars with the torso leaning forward, the figure bends the elbows to lower the body, then pushes back up. |
 | `assisted-dip` | 어시스트 딥스 머신 | Kneeling on the assist pad and gripping the dip handles, the figure lowers the body by bending the elbows, then pushes back up to straight arms. |
 | `high-to-low-cable-fly` | 하이 투 로우 케이블 플라이 | Standing between two cable towers, the figure pulls both high handles down and together in front of the hips in a smooth arc, then slowly returns them up. |
+| `push-up` | 푸시업 (팔굽혀펴기) | With the hands and toes on a mat, the figure bends the elbows back toward the feet to lower the whole straight, rigid body like a board hinged at the toes until the chest is just above the mat, then pushes back up to straight arms. |
+
+- 푸시업 (2026-12-30): 동작 그림이 없어서 플랫 벤치프레스 그림을 그림체 참고로 첨부해 팔을 편 자세를 먼저 그렸다. 허리·허벅지의 옷 경계선은 지웠다. "몸 전체가 발끝을 축으로 도는 곧은 판자"와 "맨 아래 자세"를 적으니 첫 영상에서 허리가 처지지 않고 손발도 제자리에 있었다. 올라온 자세가 처음과 조금 어긋나서, 내려가는 구간(0.67~4.21초)을 앞으로, 거꾸로 이어 붙였다(7.1초). 그림과 크기가 같도록 800×600 영역(x 240, y 60)을 잘라 720×540으로 줄였다.
 
 ### 등
 | ID | 운동 | 넣을 문장 |
@@ -57,6 +60,7 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 | `assisted-pullup-dip` | 어시스트 풀업 머신 | Kneeling on the assist pad, the figure pulls the body up until the chin passes the handles, then lowers slowly to straight arms. |
 | `back-extension` | 백 익스텐션 벤치 | With the hips on the pad and the ankles locked under the rollers, the figure lowers the upper body forward, then raises it until the body forms a straight line. |
 | `dumbbell-shrug` | 덤벨 슈러그 | Standing tall with a dumbbell in each hand at the sides, the figure lifts the shoulders straight up toward the ears, holds briefly, then lowers them. |
+| `pull-up` | 풀업 (턱걸이) | Seen from directly behind and hanging with straight arms, the figure pulls the whole straight body up to a fixed bar until the head is above it, elbows travelling down toward the ribs, then slowly lowers back to straight arms. |
 
 - 티바 로우 (2026-12-08): 첫 영상은 레버 가운데에 선 손잡이 기둥이 레버에서 떨어지고, 레버가 경첩을 축으로 돌지 않았다. 그림부터 다시 그렸다. 경첩은 왼쪽 아래, 원판은 오른쪽 끝, 원판 바로 앞 레버 위에 손잡이 틀과 좌우 곧은 손잡이 한 쌍을 두고, 팔을 아래로 뻗은 자세로 그렸다. Gemini 이미지는 고칠수록 구조가 바뀌어서 GPT로 그렸고, 실제 기구 사진을 두 번째로 첨부하니 맞게 나왔다. 영상에는 다음 기구 문장을 더했다: `The machine is one rigid lever: the lever bar, the handle frame, the grips, and the weight plates are welded together as a single solid piece that rotates only around the round hinge at the lower left next to the footplate. They never bend, separate, slide, or change shape. The A-shaped chest pad support, the chest pad, the floor frame, and the footplate are fixed and never move.`
 
@@ -64,6 +68,7 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 - 어시스트 풀업 (2026-12-08): 세 번 받아도 몸이 조금만 오르내렸다. 시작 그림이 팔꿈치를 반쯤 굽힌 중간 자세라 Veo가 그 근처에서만 움직이는 것 같다. 몸이 오르는 거리를 적거나 초 단위 시간표를 줘도 나아지지 않았다. 시간표 프롬프트에서 그림체 문장을 줄였더니 배경이 회색이 되고 실루엣이 짙어졌다. 그림체 문장은 줄이지 않는다. 세 번째 영상의 3.46~8.96초를 그대로 썼다(`assisted-pullup.mp4`). 다시 할 때는 팔을 다 편 매달린 자세로 시작 그림을 새로 그린다.
 - 백 익스텐션 벤치 (2026-12-08): 첫 영상의 0.71~6.63초를 썼다(`back-extension.mp4`). 다리와 상체가 거의 일직선인 채로 내려갔다 올라오는데, 사용자가 맞는 자세라고 확인했다.
 - 덤벨 슈러그 (2026-12-08): "어깨를 귀 쪽으로 들어 올린다"만 쓰니 팔을 옆으로 들고 귀 옆까지 올리는 다른 운동이 나왔다. 팔·손·덤벨이 모든 장면에서 허벅지 옆에 붙어 있고, 덤벨은 허벅지를 따라 몇 센티미터만 오른다고 적고, 두 번 반복하게 하니 맞게 나왔다. 둘째 반복(4.13~9.63초)을 썼다.
+- 풀업 (2026-12-30): 동작 그림이 없어서 랫풀다운 그림을 그림체 참고로 첨부해 팔을 다 편 매달린 뒷모습을 먼저 그렸다. 발끝이 바닥 그림자에 겹쳐서 기둥을 늘려 바닥을 내렸다. 팔을 다 편 자세에서 시작하고 "철봉과 손은 움직이지 않고 몸이 올라간다"를 적으니 어시스트 풀업과 달리 크게 오르내렸다. 다만 맨 위에서 철봉이 귀 높이라 턱이 철봉을 넘지는 않는다. 둘째 반복은 덜 올라가서, 첫 반복의 올라가는 구간(0.88~4.0초)을 앞으로, 거꾸로 이어 붙였다(6.3초).
 
 ### 어깨
 
@@ -101,6 +106,9 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 - 스미스 머신 스쿼트 (2026-12-09): "바는 두 레일에 고정돼 위아래로만, 늘 수평", "바는 등 위에 얹혀 어깨와 같이 움직인다", "There is only one machine in the frame"을 넣었더니 바가 레일을 벗어나지 않았고 머신도 하나만 나왔다. 5.5초 뒤에는 반쯤 일어났다 다시 앉는 동작이 섞여, 아래 자세끼리 맞는 앞쪽 0.58~5.42초(1번 반복)를 크로스페이드 없이 썼다.
 - 핵 스쿼트 머신 (2026-12-09): 등판·어깨 패드·손잡이를 "한 덩어리로 레일을 따라 비스듬히 미끄러진다", 틀·발판·원판은 고정이라고 나눠 적었더니 기계는 망가지지 않았다. 하지만 다리를 거의 펴는 위 자세까지는 올라오지 않았고, 처음부터 끝까지 앉은 자세 근처에서만 움직였다(7.5초 뒤는 멈춤). 허벅지 주황 영역 위치로 깊이를 재서, 가장 깊게 앉았다 가장 높이 올라오는 1.71~6.50초를 크로스페이드 없이 썼다.
 - 덤벨 스쿼트 (고블릿) (2026-12-10): 앉은 자세 그림이 세로를 꽉 채워서, 첫 영상은 일어설 때 머리가 화면 위로 잘렸고 끝까지 일어서지도 않았다. 잘라서는 고칠 수 없었다. 그림을 70%로 줄여 아래쪽에 두고 위를 흰 여백으로 채운 시작 이미지(배경 무늬도 흰색으로 정리)를 쓰고, "사람은 화면 아래 가운데에 같은 크기로, 위 빈 공간은 일어설 때 머리가 들어갈 자리, no zoom"과 "쉬고 있는 사람처럼 무릎·골반이 완전히 펴진다"를 넣었더니 끝까지 일어서고 머리도 잘리지 않았다. 앉은 자세 → 선 자세 → 앉은 자세인 0.08~6.04초를 크로스페이드 없이 썼다. 앉은 시작 그림으로 선 자세까지 가는 운동은 처음부터 위 여백을 넣은 시작 이미지를 쓰는 게 좋다.
+- 바벨 스쿼트 (2026-12-30): 동작 그림이 없어서 덤벨 스쿼트 그림을 그림체 참고로 첨부해 앉은 자세를 먼저 그렸다. 머리 위 여백을 늘린 시작 이미지와 "바벨·손·머리·어깨가 한 덩어리로 움직인다"로 한 번에 성공했다. 앉는 구간은 중간에 멈칫해서, 일어서는 구간(0.33~3.25초)을 앞으로, 거꾸로 이어 붙였다(5.8초). 일어서면 바가 화면 오른쪽으로 조금 기울어 보인다.
+- 런지 (2026-12-30): 동작 그림이 없어서 덤벨 스쿼트 그림을 그림체 참고로 첨부해 가장 낮은 자세를 먼저 그리고, 허리의 검은 줄을 지웠다. "앞발만 움직이고 뒷발은 제자리"라고 적었지만 일어설 때 뒷발이 앞으로 따라왔다. 두 발을 모으는 장면은 빼기로 해서, 뒷발이 움직이기 전 구간(0.71~1.63초)만 앞으로, 거꾸로 이어 붙였다. 구간이 짧고 맨 위에서 속도가 빨라서, 중간 장면을 채워(minterpolate) 양 끝에서 느려지게 늘렸다(4.75초). 다음에는 처음부터 "두 발은 제자리, 몸만 위아래"로 적는다.
+- 바벨 데드리프트 (2026-12-30): 덤벨 루마니안 데드리프트 그림을 그림체 참고로 첨부했다. 첫 그림은 바벨이 무릎 높이에 떠 있어서, 원판이 바닥에 닿게 고쳐 달라고 다시 요청했다. 그 시작 이미지로 한 번에 성공했다. 원본은 시작과 끝 그림이 조금 달라(차이 0.97) 그대로 이으면 튀어서, 들어 올리는 구간(0.46~4.13초)을 앞으로, 거꾸로 이어 붙였다(7.3초). 사람이 작아 보여서 움직이는 범위에 맞춰 800×600 영역(x 240, y 76)을 잘랐고 그림도 같은 범위로 잘랐다. 일어섰을 때 허리에 얇은 선이 보인다.
 - 덤벨 루마니안 데드리프트 (2026-12-10): 처음부터 그림을 80%로 줄여 위 여백을 넣은 시작 이미지와 화면 고정 단락을 썼더니 똑바로 설 때도 머리가 잘리지 않았다. "hip hinge, not a squat and not a row", "무릎 각도는 그대로", "팔은 밧줄처럼 곧게"로 스쿼트·로우로 바뀌지 않았다. 다만 덤벨은 정강이 중간이 아니라 무릎 바로 아래까지만 내려갔다. 사람이 작게 나와서 4:3 가운데 자르기 대신 사람이 움직이는 범위에 맞춰 880×660 영역(x 173, y 40)을 잘랐고, 내려가는 중간 자세끼리 맞는 1.25~8.0초를 크로스페이드 없이 썼다.
 - 힙 어브덕션/어덕션 머신 (2026-12-10): 레버·패드 문장과 "두 다리는 가위처럼 골반에서, 언제나 거울처럼"을 적었더니 레버와 두 다리가 함께, 대칭으로 움직였다. 다만 모은 자세에서도 발이 골반 너비보다 조금 넓게 떨어져 있어 다리가 다 모이지 않았다. 벌린 자세끼리 맞는 1.13~7.13초를 크로스페이드 없이 썼다.
 - 힙 쓰러스트 머신 (2026-12-10): 예전 그림은 원판이 뒤쪽 틀에 따로 걸려 있고 롤러는 시트에 꽂힌 막대 위에 있어서, 엉덩이를 들 때 롤러 레버와 원판이 함께 올라가는 구조가 아니었다. 영상 전에 그림을 GPT로 다시 그렸다. "등 패드 뒤 경첩에서 긴 레버, 원판은 레버 끝"처럼 길게 적으니 레버와 원판이 공중에 떴고, "발판 앞 기둥 경첩"으로 바꾸니 원판이 레버 위에 눕혀 쌓였다. 최종 그림은 롤러 레버가 시트 앞 아래 회전축에 달리고, 원판이 레버 옆 봉에 세워 걸린 엉덩이를 내린 자세다. 이 그림으로 영상을 세 번 만들었지만, 프롬프트에 "엉덩이가 무릎 높이까지", "몸통이 바닥과 수평", "머리 길이보다 더 높이"를 넣어도 엉덩이가 거의 들리지 않았다. 등 패드가 가파르고 몸이 거의 앉아 있어서 Veo가 앉은 자세로 읽는 것 같았다. 그래서 등 패드를 낮은 벤치로 바꾸고 어깨뼈만 걸친 채 누운 자세로 다시 그렸다. 프롬프트로 안 바뀌는 동작은 그림 구도부터 의심한다. 새 그림에서는 엉덩이가 조금 올라갔지만, 레버만 혼자 세워지면서 롤러가 골반 앞에서 허벅지 쪽으로 미끄러졌다. "롤러는 안전벨트처럼 골반 앞 한 자리에 묶여 있다"를 맨 앞에 넣어도 같았다. 그래서 영상은 보류하고 다음 운동부터 했다(2026-12-10).
@@ -115,6 +123,9 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 | `smith-machine` | 스미스 머신 스쿼트 | Standing under the smith machine bar resting on the upper back, the figure squats down with the chest up until the thighs are about parallel, then stands back up. |
 | `hack-squat` | 핵 스쿼트 머신 | Standing on the angled platform with the back against the pad, the figure bends the knees to squat down until the thighs are about parallel, then pushes back up. |
 | `dumbbell-squat` | 덤벨 스쿼트 (고블릿) | Standing and holding one dumbbell vertically at the chest, the figure squats down with the chest up until the thighs are about parallel, then stands back up. |
+| `barbell-squat` | 바벨 스쿼트 | Starting in a deep squat with the thighs parallel to the floor and a barbell resting on the upper back, the figure stands up until the legs are straight, then slowly sits back down, bar and shoulders moving as one piece. |
+| `lunge` | 런지 | With the feet planted in a long split stance, an upright torso and hands on the hips, the figure lowers straight down until the back knee almost touches the floor, then rises again, both feet staying in place. |
+| `barbell-deadlift` | 바벨 데드리프트 | Starting with the plates on the floor, the hips back and the back flat, the figure pushes the floor away and stands fully upright with straight arms and the bar close to the legs, then slowly lowers the barbell back to the floor. |
 | `dumbbell-romanian-deadlift` | 덤벨 루마니안 데드리프트 | Standing with a dumbbell in each hand, the figure pushes the hips back and lowers the dumbbells along the legs to mid-shin with a flat back, then stands back up. |
 | `hip-abduction-adduction` | 힙 어브덕션/어덕션 머신 | Seated in the machine with the knees against the pads, the figure presses the knees outward apart, then slowly brings them back together. |
 | `hip-thrust-machine` | 힙 쓰러스트 머신 | With the upper back on the pad and the belt across the hips, the figure drives the hips up until the body is straight from knees to shoulders, then lowers slowly. |
@@ -124,6 +135,7 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 ### 팔
 - 프리처 컬 머신 (2026-12-16): 16:9 위 여백 시작 이미지와 화면 고정 문장, "아래팔만 경첩처럼, 위팔은 패드에 붙어 들리지 않는다", "손잡이 레버는 패드 끝 팔꿈치 옆 회전축을 중심으로"를 넣었다. 확대 없이 한 번 내렸다 올리는 동작이 나왔고, 1.17~5.46초를 크로스페이드 없이 썼다. 다만 아래 자세에서 팔이 패드 경사를 따라 내려가지 않고 앞으로 수평에 가깝게 뻗었다. 사람이 작아서 720×540 영역(x 280, y 130)을 잘랐다.
 - 덤벨 컬 (2026-12-17, 보류): 덤벨이 내려갈 때마다 손 안에서 빙글 돌았다. "덤벨은 돌지 않는다, 손목은 비틀지 않는다, 손에 붙은 스티커처럼"을 넣어도 그대로였다. 옆모습은 팔꿈치가 옆구리에 붙은 게 안 보여서 3/4 앞모습으로 다시 그렸다. 원판이 정면 동그라미로 그려져 손잡이 방향(좌우)과 맞지 않는 게 원인으로 보여 원판을 옆에서 본 타원으로 고쳐 그렸지만(첫 수정 요청은 거의 안 바뀌어, 영상 속 원판 장면을 참고 이미지로 붙여 다시 요청했다), 사용자가 넘어가기로 했다. 영상은 빼고 그림만 둔다. 덤벨처럼 손에 쥔 물체는 그림의 원근이 손잡이 방향과 맞는지부터 본다.
+- 덤벨 컬 (2026-12-30, 코드로 제작): 보류했던 영상을 Gemini 없이 코드로 만들었다. 앱 그림의 몸을 벡터(SVG)로 따라 그리고, 양 아래팔·손·덤벨만 3차원 좌표로 계산해 그렸다. 손바닥이 위를 보는 컬은 손잡이가 늘 좌우 방향이라 덤벨 기울기를 고정하고 손만 따라가게 하면 된다. 팔꿈치 고정, 팔 각도 10~132도, 내리기 2.1초·올리기 1.7초(4.3초 반복). sharp로 장면을 그려 ffmpeg로 묶었다. 한두 관절만 움직이는 동작은 이 방법이 Gemini보다 정확하다.
 - 해머 컬 (2026-12-29): 첫 영상을 그대로 썼다. "덤벨은 돌지 않는다" 대신 "손·손목·덤벨이 아래팔과 한 덩어리로, 손에 쥔 망치처럼 움직인다", "손바닥은 끝까지 마주 본다"를 넣고, 맨 아래 자세(엄지와 손잡이가 앞을 향한다)까지 적었더니 덤벨이 팔을 따라 자연스럽게 기울고 손목이 돌지 않았다. 0.13~5초를 크로스페이드 없이 쓰고 720×540 영역(x 280, y 110)을 잘랐다. 손에 쥔 물체는 "움직이지 마"보다 실제로 어떻게 따라 움직이는지와 끝 자세를 적는 편이 낫다.
 - 케이블 컬 (2026-12-29): 첫 영상을 그대로 썼다. "케이블은 낮은 도르래에서 바까지 팽팽한 직선, 내려가면 짧아지고 올라가면 길어진다"와 해머 컬에서 통한 "손·손목·바가 아래팔과 한 덩어리로 움직인다", 맨 아래 자세(바는 허벅지 앞, 손바닥은 기둥 쪽)를 넣었더니 선이 끊기거나 휘지 않고 팔꿈치도 제자리에 있었다. 0.25~5.21초를 크로스페이드 없이 쓰고 720×540 영역(x 265, y 135)을 잘랐다.
 - 케이블 푸시다운 (2026-12-29): 첫 영상을 그대로 썼다. 그림이 다 밀어 내린 자세라 올라갔다 내려오는 순서로 시간표를 썼다. 케이블 컬과 같은 케이블·한 덩어리 문장에 "가장 높을 때 아래팔은 바닥과 평행, 바는 팔꿈치 높이, 가슴까지 올라가지 않는다"를 넣었더니 아래팔이 평행보다 아주 조금 높은 데서 멈췄고 케이블도 끝까지 팽팽했다. 0.21~6.04초를 크로스페이드 없이 쓰고 720×540 영역(x 270, y 132)을 잘랐다.
@@ -145,6 +157,7 @@ Animate this illustration into a seamless looping fitness demonstration clip. Ke
 | `captains-chair-leg-raise` | 캡틴스 체어 레그레이즈 | Supported on the forearm pads with the back against the backrest, the figure raises the bent knees up toward the chest, then slowly lowers them. |
 | `cable-crunch` | 케이블 크런치 | Kneeling below a high cable pulley holding the rope beside the head, the figure crunches the elbows down toward the knees, then slowly rises back up. |
 
+- 플랭크 (2026-12-30, 코드로 제작한 입체 마네킹 시안): Gemini 없이 그림과 영상을 모두 코드로 만들었다. 몸을 거리 함수(SDF)로 만들고 헤드리스 Chrome의 WebGL로 그려 ffmpeg로 묶었다. 숨 쉬는 움직임(3초에 한 번)과 시점을 좌우로 약 11도씩 돌리는 움직임을 6초마다 반복한다. 다른 운동의 평면 그림체와 달라서 시험 삼아 하나만 만들었다.
 - 앱도미널 크런치 머신 (2026-12-29): 그림이 몸을 만 자세라 "펴기 → 말기" 순서로 적으니 어깨 패드와 손잡이가 몸에 잘 붙어서 움직였다. 무게 추는 멈춰 있으라고 적었는데도 앞쪽에서 몸을 펼 때 올라가고 말 때 내려가서 실제와 반대였다. 추가 바닥에 멈춰 있는 7.0초(가장 깊게 만 자세)~끝(등을 편 자세)만 골라 앞으로, 거꾸로 이어 붙였다(5.9초).
 - 캡틴스 체어 레그레이즈 (2026-12-29): 원래 그림은 기구가 낮아 다리를 펴면 발이 바닥을 뚫었다. 기구 기둥만 길게 늘인 그림(`captains-chair-leg-raise-illust-v2.jpg`)으로 바꾸고 시작 이미지로 썼다. 올리는 구간은 무릎을 편 채 다리를 들어 올려서 쓰지 않았다. 내리는 구간(1.25~4.04초)을 앞으로, 거꾸로 이어 붙였다(5.6초). 다시 받을 때는 "올릴 때 무릎을 먼저 굽히고, 발이 무릎보다 앞으로 나가지 않는다"를 넣는다.
 - 케이블 크런치 (2026-12-30): 그림보다 더 깊이 숙이게 하면 팔이 앞으로 내려가 팔로 당기는 모습이 됐다. 팔을 얼굴 앞에 고정하라고 자세히 적고 등을 편 자세에서 시작해도 똑같았고, 케이블 기둥까지 사라졌다. 그래서 첫 영상에서 팔이 얼굴 앞에 있는 장면(그림 자세) 하나를 골라 스크립트로 변형해 전체 움직임을 만들었다. 머리·팔·손은 한 덩어리로 돌리고 허리만 둥글게 휘었으며, 케이블과 로프는 새로 그렸다. 허리를 쭉 펴는 구간은 사용자 요청으로 빼고, 등이 말린 자세에서 팔꿈치가 허벅지에 닿는 자세까지만 오간다(4.75초).
@@ -173,3 +186,10 @@ video: {
 
 - `alt`는 영상에서 보이는 동작을 한 문장으로 쓴다
 - 첫 장(포스터)은 동작 그림을 자동으로 쓰므로 `poster`는 비워 둔다
+
+## 애니풍 장면 영상 (시험)
+
+- 바벨 스쿼트 (2026-12-30): Gemini로 만든 10초 영상(1280×720)의 앞 49프레임만 썼다. 뒤쪽은 카메라가 다가가 발이 잘린다. 랙 → 어깨 → 발 → 앉기 → 일어서기 다섯 장면을 3.5초씩 잘라 이었고, 앞 세 장면은 첫 프레임을 천천히 훑는다. 일어서기는 앉기를 거꾸로 돌렸다. 앉기·일어서기에서는 허벅지와 엉덩이를 코드로 주황색으로 칠했다. 720×720, 24fps, 장면이 바뀌는 곳마다 키프레임.
+- 다음 영상을 만들 때: 카메라 고정, 머리부터 발끝까지 보이게, 정사각형이나 세로, 표정은 편안하게, 원판은 가볍게.
+- 주인공 기준 그림: `docs/character/mapscle-hero-sheet.png`(정면·옆·뒤·표정 4개, 2026-12-30 사용자 제공). 새 그림을 만들 때마다 같이 올려 얼굴·머리·옷을 맞춘다. 표정은 왼쪽 위(차분한 얼굴)를 기본으로 쓴다.
+- 자극 부위의 주황색은 Gemini에 시키지 않고 코드로 칠한다(엉뚱한 곳이 빛나는 것을 막기 위해).

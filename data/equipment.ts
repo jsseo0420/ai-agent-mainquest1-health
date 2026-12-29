@@ -400,7 +400,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "푸시업 (팔굽혀펴기)",
     nameEn: "Push-up",
     type: "bodyweight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/push-up.mp4",
+      alt: "매트에 손과 발끝을 짚은 실루엣이 머리부터 발뒤꿈치까지 일직선을 유지하며, 팔꿈치를 굽혀 가슴을 바닥 가까이 내렸다가 다시 밀어 올리는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/push-up-illust.jpg",
+      alt: "매트에 두 손과 발끝을 짚고 팔을 편 실루엣이 머리부터 발뒤꿈치까지 일직선을 만든 푸시업 시작 자세로, 가슴이 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["chest"],
     secondaryMuscles: ["front-delt", "triceps", "abs"],
@@ -629,7 +636,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "풀업 (턱걸이)",
     nameEn: "Pull-up",
     type: "bodyweight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/pull-up.mp4",
+      alt: "철봉에 매달린 실루엣을 뒤에서 본 모습으로, 팔을 편 자세에서 팔꿈치를 아래로 끌어내리며 머리가 철봉 위로 올라올 때까지 몸을 당겼다가 천천히 내려오는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/pull-up-illust.jpg",
+      alt: "철봉을 어깨너비보다 조금 넓게 잡고 팔을 편 채 매달린 실루엣을 뒤에서 본 모습으로, 등 양옆 광배근이 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["lats"],
     secondaryMuscles: ["biceps", "rear-delt", "traps"],
@@ -1133,7 +1147,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 스쿼트",
     nameEn: "Barbell Squat",
     type: "free-weight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/barbell-squat.mp4",
+      alt: "바벨을 등 위쪽에 얹은 실루엣이 허벅지가 바닥과 평행하게 앉은 자세에서 다리를 펴고 일어섰다가 다시 천천히 앉는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/barbell-squat-illust.jpg",
+      alt: "바벨을 등 위쪽에 얹고 허벅지가 바닥과 평행할 때까지 앉은 실루엣으로, 허벅지 앞쪽과 엉덩이가 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["quads", "glutes"],
     secondaryMuscles: ["adductors", "hamstrings", "erectors"],
@@ -1330,7 +1351,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "런지",
     nameEn: "Lunge",
     type: "bodyweight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/lunge.mp4",
+      alt: "손을 허리에 둔 실루엣을 옆에서 본 모습으로, 두 발을 앞뒤로 벌린 채 뒷무릎이 바닥에 거의 닿을 때까지 몸을 내렸다가 올라오는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/lunge-illust.jpg",
+      alt: "손을 허리에 두고 앞무릎과 뒷무릎을 90도로 굽혀 몸을 낮춘 런지 자세의 실루엣으로, 허벅지와 엉덩이가 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["quads", "glutes"],
     secondaryMuscles: ["hamstrings", "adductors"],
@@ -1386,7 +1414,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "바벨 데드리프트",
     nameEn: "Barbell Deadlift",
     type: "free-weight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/barbell-deadlift.mp4",
+      alt: "바닥에 놓인 바벨을 잡은 실루엣이 등을 곧게 편 채 바벨을 다리에 붙여 끝까지 일어섰다가 다시 바닥까지 천천히 내려놓는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/barbell-deadlift-illust.jpg",
+      alt: "등을 곧게 편 채 엉덩이를 뒤로 빼고 바닥에 놓인 바벨을 잡은 실루엣으로, 엉덩이와 허벅지 뒤쪽, 허리 아래쪽이 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["glutes", "hamstrings", "erectors"],
     secondaryMuscles: ["quads", "traps", "lats"],
@@ -1545,6 +1580,10 @@ export const equipmentList: Equipment[] = [
     nameKo: "덤벨 컬",
     nameEn: "Dumbbell Curl",
     type: "free-weight",
+    video: {
+      src: "/videos/dumbbell-curl.mp4",
+      alt: "선 자세로 팔꿈치를 옆구리에 고정하고 손바닥이 위를 보게 덤벨을 쥔 채, 팔을 거의 펴질 때까지 내렸다가 다시 어깨 앞으로 들어 올리는 영상",
+    },
     illustration: {
       src: "/images/equipment/dumbbell-curl.jpg",
       alt: "선 자세의 실루엣이 팔꿈치를 옆구리에 붙인 채 덤벨 두 개를 손바닥이 위를 보게 들어 올리고, 이두근이 주황색으로 강조된 그림",
@@ -1824,7 +1863,14 @@ export const equipmentList: Equipment[] = [
     nameKo: "플랭크",
     nameEn: "Plank",
     type: "bodyweight",
-    // 동작 그림·영상 없음: 상세에서 주동근 인체 그림으로 대신 보여 준다.
+    video: {
+      src: "/videos/plank.mp4",
+      alt: "팔꿈치를 어깨 바로 아래에 대고 머리부터 발뒤꿈치까지 일직선으로 버티며 숨 쉬는 입체 마네킹을 시점을 조금씩 돌려 보여 주는 영상",
+    },
+    illustration: {
+      src: "/images/equipment/plank-illust.jpg",
+      alt: "팔꿈치와 발끝으로 몸을 받치고 머리부터 발뒤꿈치까지 일직선을 만든 입체 마네킹으로, 복근이 주황색으로 강조된 그림",
+    },
     // 본문은 free-exercise-db(Unlicense)의 주동근·동작 순서만 참고해 새로 썼다(2026-12-03 운영자 검수).
     primaryMuscles: ["abs"],
     secondaryMuscles: ["erectors", "glutes", "front-delt"],
