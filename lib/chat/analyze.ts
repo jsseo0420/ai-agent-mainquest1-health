@@ -7,11 +7,16 @@ import { compact } from "./tokenize";
 const EXERCISE_ALIASES: Record<string, string[]> = {
   "lat-pulldown": ["랫풀", "랫풀다운", "렛풀다운", "랫 풀 다운"],
   "flat-bench-press": ["벤치프레스", "벤치 프레스", "벤치", "벤프"],
+  "dumbbell-bench-press": ["덤벨 벤치", "덤벨 프레스", "덤벨로 벤치프레스", "덤벨로 하는 벤치프레스", "플랫 덤벨 프레스"],
+  "incline-dumbbell-press": ["인클라인 덤벨 벤치 프레스", "인클라인 덤벨 벤치"],
+  "decline-dumbbell-press": ["디클라인 덤벨 벤치 프레스", "디클라인 덤벨 벤치"],
   "incline-bench-press": ["인클라인 벤치"],
   "chest-press": ["체스트프레스", "체프"],
   "pec-deck": ["펙덱", "펙 덱", "플라이 머신"],
   "seated-cable-row": ["케이블 로우", "케이블로우"],
   "dumbbell-row": ["덤벨로우", "원암로우"],
+  "barbell-row": ["벤트오버 로우", "벤트오버 바벨 로우", "벤오로", "바벨로 로우", "바벨로 하는 로우"],
+  "straight-arm-pulldown": ["암 풀다운", "스트레이트 암 풀다운", "스트레이트 암"],
   "t-bar-row": ["티바로우", "t바 로우"],
   "assisted-pullup": ["어시스트 풀업", "어시스트풀업", "풀업 머신"],
   "assisted-dip": ["어시스트 딥스", "딥스 머신"],
@@ -40,8 +45,13 @@ const EXERCISE_ALIASES: Record<string, string[]> = {
   "preacher-curl": ["프리처컬"],
   "cable-pushdown": ["푸시다운", "푸쉬다운", "케이블 푸쉬다운", "트라이셉스 푸시다운"],
   "dumbbell-overhead-extension": ["오버헤드 익스텐션", "덤벨 익스텐션"],
+  "lying-triceps-extension": ["트라이셉스 익스텐션", "스컬 크러셔", "스컬크러셔", "라잉 익스텐션"],
+  "glute-bridge": ["브릿지", "브리지", "글루트 브리지", "힙 브릿지", "힙 브리지"],
+  "dumbbell-calf-raise": ["덤벨 카프 레이즈", "덤벨 카프", "스탠딩 카프 레이즈"],
   "calf-raise": ["카프레이즈", "카프 레이즈"],
   "ab-crunch": ["크런치 머신", "앱 크런치"],
+  crunch: ["윗몸 말아 올리기"],
+  "lying-leg-raise": ["누워서 레그 레이즈", "누워서 다리 들기", "라잉 레그레이즈"],
   "captains-chair-leg-raise": ["캡틴스체어", "레그레이즈", "레그 레이즈"],
   "cable-crunch": ["케이블크런치"],
   "smith-machine-squat": ["스미스", "스미스머신", "스미스 스쿼트"],
@@ -93,7 +103,7 @@ const OUT_OF_SCOPE: { kind: OutOfScopeKind; words: string[] }[] = [
 
 /** 질문에 기구 수식어(바벨·덤벨·머신)가 있으면 도감 운동과 같은 기구인지 비교한다 */
 // 이름에 "바벨"이 없어도 바벨을 쓰는 운동 (스미스 머신은 바벨이 레일에 걸린 기구)
-const BARBELL = new Set(["flat-bench-press", "incline-bench-press", "smith-machine-squat"]);
+const BARBELL = new Set(["flat-bench-press", "incline-bench-press", "smith-machine-squat", "lying-triceps-extension"]);
 const MODIFIERS: { word: string; fits: (slug: string, title: string, type?: string) => boolean }[] = [
   { word: "바벨", fits: (slug, title) => BARBELL.has(slug) || title.includes("바벨") },
   { word: "덤벨", fits: (slug, title) => title.includes("덤벨") || slug === "hammer-curl" },

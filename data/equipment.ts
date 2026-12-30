@@ -172,6 +172,30 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "dumbbell-bench-press",
+    slug: "dumbbell-bench-press",
+    nameKo: "덤벨 벤치 프레스",
+    nameEn: "Dumbbell Bench Press",
+    type: "free-weight",
+    primaryMuscles: ["chest"],
+    secondaryMuscles: ["front-delt", "triceps"],
+    steps: [
+      "평평한 벤치에 앉아 덤벨을 허벅지 위에 세워 두고, 덤벨을 가슴 쪽으로 가져오며 눕는다.",
+      "발은 바닥에 붙이고, 견갑골을 모아 벤치에 붙인 채 덤벨을 가슴 옆에 둔다.",
+      "숨을 내쉬며 덤벨을 가슴 위로 밀어 올려 팔을 거의 다 편다.",
+      "숨을 들이마시며 가슴이 늘어나는 느낌이 들 때까지 천천히 내린다.",
+    ],
+    tips: [
+      "덤벨을 밀면서 양쪽 팔꿈치 안쪽을 서로 가까이 모은다고 생각하면 가슴에 힘이 더 잘 들어간다.",
+      "내렸을 때 옆에서 보아 아래팔이 바닥과 수직이면 힘을 주기 편하다.",
+    ],
+    cautions: [
+      "팔꿈치를 어깨 높이까지 활짝 벌리지 않는다. 몸통에서 45~60도 정도만 벌린다.",
+      "어깨가 불편할 만큼 덤벨을 깊이 내리지 않는다.",
+      "끝난 뒤 누운 채로 덤벨을 옆으로 떨어뜨리지 않는다. 허벅지 쪽으로 가져와 함께 일어난다.",
+    ],
+  },
+  {
     id: "incline-bench-press",
     slug: "incline-bench-press",
     nameKo: "인클라인 벤치프레스",
@@ -460,6 +484,29 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "straight-arm-pulldown",
+    slug: "straight-arm-pulldown",
+    nameKo: "케이블 암 풀다운",
+    nameEn: "Straight-Arm Pulldown",
+    type: "machine",
+    primaryMuscles: ["lats"],
+    secondaryMuscles: [],
+    steps: [
+      "케이블 도르래를 가장 높은 곳에 맞추고 바를 끼운다.",
+      "바를 어깨너비로 잡고 한두 걸음 물러서, 무릎을 살짝 굽히고 상체를 조금 숙인다.",
+      "숨을 내쉬며 팔을 거의 편 채로 바를 허벅지 앞까지 큰 원을 그리듯 끌어내린다.",
+      "숨을 들이마시며 바가 얼굴 높이에 올 때까지 천천히 되돌아간다.",
+    ],
+    tips: [
+      "손보다 겨드랑이 아래로 바를 누른다고 생각하면 등에 자극이 더 잘 온다.",
+    ],
+    cautions: [
+      "팔꿈치를 굽혔다 펴며 팔 힘으로 누르지 않는다. 살짝 굽힌 각도를 그대로 둔다.",
+      "상체를 앞뒤로 흔들어 반동을 쓰지 않는다.",
+      "올릴 때 어깨가 귀 쪽으로 딸려 올라가지 않게 한다.",
+    ],
+  },
+  {
     id: "seated-cable-row",
     slug: "seated-cable-row",
     nameKo: "시티드 케이블 로우",
@@ -521,6 +568,30 @@ export const equipmentList: Equipment[] = [
     cautions: [
       "등을 둥글게 말거나 상체를 비틀며 당기지 않는다.",
       "팔 힘이 아니라 등으로 당기는 느낌에 집중한다.",
+    ],
+  },
+  {
+    id: "barbell-row",
+    slug: "barbell-row",
+    nameKo: "바벨 로우",
+    nameEn: "Barbell Row",
+    type: "free-weight",
+    primaryMuscles: ["lats"],
+    secondaryMuscles: ["traps", "rear-delt", "biceps"],
+    steps: [
+      "발을 골반 너비로 벌리고 서서 바벨을 어깨너비보다 조금 넓게 잡는다.",
+      "무릎을 살짝 굽히고 엉덩이를 뒤로 빼며, 등을 곧게 편 채 상체를 숙인다. 바는 무릎 앞에 둔다.",
+      "숨을 내쉬며 팔꿈치를 뒤로 보내 바를 배 쪽으로 당긴다.",
+      "숨을 들이마시며 상체 각도를 그대로 둔 채 팔이 펴질 때까지 천천히 내린다.",
+    ],
+    tips: [
+      "손으로 들기보다 팔꿈치를 천장 쪽으로 보낸다고 생각하면 등에 힘이 더 잘 들어간다.",
+      "바를 허벅지에 스치듯 가까이 움직이면 허리 부담이 줄어든다.",
+    ],
+    cautions: [
+      "등과 허리를 둥글게 말지 않는다.",
+      "상체를 들썩이며 반동으로 당기지 않는다. 자세가 무너지면 무게를 줄인다.",
+      "고개를 억지로 들지 않고 목을 등과 일직선으로 둔다.",
     ],
   },
   {
@@ -1507,6 +1578,29 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "glute-bridge",
+    slug: "glute-bridge",
+    nameKo: "글루트 브릿지",
+    nameEn: "Glute Bridge",
+    type: "bodyweight",
+    primaryMuscles: ["glutes"],
+    secondaryMuscles: ["hamstrings"],
+    steps: [
+      "매트에 등을 대고 누워 무릎을 세우고, 발은 골반 너비로 벌려 바닥에 붙인다.",
+      "팔은 몸 옆에 편하게 내려놓고 배에 살짝 힘을 준다.",
+      "숨을 내쉬며 뒤꿈치로 바닥을 밀어 어깨부터 무릎까지 일직선이 되게 엉덩이를 들어 올린다.",
+      "맨 위에서 엉덩이를 조이며 잠깐 멈췄다가, 숨을 들이마시며 천천히 내린다.",
+    ],
+    tips: [
+      "맨 위에서 정강이가 바닥과 수직이 되게 발 위치를 맞추면 엉덩이에 자극이 더 잘 온다.",
+    ],
+    cautions: [
+      "허리를 꺾어 더 높이 올리려고 하지 않는다.",
+      "무릎이 안쪽으로 모이거나 바깥으로 벌어지지 않게 한다.",
+      "목으로 밀지 않는다. 몸무게는 어깨와 발로 받친다.",
+    ],
+  },
+  {
     id: "standing-hip-abduction",
     slug: "standing-hip-abduction",
     nameKo: "스탠딩 힙 어브덕션 머신",
@@ -1725,6 +1819,29 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "lying-triceps-extension",
+    slug: "lying-triceps-extension",
+    nameKo: "라잉 트라이셉스 익스텐션",
+    nameEn: "Lying Triceps Extension",
+    type: "free-weight",
+    primaryMuscles: ["triceps"],
+    secondaryMuscles: [],
+    steps: [
+      "평평한 벤치에 누워 발을 바닥에 붙이고, 이지바(손잡이가 구부러진 짧은 바)나 짧은 바벨을 어깨너비보다 조금 좁게 잡는다.",
+      "팔을 펴서 바를 어깨 위로 든다.",
+      "숨을 들이마시며 위팔을 머리 쪽으로 살짝 눕히고, 팔꿈치를 굽혀 바를 정수리 너머로 천천히 내린다.",
+      "숨을 내쉬며 팔꿈치를 펴 처음 자세로 돌아온다.",
+    ],
+    tips: [
+      "다 올렸을 때 팔을 완전히 수직으로 세우지 않고 머리 쪽으로 살짝 기울여 두면 삼두에 힘이 계속 남는다.",
+    ],
+    cautions: [
+      "바가 얼굴이나 머리에 떨어지지 않게 엄지까지 감아 잡고, 가벼운 무게로 시작한다.",
+      "팔꿈치가 양옆으로 벌어지지 않게 한다.",
+      "빠르게 내리지 않는다. 팔꿈치가 아프면 멈춘다.",
+    ],
+  },
+  {
     id: "calf-raise",
     slug: "calf-raise",
     nameKo: "카프 레이즈 머신",
@@ -1756,6 +1873,29 @@ export const equipmentList: Equipment[] = [
     cautions: [
       "무릎을 굽혔다 펴며 반동을 쓰지 않는다.",
       "발이 발판에서 미끄러지지 않게 한다.",
+    ],
+  },
+  {
+    id: "dumbbell-calf-raise",
+    slug: "dumbbell-calf-raise",
+    nameKo: "스탠딩 덤벨 카프 레이즈",
+    nameEn: "Standing Dumbbell Calf Raise",
+    type: "free-weight",
+    primaryMuscles: ["calves"],
+    secondaryMuscles: [],
+    steps: [
+      "양손에 덤벨을 들고 발을 골반 너비로 벌려 바르게 선다.",
+      "팔은 몸 옆에 편하게 내리고 배에 살짝 힘을 준다.",
+      "숨을 내쉬며 발 앞부분으로 바닥을 밀어 뒤꿈치를 최대한 높이 든다.",
+      "맨 위에서 잠깐 멈췄다가, 숨을 들이마시며 뒤꿈치를 천천히 내린다.",
+    ],
+    tips: [
+      "엄지발가락 쪽으로 바닥을 민다고 생각하면 종아리에 힘이 고르게 들어간다.",
+      "균형 잡기가 어려우면 덤벨을 한 손에만 들고 다른 손으로 벽을 짚어도 된다.",
+    ],
+    cautions: [
+      "발목이 바깥으로 꺾이지 않게 한다.",
+      "무릎을 굽혔다 펴며 튀어 오르지 않는다.",
     ],
   },
   {
@@ -1793,6 +1933,29 @@ export const equipmentList: Equipment[] = [
     ],
   },
   {
+    id: "crunch",
+    slug: "crunch",
+    nameKo: "크런치",
+    nameEn: "Crunch",
+    type: "bodyweight",
+    primaryMuscles: ["abs"],
+    secondaryMuscles: [],
+    steps: [
+      "매트에 등을 대고 누워 무릎을 세우고 발바닥을 바닥에 붙인다.",
+      "양손을 귀 옆에 가볍게 대고 팔꿈치는 바깥으로 벌린다.",
+      "숨을 내쉬며 배를 말아 머리와 어깨를 바닥에서 들어 올린다. 허리는 바닥에 붙여 둔다.",
+      "숨을 들이마시며 어깨가 바닥에 닿을 때까지 천천히 내린다.",
+    ],
+    tips: [
+      "갈비뼈를 골반 쪽으로 당긴다고 생각하면 배에 힘이 더 잘 들어간다.",
+      "턱과 가슴 사이에 주먹 하나가 들어갈 만큼 간격을 두면 목이 편하다.",
+    ],
+    cautions: [
+      "손으로 머리를 당겨 목을 꺾지 않는다.",
+      "윗몸일으키기처럼 끝까지 일어나지 않는다. 어깨뼈가 바닥에서 떨어질 정도면 충분하다.",
+    ],
+  },
+  {
     id: "captains-chair-leg-raise",
     slug: "captains-chair-leg-raise",
     nameKo: "캡틴스 체어 레그레이즈",
@@ -1825,6 +1988,29 @@ export const equipmentList: Equipment[] = [
       "다리를 흔들어 반동으로 올리지 않는다.",
       "등이 등받이에서 떨어지지 않게 한다.",
       "내려올 때는 발판을 먼저 밟고 내려온다.",
+    ],
+  },
+  {
+    id: "lying-leg-raise",
+    slug: "lying-leg-raise",
+    nameKo: "라잉 레그 레이즈",
+    nameEn: "Lying Leg Raise",
+    type: "bodyweight",
+    primaryMuscles: ["abs"],
+    secondaryMuscles: [],
+    steps: [
+      "매트에 등을 대고 누워 두 다리를 모아 펴고, 손은 엉덩이 옆 바닥에 둔다.",
+      "배에 힘을 주어 허리를 바닥에 붙인다.",
+      "숨을 내쉬며 두 다리를 바닥과 수직에 가까워질 때까지 들어 올린다.",
+      "숨을 들이마시며 허리가 뜨지 않는 높이까지만 천천히 내린다.",
+    ],
+    tips: [
+      "허리가 자꾸 뜨면 무릎을 살짝 굽히거나 다리를 조금만 내린다.",
+      "다리를 던지지 말고 아랫배로 끌어올린다고 생각하면 자극이 더 잘 온다.",
+    ],
+    cautions: [
+      "허리가 바닥에서 뜬 채로 계속하지 않는다.",
+      "다리를 뚝 떨어뜨리지 않는다.",
     ],
   },
   {
