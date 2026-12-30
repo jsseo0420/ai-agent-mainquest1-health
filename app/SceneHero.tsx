@@ -19,7 +19,6 @@ export default function SceneHero() {
       <span aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/30 via-40% to-transparent" />
       <span className="absolute inset-x-5 bottom-5 block">
         <span className="block text-3xl font-extrabold">바벨 스쿼트</span>
-        <span className="mt-1 block text-[15px] text-white/85">다섯 장면이면 자세가 눈에 들어와요</span>
         <span className="mt-4 inline-flex h-12 items-center rounded-full bg-accent px-6 font-extrabold text-on-accent">
           보러 가기
         </span>
