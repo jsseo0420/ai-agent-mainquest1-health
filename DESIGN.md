@@ -63,7 +63,7 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | `text-base` | 16px | 본문, **모든 입력칸** (16px 미만이면 아이폰이 확대한다) |
 | `text-lg` | 18px | 화면 머리 제목, 시트·팝업 제목, 큰 버튼 |
 | `text-xl` | 20px | 카드 안 큰 제목 |
-| `text-2xl` | 24px | 홈 인사말, 화면 안 섹션 큰 제목("하체 하는 날") |
+| `text-2xl` | 24px | 홈 포스터의 운동 이름, 화면 안 섹션 큰 제목("하체 하는 날") |
 | `text-3xl` | 30px | 온보딩 제목 |
 
 - 제목과 본문이 크기로 잘 안 나뉘는 곳(예: 운동 기록의 16px 소제목)은 굵기로 나눈다. 새 화면에서는 제목을 본문보다 한 단계 이상 크게 잡는다.
@@ -127,7 +127,9 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | 칩 | `h-11 rounded-full px-4 text-sm font-bold`. 꺼짐: `border` / 켜짐: `bg-accent text-on-accent` + 체크 아이콘, `aria-pressed` |
 | 카드 | `rounded-2xl border border-line bg-paper`, 도드라져야 하면 `bg-night-2`, 안쪽 `p-4`~`p-5` |
 | 입력칸 | `h-12 w-full rounded-2xl border border-line px-3 text-base focus:border-accent`, 오류 `aria-invalid` → `border-red-400` |
-| 홈 포스터 | `app/SceneHero.tsx`: 인사말 아래 4:5 큰 그림(하루에 하나씩 바뀜, 목록용 4:3 그림을 얼굴과 자극 부위가 보이게 자른다. 위치는 `data/hero-posters.ts`), 아래쪽 어두운 그라데이션 위에 운동 이름(`text-3xl font-extrabold`)·주황 버튼 |
+| 홈 포스터 | `app/SceneHero.tsx`: 홈 맨 위 8:7 그림(하루에 하나씩 바뀜, 목록용 4:3 그림을 얼굴과 자극 부위가 보이게 자른다. 위치는 `data/hero-posters.ts`), 아래쪽 어두운 그라데이션 위에 운동 이름(`text-2xl font-extrabold`)과 주황 버튼을 한 줄로 |
+| 포스터 줄 | `app/ScenePosterRow.tsx`: 옆으로 넘기는 `w-32` 4:5 그림(`rounded-2xl`) + 아래 이름 `text-sm font-bold`. 다음 그림이 살짝 잘려 보여 넘길 수 있음을 알린다 |
+| 바로가기 아이콘 | `app/QuickLinks.tsx`: 4칸 한 줄, `h-14 w-14 rounded-2xl bg-night-2` 안 주황 아이콘 + 아래 `text-xs font-bold` |
 | 화면 머리 | `components/PageHeader.tsx`: 검정 `h-14`, 왼쪽 뒤로, 제목 `text-lg font-extrabold`, 오른쪽 즐겨찾기 별 |
 | 하단 탭바 | `components/BottomNav.tsx`: 홈·운동 기록·내 정보, `h-14`, 지금 탭은 주황 |
 | 시트·팝업 | 뒤에 `bg-black/50`, 아래에서 올라오는 `rounded-t-2xl bg-paper` 상자(높이 92dvh), 위쪽 검정 머리에 제목과 닫기(✕). Esc·바깥 터치로 닫힘 (`PageModal`, `FavoritesPopup`, `LogSheet`) |

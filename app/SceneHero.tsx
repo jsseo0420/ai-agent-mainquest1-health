@@ -8,7 +8,7 @@ import { getSceneGuide } from "@/data/scenes";
 import { useToday } from "./HomeMe";
 
 const FRAME =
-  "relative mt-4 block aspect-[4/5] max-h-[26rem] w-full overflow-hidden rounded-2xl border border-night-line";
+  "relative block aspect-[8/7] max-h-[26rem] w-full overflow-hidden rounded-2xl border border-night-line";
 
 // 홈 맨 위 포스터. 애니 한 편을 고르듯 운동을 고르게 한다. 운동은 날짜에 따라 하루에 하나씩 바뀐다.
 // 날짜는 브라우저 시간으로 정하므로 서버가 그릴 때는 빈 자리만 두고 화면이 뜬 뒤 채운다.
@@ -32,9 +32,9 @@ export default function SceneHero() {
         style={{ objectPosition: `${poster.x}% 0%` }}
       />
       <span aria-hidden className="absolute inset-0 bg-linear-to-t from-night via-night/30 via-40% to-transparent" />
-      <span className="absolute inset-x-5 bottom-5 block">
-        <span className="block text-3xl font-extrabold">{equipment.nameKo}</span>
-        <span className="mt-4 inline-flex h-12 items-center rounded-full bg-accent px-6 font-extrabold text-on-accent">
+      <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+        <span className="min-w-0 break-keep text-2xl font-extrabold leading-tight">{equipment.nameKo}</span>
+        <span className="inline-flex h-11 shrink-0 items-center rounded-full bg-accent px-5 font-extrabold text-on-accent">
           보러 가기
         </span>
       </span>

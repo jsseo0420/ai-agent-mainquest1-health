@@ -7,9 +7,8 @@ import { formatDate, toKey, today, WEEKDAYS } from "@/components/LogSheet";
 import { getEquipmentById } from "@/data/equipment";
 import { getMuscle, muscleGroups } from "@/data/muscles";
 import { useWorkoutLogs } from "@/lib/storage/logs";
-import { useMe } from "@/lib/storage/me";
 
-// 홈 대시보드에서 내 정보·기록에 따라 바뀌는 부분 (인사말, 이번 주 운동, 지난 운동, 바로가기).
+// 홈 대시보드에서 내 정보·기록에 따라 바뀌는 부분 (이번 주 운동, 지난 운동).
 // 날짜는 브라우저 시간으로 정해야 하므로 서버가 그릴 때는 비워 두고 화면이 뜬 뒤 채운다.
 
 const noop = () => () => {};
@@ -38,37 +37,12 @@ function thisWeek(now: string): string[] {
   });
 }
 
-export function Greeting() {
-  const { me } = useMe();
-  const now = useToday();
-  return (
-    <section className="pt-3">
-      <p className="h-4 text-xs font-bold text-night-sub">{now ? formatDate(now) : ""}</p>
-      <h1 className="mt-1 break-keep text-2xl font-extrabold leading-tight tracking-tight">
-        {me.nickname ? (
-          <>
-            {me.nickname}님, 왔어요?
-            <br />
-            <span className="text-accent">오늘도 같이 해 봐요</span>
-          </>
-        ) : (
-          <>
-            헬스장 왔어요?
-            <br />
-            <span className="text-accent">같이 골라 봐요</span>
-          </>
-        )}
-      </h1>
-    </section>
-  );
-}
-
 export function WeekCard() {
   const { logs, loading } = useWorkoutLogs();
   const now = useToday();
 
   if (loading || !now) {
-    return <div className="h-[201px] rounded-2xl border border-night-line bg-night-2" aria-busy />;
+    return <div className="h-[118px] rounded-2xl border border-night-line bg-night-2" aria-busy />;
   }
 
   const week = thisWeek(now);
@@ -128,8 +102,8 @@ export function WeekCard() {
         </ol>
       </Link>
 
-      <div className="border-t border-night-line">
-        {first && firstEquipment ? (
+      {first && firstEquipment && (
+        <div className="border-t border-night-line">
           <Link href={`/equipment/${firstEquipment.slug}`} className="flex items-center gap-3 p-4 pt-3">
             <EquipmentImage equipment={firstEquipment} className="h-12 w-12 shrink-0 rounded-xl" sizes="48px" fit="cover" />
             <div className="min-w-0">
@@ -146,83 +120,8 @@ export function WeekCard() {
               </p>
             </div>
           </Link>
-        ) : (
-          <Link href="/equipment" className="flex items-center justify-between gap-3 p-4 pt-3">
-            <div>
-              <p className="text-xs text-night-sub">아직 기록이 없어요</p>
-              <p className="font-bold">첫 운동을 기록해 보세요</p>
-            </div>
-            <span className="text-accent" aria-hidden>
-              →
-            </span>
-          </Link>
-        )}
-      </div>
+        </div>
+      )}
     </section>
-  );
-}
-
-// 기구로·부위로·결과지로·내 헬스장 2×2 바로가기
-export function QuickTiles() {
-  const { me } = useMe();
-  const tiles = [
-    { href: "/equipment", title: "기구로 찾기", sub: "자세·주의사항", icon: <DumbbellIcon /> },
-    { href: "/muscles", title: "부위로 찾기", sub: "근육 지도", icon: <BodyIcon /> },
-    { href: "/routine", title: "결과지로 루틴", sub: "AI 주 3회 루틴", icon: <SheetIcon /> },
-    { href: "/gym", title: "내 헬스장", sub: me.gym ? me.gym.name : "기구 골라 두기", icon: <PinIcon /> },
-  ];
-  return (
-    <nav aria-label="찾기 방식" className="grid grid-cols-2 gap-2.5">
-      {tiles.map((t) => (
-        <Link
-          key={t.href}
-          href={t.href}
-          className="flex min-h-24 flex-col justify-between gap-2 rounded-2xl border border-night-line bg-night-2 p-4 transition-colors hover:border-accent"
-        >
-          {t.icon}
-          <span className="min-w-0">
-            <span className="block font-extrabold">{t.title}</span>
-            <span className="block truncate text-xs text-night-sub">{t.sub}</span>
-          </span>
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
-const iconClass = "h-7 w-7 text-accent";
-
-function DumbbellIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className={iconClass} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BodyIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className={iconClass} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <circle cx="12" cy="4.5" r="2" />
-      <path d="M6 9h12M12 9v6m0 0-3 6m3-6 3 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function SheetIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className={iconClass} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M9 8h6M9 12h6M9 16h3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className={iconClass} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" strokeLinejoin="round" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
   );
 }

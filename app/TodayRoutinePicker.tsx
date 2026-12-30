@@ -6,9 +6,11 @@ import { today } from "@/components/LogSheet";
 import { getEquipmentById } from "@/data/equipment";
 import { getMuscle, muscleGroups, type MuscleGroupId } from "@/data/muscles";
 import { useWorkoutLogs, type WorkoutLog } from "@/lib/storage/logs";
+import { useMe } from "@/lib/storage/me";
+import ScenePosterRow from "./ScenePosterRow";
 
-// 홈의 "오늘은 ○○ 어때요?" 카드. 운동 기록으로 가장 오래 쉰 부위를 먼저 권하고,
-// 버튼 하나로 바로 /today 루틴을 받는다. 다른 부위는 아래 동그란 칩으로 더하거나 뺀다.
+// 홈의 "오늘은 ○○ 어때요?". 운동 기록으로 가장 오래 쉰 부위를 먼저 권하고, 부위 칩으로 더하거나 뺀다.
+// 고른 부위의 운동이 포스터로 나오고, 아래 버튼으로 바로 /today 루틴을 받는다.
 
 type Suggestion = { group: MuscleGroupId; lead: string };
 
@@ -61,6 +63,7 @@ function suggest(logs: WorkoutLog[], now: string): Suggestion {
 export default function TodayRoutinePicker() {
   const router = useRouter();
   const { logs, loading } = useWorkoutLogs();
+  const { me } = useMe();
   const now = useSyncExternalStore(noop, today, () => null);
   // 칩을 건드리기 전에는 추천 부위만 고른 것으로 본다.
   const [picked, setPicked] = useState<MuscleGroupId[] | null>(null);
@@ -84,6 +87,11 @@ export default function TodayRoutinePicker() {
     router.push(`/today?groups=${ordered.map((g) => g.id).join(",")}`);
   }
 
+  // 칩 줄은 옆으로 넘기므로, 추천 부위가 가려지지 않게 맨 앞에 둔다.
+  const chips = suggestion
+    ? [...muscleGroups].sort((a, b) => Number(b.id === suggestion.group) - Number(a.id === suggestion.group))
+    : muscleGroups;
+
   const suggestedName = suggestion ? muscleGroups.find((g) => g.id === suggestion.group)!.name : null;
   const buttonLabel = !ready
     ? "오늘의 루틴 받기"
@@ -94,8 +102,10 @@ export default function TodayRoutinePicker() {
         : `좋아요, ${ordered.map((g) => g.name).join("·")} 할래요`;
 
   return (
-    <section aria-labelledby="today-routine-heading" className="rounded-2xl border border-night-line bg-night-2 p-5">
-      <p className="h-5 text-sm text-night-sub">{suggestion?.lead ?? ""}</p>
+    <section aria-labelledby="today-routine-heading">
+      <p className="h-5 truncate text-sm text-night-sub">
+        {suggestion && (me.nickname ? `${me.nickname}님, ${suggestion.lead}` : suggestion.lead)}
+      </p>
       <h2 id="today-routine-heading" className="mt-0.5 text-2xl font-extrabold">
         {suggestedName ? (
           <>
@@ -106,19 +116,12 @@ export default function TodayRoutinePicker() {
         )}
       </h2>
 
-      <button
-        type="button"
-        onClick={submit}
-        disabled={!ready}
-        className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-extrabold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+      <div
+        role="group"
+        aria-label="운동할 부위"
+        className="-mx-4 mt-3 flex gap-2 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none]"
       >
-        {buttonLabel}
-        <span aria-hidden>→</span>
-      </button>
-
-      <p className="mt-5 text-sm text-night-sub">다른 부위도 같이 할래요</p>
-      <div role="group" aria-label="운동할 부위" className="mt-2 flex flex-wrap gap-2">
-        {muscleGroups.map((g) => {
+        {chips.map((g) => {
           const on = selected.includes(g.id);
           return (
             <button
@@ -127,7 +130,7 @@ export default function TodayRoutinePicker() {
               aria-pressed={on}
               onClick={() => toggle(g.id)}
               disabled={!ready}
-              className={`flex h-11 items-center gap-1 rounded-full px-4 text-sm font-bold transition-colors ${
+              className={`flex h-11 shrink-0 items-center gap-1 rounded-full px-4 text-sm font-bold transition-colors ${
                 on ? "bg-accent text-on-accent" : "border border-night-line text-white hover:border-accent"
               }`}
             >
@@ -141,6 +144,18 @@ export default function TodayRoutinePicker() {
           );
         })}
       </div>
+
+      <ScenePosterRow groups={ordered.map((g) => g.id)} ready={ready} />
+
+      <button
+        type="button"
+        onClick={submit}
+        disabled={!ready}
+        className="mt-4 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 text-lg font-extrabold leading-tight text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+      >
+        <span className="break-keep">{buttonLabel}</span>
+        <span aria-hidden>→</span>
+      </button>
 
       <p aria-live="polite" className={`text-sm text-accent ${message ? "mt-3" : ""}`}>
         {message}
