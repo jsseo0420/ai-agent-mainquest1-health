@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "chat:embed": "node --env-file=.env.local --import tsx scripts/chat-embed.ts",
-    "chat:eval": "node --env-file=.env.local --import tsx scripts/chat-eval.ts"
+    "chat:eval": "node --env-file=.env.local --import tsx scripts/chat-eval.ts",
+    "media:check": "node --env-file=.env.local scripts/media-check.mjs",
+    "media:make": "node --env-file=.env.local scripts/media-make.mjs"
   },
   "dependencies": {
     "@google/genai": "2.32.0",

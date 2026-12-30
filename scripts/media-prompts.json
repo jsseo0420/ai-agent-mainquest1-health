@@ -1,0 +1,383 @@
+{
+  "common": {
+    "start": "Use the first attached image as the character reference: the same man, with the same face, short spiky black hair, black tank top, black shorts, black training shoes and athletic build. Use the second attached image as the style and background reference: the same dark concrete gym, the same hanging lamp, the same thin teal rim light and the same clean anime line art. Use the third attached image only to understand the exercise: the camera side, the equipment layout and where the man is. Do not copy its flat style, its white background, its faceless bald figure or its orange colour. If its limbs differ from the description below, follow the description.",
+    "photo": "The fourth attached image is a photo of the real equipment. Match its construction and proportions, drawn in the same dark anime style and turned to the camera side of the third image.",
+    "startFrame": "Wide 16:9 image, level camera. There is exactly one man. His whole body, from hair to shoes, and all the equipment are visible and not cropped. Everything important fits inside the middle 55 percent of the image width, with empty room on both sides, and there is clear floor below his feet. The lamp does not cover him. His anatomy is correct: two arms, two legs, five fingers on each hand, hands really gripping what they hold. The equipment is mechanically sensible: no floating parts, no bars or cables passing through his body. His expression is calm. No glowing or orange muscles, no text, no logos, no arrows, no other people.",
+    "end": "Edit this image. Keep the background, the lamp, the light, the camera position and the framing exactly the same. Keep the man's face, hair, clothes, body size and line art exactly the same. Keep every part of the equipment that does not move in exactly the same place. Change only his pose and the parts that move with him.",
+    "endFrame": "His whole body and all the equipment stay visible and not cropped. Correct anatomy: two arms, two legs, five fingers on each hand, hands really gripping what they hold. No bars or cables pass through his body. No glowing or orange muscles, no text, no motion lines, no ghost images.",
+    "fix": "Edit this image. Keep the background, the lamp, the light, the camera position, the framing, the line art and the man's face, hair, clothes and body size exactly the same. Fix only this mistake:"
+  },
+  "exercises": {
+    "chest-press": {
+      "pose": "chest-press-illust.jpg",
+      "start": "He sits upright in the seated chest press machine, seen from the side and facing left. His back and head rest on the vertical back pad and his feet are flat on the floor. He holds the two handles at mid-chest height, close to his chest, with his elbows bent and behind the handles.",
+      "end": "He has pushed the handles straight forward. His arms are almost fully straight in front of his chest at the same height, and the press arms of the machine have swung forward with his hands. His back and head stay on the pad.",
+      "photo": "/images/equipment/chest-press.jpg",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "The two handles in his fists are loose rods that are not connected to anything. Lean the two tall press levers that stand in front of him back toward his chest, so that the upper end of each lever carries the handle he is gripping. The handle and the lever are one solid piece. No loose rods and no empty levers remain in front of him. His arms, elbows and fists stay where they are, close to his chest."
+        }
+      }
+    },
+    "pec-deck": {
+      "pose": "pec-deck-illust.jpg",
+      "start": "He sits in the pec deck fly machine, seen exactly from the front, with his back against the pad and his feet flat on the floor. His arms are open wide to both sides at shoulder height with slightly bent elbows, and each hand holds a vertical handle of a machine arm.",
+      "end": "He has brought both machine arms together in front of his chest. His slightly bent arms reach forward at shoulder height as if hugging a big ball, and his two hands with the two handles almost touch in front of the middle of his chest.",
+      "photo": "/images/equipment/pec-deck.jpg"
+    },
+    "flat-bench-press": {
+      "pose": "flat-bench-press-illust.jpg",
+      "start": "He lies on his back on the flat bench, seen from the side, with his head on the left near the rack uprights and his feet flat on the floor on the right. He holds the barbell straight above his chest with both arms straight, and the bar is off the rack hooks. The bar runs from near to far, so a big plate is seen at the near end.",
+      "end": "He has lowered the barbell until the bar lightly touches the lower part of his chest. His elbows are bent and lower than the bench surface, and his forearms are vertical under the bar. His back, hips and feet do not move.",
+      "photo": "/images/equipment/flat-bench-press.jpg",
+      "fix": {
+        "end": {
+          "after": 2,
+          "text": "The bar floats in the air above his chest. Lower the whole barbell, with both plates and both hands, straight down until the bar touches the front of his tank top at the lower chest. The centre of the near plate is now level with the top surface of his chest. His elbows go down below the bench top."
+        }
+      }
+    },
+    "incline-bench-press": {
+      "pose": "incline-bench-press-illust.jpg",
+      "start": "He lies back on the incline bench, which is raised about 35 degrees, seen from the side with his head on the right near the rack uprights and his feet flat on the floor on the left. He holds the barbell straight above his upper chest with both arms straight, and the bar is off the rack hooks. The bar runs from near to far, so a big plate is seen at the near end.",
+      "end": "He has lowered the barbell until the bar almost touches his upper chest just below the collarbones. His elbows are bent and point down, with his forearms vertical under the bar. His back, hips and feet do not move.",
+      "photo": "/images/equipment/incline-bench-press.jpg",
+      "fix": {
+        "end": {
+          "after": 2,
+          "text": "The bar floats in the air in front of his chin. Move the whole barbell, with both plates and both hands, down and to the left until the bar touches his tank top at the upper chest just below the collarbones. His face is completely free, with a clear gap between the plate and his chin. His elbows go lower, behind the bench edge."
+        }
+      }
+    },
+    "incline-dumbbell-press": {
+      "pose": "incline-dumbbell-press.jpg",
+      "start": "He lies back on an incline bench raised about 40 degrees, seen from a front-side angle, with his feet flat on the floor. He holds one dumbbell in each hand beside his upper chest. His elbows are bent, slightly lower than his shoulders, and his forearms are vertical.",
+      "end": "He has pressed both dumbbells straight up above his upper chest. Both arms are almost fully straight and the dumbbells are close to each other but do not touch. His back stays on the bench.",
+      "fix": {
+        "end": {
+          "after": 2,
+          "text": "His elbows are bent. Straighten both arms completely: each arm is one straight vertical line from the shoulder to the dumbbell. The dumbbells are therefore higher, closer to the lamp height, and closer to each other above his upper chest."
+        }
+      }
+    },
+    "cable-crossover": {
+      "pose": "cable-crossover-v2.jpg",
+      "start": "He stands in the middle between two cable towers, seen exactly from the front, with one foot a step forward and his upper body leaning slightly forward. The pulleys are at shoulder height. Each hand holds a handle, and one straight thin cable runs from each handle to the pulley on the same side. His arms are open wide to the sides at shoulder height with slightly bent elbows.",
+      "end": "He has brought both handles together in front of his chest. His slightly bent arms reach forward and his two hands almost touch. One straight thin cable still runs from each handle to the pulley on the same side. His feet stay on the same spots."
+    },
+    "decline-dumbbell-press": {
+      "pose": "decline-dumbbell-press.jpg",
+      "start": "He lies on his back on a decline bench, seen from the side. His head is at the low end on the left, his hips are higher, and his shins are hooked under the foot pads at the high end on the right. He holds one dumbbell in each hand straight above his lower chest with both arms almost straight.",
+      "end": "He has lowered both dumbbells to the sides of his lower chest. His elbows are bent and slightly lower than his body, with his forearms vertical. His head, back and legs do not move."
+    },
+    "chest-dips": {
+      "pose": "chest-dips.jpg",
+      "start": "He supports himself on two parallel dip bars, seen from the side and facing left. His arms are straight and his hands grip the bars beside his hips. His upper body leans forward about 30 degrees, his knees are bent and his feet are crossed behind him, off the floor.",
+      "end": "He has lowered his body between the bars. His elbows are bent about 90 degrees and point backward, his shoulders are near elbow height and his chest leans forward. His hands stay on the same spots on the bars, his knees stay bent and his feet stay off the floor."
+    },
+    "assisted-dip": {
+      "pose": "assisted-dip-illust.jpg",
+      "start": "He is on the assisted dip and pull-up machine, seen from the same side angle as the third image. He kneels with both knees on the moving knee pad and holds the two lower dip handles beside his hips. His arms are straight and his body is upright.",
+      "end": "He has lowered his body together with the knee pad. His elbows are bent about 90 degrees and point backward, and his upper body leans slightly forward. His hands stay on the same dip handles and both knees stay on the pad, which is now lower.",
+      "photo": "/images/equipment/assisted-pullup-dip.jpg",
+      "fix": {
+        "end": {
+          "after": 1,
+          "text": "He has barely gone down. Lower his whole body, together with the knee pad he kneels on, until his elbows are bent to 90 degrees: his upper arms are level with the floor, his elbows point backward, and his shoulders are only slightly above the height of his elbows. His hands stay on the same bars at the same place. His chest leans a little forward. The machine frame and the steps do not move."
+        }
+      }
+    },
+    "high-to-low-cable-fly": {
+      "pose": "high-to-low-cable-fly.jpg",
+      "start": "He stands in the middle between two tall cable towers, seen exactly from the front, with one foot a step forward and his upper body leaning slightly forward. The pulleys are at the top, higher than his head. Each hand holds a handle, and one straight thin cable runs from each handle up to the top pulley on the same side. His arms are open wide to the sides, with his hands at about shoulder height and his elbows slightly bent.",
+      "end": "He has pulled both handles down and together in front of his navel. His arms are slightly bent and his two hands almost touch low in front of his body. One straight thin cable still runs from each handle up to the top pulley on the same side. His feet stay on the same spots."
+    },
+    "lat-pulldown": {
+      "pose": "lat-pulldown-illust.jpg",
+      "start": "He sits at the lat pulldown machine, seen from behind at a slight angle, facing the machine, with his thighs under the thigh pads and his feet on the floor. Both arms reach straight up and his hands hold the long bar wider than his shoulders. One vertical cable goes from the middle of the bar up to the pulley.",
+      "end": "He has pulled the bar down in front of him to his upper chest, just below his chin. His elbows are bent and point down beside his body, his chest is lifted and his upper body leans back very slightly. The bar is on the far side of his body, in front of his chest, not behind his neck. The cable from the bar to the pulley is longer.",
+      "photo": "/images/equipment/lat-pulldown.jpg"
+    },
+    "seated-cable-row": {
+      "pose": "seated-cable-row-illust.jpg",
+      "start": "He sits on the bench of the seated cable row, seen from the side and facing left toward the machine. His feet are on the foot plates, his knees are slightly bent and his back is upright. Both arms reach straight forward and his hands hold the close-grip handle. One straight cable runs from the handle to the pulley.",
+      "end": "He has pulled the handle to his navel. His elbows are bent and have moved behind his body, his shoulder blades are squeezed together and his chest is up. His upper body stays upright, and the straight cable from the handle to the pulley is longer. His legs do not move.",
+      "photo": "/images/equipment/seated-cable-row.jpg"
+    },
+    "dumbbell-row": {
+      "pose": "dumbbell-row.jpg",
+      "start": "He does a one-arm dumbbell row beside a flat bench, seen from the side and facing right. The knee and the hand farther from the camera support him on the bench, and the foot nearer to the camera is flat on the floor. His back is flat and almost parallel to the floor. His near arm hangs straight down and holds one dumbbell below his shoulder.",
+      "end": "He has pulled the dumbbell up to the side of his waist. The near elbow is bent and points up and back, higher than his back, and stays close to his body. His back stays flat and his other hand, knee and foot stay in place."
+    },
+    "t-bar-row": {
+      "pose": "t-bar-row-illust.jpg",
+      "start": "He is on the chest-supported T-bar row machine, seen from the side and facing right. He stands on the foot plate at the left and leans forward with his chest on the slanted chest pad, his body in a straight line. Both arms hang straight down and his hands hold the handles of the lever arm, which is loaded with weight plates at its far right end.",
+      "end": "He has pulled the handles up toward his belly. His elbows are bent and have moved up behind his back, and the lever arm with its plates has tilted up with his hands. His chest stays on the pad and his feet stay on the plate.",
+      "photo": "/images/equipment/t-bar-row.jpg"
+    },
+    "seated-row-machine": {
+      "pose": "seated-row-machine-illust.jpg",
+      "start": "He sits in the seated row machine, seen from the side and facing right, with his chest against the vertical chest pad and his feet on the foot supports. Both arms reach straight forward past the pad and his hands hold the two handles at chest height.",
+      "end": "He has pulled the two handles back beside his ribs. His elbows are bent and have moved behind his back, and the lever arms of the machine have moved back with his hands. His chest stays on the pad.",
+      "photo": "/images/equipment/seated-row-machine.jpg"
+    },
+    "assisted-pullup": {
+      "pose": "assisted-pullup-illust.jpg",
+      "start": "He is on the assisted pull-up machine, seen from behind at the same angle as the third image. He kneels with both knees on the moving knee pad and holds the two wide top handles. His arms are fully straight above him.",
+      "end": "He has pulled himself up together with the knee pad until his chin is higher than the handles. His elbows are bent and pulled down beside his body. His hands stay on the same top handles and both knees stay on the pad, which is now higher.",
+      "photo": "/images/equipment/assisted-pullup-dip.jpg"
+    },
+    "back-extension": {
+      "pose": "back-extension-illust.jpg",
+      "start": "He is on the 45-degree back extension bench, seen from the side and facing right. The hip pad supports the front of his hips and his ankles are held by the rollers at the lower left. His arms are crossed over his chest. His upper body hangs down over the pad, bent at the hips, with a flat back.",
+      "end": "He has raised his upper body until his head, back, hips and legs form one straight slanted line at 45 degrees. His arms stay crossed over his chest. He does not bend backward beyond the straight line. His legs do not move.",
+      "photo": "/images/equipment/back-extension.jpg"
+    },
+    "dumbbell-shrug": {
+      "pose": "dumbbell-shrug.jpg",
+      "start": "He stands upright, seen from the front at a slight angle, with his feet hip-width apart. He holds one dumbbell in each hand at the sides of his thighs with straight arms. His shoulders are low and relaxed, so his neck looks long.",
+      "end": "He has lifted both shoulders straight up toward his ears as high as possible, so his neck looks clearly shorter and the trapezius muscles are bunched up beside it. His arms stay straight and the dumbbells have risen slightly with his shoulders. The rest of his body does not move.",
+      "fix": {
+        "end": {
+          "after": 2,
+          "text": "His shoulders are low. Raise both shoulders as high as he can, as in a big shrug: the shoulders reach the height of his mouth, the neck is hidden, the trapezius muscles form two thick bumps beside the jaw. His straight arms and both dumbbells move up by the same amount, so the dumbbells are beside his hips. His head, waist, legs and feet do not move."
+        }
+      }
+    },
+    "shoulder-press": {
+      "pose": "shoulder-press-illust.jpg",
+      "start": "He sits in the shoulder press machine, seen from the side and facing left, with his back on the back pad and his feet flat on the floor. His hands hold the handles at shoulder height, with his elbows bent and below his hands.",
+      "end": "He has pushed the handles straight up over his head. His arms are almost fully straight and the press arms of the machine have moved up with his hands. His back stays on the pad.",
+      "photo": "/images/equipment/shoulder-press.jpg",
+      "fix": {
+        "end": {
+          "after": 1,
+          "text": "His elbows are bent. Raise both handles and the machine arms higher until his arms are straight above his shoulders: each arm is one nearly straight vertical line from the shoulder to the handle, and the handles are well above the top of his head. The machine arms stay joined to the pivot at the top of the machine and tilt upward. His body, the seat and the frame do not move."
+        }
+      }
+    },
+    "lateral-raise": {
+      "pose": "lateral-raise-illust.jpg",
+      "start": "He sits in the lateral raise machine, seen exactly from the front, with his back on the pad and his feet flat on the floor. His upper arms hang down close to his sides with the round arm pads touching the outside of his bent arms, and his hands lightly hold the handles.",
+      "end": "He has raised both arms out to the sides, pushing the arm pads up with his elbows, until his upper arms are at shoulder height and level with the floor. The machine arms have turned up with his arms. His back stays on the pad.",
+      "photo": "/images/equipment/lateral-raise.jpg",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "The two handles in his fists are loose rods that are not connected to anything. Join each handle to the round arm pad next to it with a short solid metal bracket, so that handle, round pad and lever arm are clearly one rigid piece on each side. Nothing else changes."
+        }
+      }
+    },
+    "reverse-pec-deck-fly": {
+      "pose": "reverse-pec-deck-fly-illust.jpg",
+      "start": "He sits facing the machine on the reverse pec deck, seen from behind, with his chest against the pad and his feet on the floor. Both arms reach straight forward, away from the camera, at shoulder height, and each hand holds a handle. His two hands are close together in front of him.",
+      "end": "He has opened both machine arms out to the sides. His arms are spread wide at shoulder height with slightly bent elbows, in line with his shoulders, and each hand still holds its handle. His chest stays against the pad.",
+      "photo": "/images/equipment/reverse-pec-deck-fly.jpg",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "The machine arm on the left side is swung out and nobody holds it, and his left arm is hidden. Swing that machine arm forward, away from the camera, so both machine arms are close together in front of him. His left arm now also reaches straight forward at shoulder height and its hand grips the left handle, right next to the right hand. Both forearms and both hands are visible beyond the chest pad. Remove the emblem on the weight stack."
+        }
+      }
+    },
+    "dumbbell-shoulder-press": {
+      "pose": "dumbbell-shoulder-press.jpg",
+      "start": "He sits on a bench with a vertical back rest, seen from the front at a slight angle, with his feet flat on the floor. He holds one dumbbell in each hand beside his ears, with his palms facing forward, his elbows bent below his hands and his forearms vertical.",
+      "end": "He has pressed both dumbbells straight up over his head. His arms are almost fully straight and the dumbbells are close to each other. His back stays on the back rest."
+    },
+    "dumbbell-side-lateral-raise": {
+      "pose": "dumbbell-side-lateral-raise.jpg",
+      "start": "He stands upright, seen from the front, with his feet hip-width apart. He holds one dumbbell in each hand beside his thighs, with his arms hanging down and his elbows slightly bent.",
+      "end": "He has raised both arms out to the sides until his hands and elbows are at shoulder height, level with the floor. His elbows stay slightly bent, his palms face down and he holds one dumbbell in each hand. His shoulders are not shrugged and his body does not move."
+    },
+    "dumbbell-front-raise": {
+      "pose": "dumbbell-front-raise.jpg",
+      "start": "He stands upright, seen from a front-side angle, with his feet hip-width apart. He holds one dumbbell in each hand in front of his thighs, with the backs of his hands facing forward and his elbows slightly bent.",
+      "end": "He has raised both arms straight forward until his hands are at shoulder height, level with the floor. The two dumbbells are side by side about shoulder-width apart, and his palms face down. His body does not lean back."
+    },
+    "face-pull": {
+      "pose": "face-pull-v2.jpg",
+      "start": "He stands seen from the side, facing left toward a cable tower, with his feet hip-width apart, a step away from it. The pulley is at the height of his face. Both arms reach straight forward and his hands hold the two ends of a rope handle. One straight thin cable runs from the rope to the pulley.",
+      "end": "He has pulled the rope toward his face. His elbows are bent, wide and at shoulder height, and his two fists hold the rope ends beside his ears, so the rope is split apart in front of his face. The straight cable still runs from the middle of the rope to the pulley. His body stays upright and his feet do not move."
+    },
+    "barbell-overhead-press": {
+      "pose": "barbell-overhead-press.jpg",
+      "start": "He stands upright, seen from the front at a slight angle, with his feet hip-width apart. He holds a barbell with a plate on each end across the front of his shoulders at collarbone height. His hands are slightly wider than his shoulders and his elbows are bent below the bar.",
+      "end": "He has pressed the barbell straight up over his head. Both arms are almost fully straight and the bar is level above his head. His legs are straight and his body does not lean back."
+    },
+    "behind-neck-press": {
+      "pose": "behind-neck-press.jpg",
+      "start": "He sits upright on a flat bench, seen from behind at a slight angle, with his feet on the floor. He holds a barbell with a plate on each end behind his head at the height of his ears. His hands are clearly wider than his shoulders, his elbows are bent below the bar and his forearms are vertical.",
+      "end": "He has pressed the barbell straight up over his head. Both arms are almost fully straight and the bar is level above his head. His back stays upright and his hips stay on the bench.",
+      "fix": {
+        "end": {
+          "after": 1,
+          "text": "His elbows are bent. Push the whole barbell higher until both arms are straight: each arm is one straight line from the shoulder to the hand, and there is a clear gap of one head height between the top of his head and the bar. Both hands stay on the bar. His body, the bench and the camera do not move."
+        }
+      }
+    },
+    "arnold-press": {
+      "pose": "arnold-press.jpg",
+      "start": "He sits on a bench with a vertical back rest, seen from the front at a slight angle, with his feet flat on the floor. He holds one dumbbell in each hand in front of his chin. His palms face his own face, his elbows are bent and close together in front of his chest.",
+      "end": "He has turned his hands and pressed both dumbbells straight up over his head. His arms are almost fully straight and his palms now face forward toward the camera. His back stays on the back rest."
+    },
+    "cable-lateral-raise": {
+      "pose": "cable-lateral-raise.jpg",
+      "start": "He stands upright beside a cable tower, seen from the front, with the tower on the left side of the image. The pulley is at the bottom of the tower near the floor. His hand nearer to the tower holds the tower post. His hand farther from the tower holds a handle low in front of his thigh. One straight thin cable runs from the handle, across the front of his legs, to the low pulley.",
+      "end": "He has raised his far arm, the one away from the tower, out to the side until his hand is at shoulder height, with a slightly bent elbow. One straight thin cable runs from the handle diagonally down across the front of his body to the low pulley. His other hand stays on the post and his feet do not move."
+    },
+    "dumbbell-rear-delt-raise": {
+      "pose": "dumbbell-rear-delt-raise.jpg",
+      "start": "He stands bent forward at the hips, seen from a front-side angle and facing right, with slightly bent knees and a flat back almost parallel to the floor. He holds one dumbbell in each hand below his chest, with both arms hanging straight down and his palms facing each other.",
+      "end": "He has raised both arms out to the sides like wings until the dumbbells are at shoulder height, level with his back. His elbows are slightly bent. His back stays flat and bent forward, and his legs do not move.",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "His upper body is not bent forward enough. Push his hips back and tilt his upper body down until his flat back is nearly parallel to the floor, with his shoulders only slightly higher than his hips and his head in line with his back, looking at the floor in front of him. Both arms hang straight down from his shoulders with one dumbbell in each hand. His feet stay in place."
+        }
+      }
+    },
+    "smith-machine-squat": {
+      "pose": "smith-machine-squat-illust.jpg",
+      "start": "He stands upright inside the Smith machine, seen from a front-side angle, with the bar resting on his upper back behind his neck. His hands hold the bar slightly wider than his shoulders. His feet are shoulder-width apart, slightly in front of his body, and flat on the floor. The bar is attached to the vertical guide rails on both sides.",
+      "end": "He has squatted down until his thighs are parallel to the floor. His back is straight, his knees point the same way as his toes and his feet stay flat on the same spots. The bar has slid straight down the vertical rails and still rests on his upper back, with his hands on it.",
+      "photo": "/images/equipment/smith-machine.jpg"
+    },
+    "leg-press": {
+      "pose": "leg-press-illust.jpg",
+      "start": "He sits in the 45-degree leg press machine, seen from the side and facing right, with his back and hips against the reclined back pad on the left. Both feet are flat on the big foot plate at the upper right, shoulder-width apart. His legs are almost straight, but the knees are not locked. His hands hold the side handles.",
+      "end": "He has lowered the foot plate toward himself along the rails. His knees are bent about 90 degrees and his thighs are near his belly. Both feet stay flat on the foot plate, which has slid down the rails with its weight plates. His back and hips stay on the pads.",
+      "photo": "/images/equipment/leg-press.jpg"
+    },
+    "leg-extension": {
+      "pose": "leg-extension-illust.jpg",
+      "start": "He sits in the leg extension machine, seen from the side and facing left, with his back on the back pad and his hands holding the side handles. His knees are at the front edge of the seat and bent about 90 degrees, so his lower legs hang down. The round roller pad rests on the front of his ankles.",
+      "end": "He has straightened both legs forward until his lower legs are level with his thighs, almost parallel to the floor. The roller pad stays on the front of his ankles and the lever arm has swung up with his legs. His back and hips stay on the pads.",
+      "photo": "/images/equipment/leg-extension.jpg"
+    },
+    "leg-curl": {
+      "pose": "leg-curl-illust.jpg",
+      "start": "He lies face down on the lying leg curl machine, seen from the side, with his head on the left and his feet on the right. His hands hold the front handles. His legs are straight and level, and the round roller pad rests on the back of his ankles.",
+      "end": "He has bent his knees and curled his heels up toward his hips, so his lower legs are nearly vertical. The roller pad stays on the back of his ankles and the lever arm has swung up with his legs. His hips and thighs stay on the bench.",
+      "photo": "/images/equipment/leg-curl.jpg"
+    },
+    "hack-squat": {
+      "pose": "hack-squat-illust.jpg",
+      "start": "He stands in the hack squat machine, seen from the side and facing right. His back rests on the sliding back pad and his shoulders are under the shoulder pads. His feet are shoulder-width apart on the slanted foot plate at the lower right. His legs are almost straight and his hands hold the handles near his shoulders.",
+      "end": "He has slid down along the rails with the back pad into a deep squat, until his thighs are parallel to the foot plate. His knees are bent about 90 degrees, his feet stay flat on the same spots, and his back stays on the pad. The sliding pad is lower on the rails.",
+      "photo": "/images/equipment/hack-squat.jpg"
+    },
+    "dumbbell-squat": {
+      "pose": "dumbbell-squat.jpg",
+      "start": "He stands upright, seen from a front-side angle, with his feet slightly wider than his shoulders and his toes turned slightly out. He holds one dumbbell vertically in front of his chest, with both hands around its upper end and his elbows down.",
+      "end": "He has squatted down until his thighs are parallel to the floor. His chest is up, his back is straight, his knees point the same way as his toes and his feet stay flat on the same spots. He still holds the one dumbbell vertically in front of his chest with both hands."
+    },
+    "dumbbell-romanian-deadlift": {
+      "pose": "dumbbell-romanian-deadlift.jpg",
+      "start": "He stands upright, seen from the side and facing right, with his feet hip-width apart and his knees very slightly bent. He holds one dumbbell in each hand in front of his thighs with straight arms.",
+      "end": "He has pushed his hips back and leaned his upper body forward until it is almost parallel to the floor, with a flat back. His knees keep the same slight bend. His arms hang straight down and the dumbbells are close to the middle of his shins. His feet stay flat on the same spots."
+    },
+    "barbell-deadlift": {
+      "pose": "barbell-deadlift-illust.jpg",
+      "start": "He is at the bottom of a barbell deadlift, seen from a side angle and facing right. His hips are back, his knees are bent, his back is flat and his chest is slightly up. Both arms are straight and his hands hold the bar just outside his legs. The bar is close to his shins and the plates rest on the floor.",
+      "end": "He has stood up completely with the barbell. His body is one straight vertical line, his knees and hips are fully extended and he does not lean back. Both arms hang straight and the bar is level in front of his upper thighs. The plates are well above the floor. His feet stay on the same spots."
+    },
+    "hip-abduction-adduction": {
+      "pose": "hip-abduction-adduction-illust.jpg",
+      "start": "He sits in the hip abduction machine, seen exactly from the front, with his back on the back pad and his hands on the side handles. His knees are bent and close together, his feet are on the foot rests, and one leg pad touches the outside of each knee.",
+      "end": "He has pushed both knees wide apart to the sides against the leg pads. The leg pads and foot rests have moved outward with his legs, and the pads still touch the outside of his knees. His back stays on the pad and his hands stay on the handles.",
+      "photo": "/images/equipment/hip-abduction-adduction.jpg",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "His legs are apart. Close them: his two knees now touch each other in the middle of the image, his shins are parallel and his feet are side by side. Both leg pads, their lever arms and the foot rests swing inward with his legs, so each pad touches the outside of a knee. There is no gap between his thighs."
+        }
+      }
+    },
+    "hip-thrust-machine": {
+      "pose": "hip-thrust-machine-illust.jpg",
+      "start": "He is in the hip thrust machine, seen from the side, with his head on the left. His upper back leans on the back pad, his feet are flat on the foot plate on the right, and his knees are bent. The padded roller of the lever arm rests across the front of his hips. His hips are low, hanging near the floor below the height of his knees.",
+      "end": "He has pushed his hips up until his shoulders, hips and knees form one straight level line. His knees are bent about 90 degrees with vertical shins. The padded roller stays across the front of his hips and the lever arm with its plates has risen with it. His upper back stays on the pad and his feet stay flat.",
+      "photo": "/images/equipment/hip-thrust-machine.jpg",
+      "fix": {
+        "end": {
+          "after": 2,
+          "text": "His bottom hangs down like a V. Redraw his body from the chest to the knees as a flat bridge: his chest, belly, hips and thighs form one straight horizontal line at the height of his knees, with no fold at the hips. The bottom of his shorts is far above the seat, with a gap as tall as his head. Only his shoulder blades rest on the top edge of the back pad, and his lower back does not touch it. His shins are vertical and his feet are flat on the plate. The padded roller lies on top of his hips, higher than before, still joined to the machine arm and still held with both hands. The machine frame does not move."
+        }
+      }
+    },
+    "standing-hip-abduction": {
+      "pose": "standing-hip-abduction-illust.jpg",
+      "start": "He stands on the platform of the standing hip abduction machine, seen from behind. One leg is the standing leg and is straight. The round pad of the lever arm touches the outer side of his other thigh, just above the knee. Both feet are together, his upper body is upright and his hands hold the machine handles.",
+      "end": "He has lifted the leg that touches the pad straight out to the side, about 35 degrees, with a straight knee, pushing the round pad and the lever arm outward. The pad still touches the outer side of that thigh. His standing leg stays straight, his upper body stays upright and his hands stay on the handles.",
+      "photo": "/images/equipment/standing-hip-abduction.jpg"
+    },
+    "preacher-curl": {
+      "pose": "preacher-curl-illust.jpg",
+      "start": "He sits at the preacher curl machine, seen from the side and facing right. The backs of his upper arms rest on the slanted arm pad and his chest is against its edge. His arms are almost straight along the pad and his hands hold the handles of the lever arm, with his palms facing up.",
+      "end": "He has curled the handles up toward his face. His elbows are bent sharply and stay on the arm pad, and the lever arm has swung up with his hands. His upper arms do not leave the pad and his body does not move.",
+      "photo": "/images/equipment/preacher-curl.jpg"
+    },
+    "dumbbell-curl": {
+      "pose": "dumbbell-curl.jpg",
+      "start": "He stands upright, seen from the front at a slight angle, with his feet hip-width apart. He holds one dumbbell in each hand beside his thighs with straight arms, and his palms face forward. His elbows are close to his sides.",
+      "end": "He has curled both dumbbells up in front of his shoulders. Only his elbows have bent. His elbows stay close to his sides, his palms face his shoulders and the dumbbell handles are horizontal. His body does not lean back.",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "His hands are turned the wrong way. Turn both forearms outward so both palms face the camera: we see the inside of both forearms, both open palms wrapped around the dumbbell handles with the curled fingertips toward the camera, and both thumbs pointing away from his body. The dumbbells stay level beside his thighs. His arms stay straight."
+        }
+      }
+    },
+    "hammer-curl": {
+      "pose": "hammer-curl.jpg",
+      "start": "He stands upright, seen from the front at a slight angle, with his feet hip-width apart. He holds one dumbbell in each hand beside his thighs with straight arms, and his palms face his own body. His elbows are close to his sides.",
+      "end": "He has curled both dumbbells up in front of his shoulders with a hammer grip. His palms face each other, his thumbs are on top and each dumbbell stands vertically. His elbows stay close to his sides and his body does not lean back."
+    },
+    "cable-curl": {
+      "pose": "cable-curl-v2.jpg",
+      "start": "He stands upright, seen from the side and facing left toward a cable tower, a step away from it. The pulley is at the bottom of the tower near the floor. His arms hang straight down and both hands hold a short straight bar in front of his thighs, with his palms facing forward. One straight thin cable runs from the bar to the low pulley.",
+      "end": "He has curled the bar up in front of his chest. Only his elbows have bent and they stay close to his sides. His palms face his chest. One straight thin cable still runs from the bar down to the low pulley. His body stays upright and his feet do not move."
+    },
+    "cable-pushdown": {
+      "pose": "cable-pushdown-v2.jpg",
+      "start": "He stands seen from the side, facing left toward a cable tower, with his upper body leaning very slightly forward. The pulley is at the top of the tower, higher than his head. Both hands hold a short straight bar at chest height with his palms facing down. His elbows are bent about 90 degrees and close to his sides, so his forearms are level with the floor. One straight thin cable runs from the bar up to the top pulley.",
+      "end": "He has pushed the bar down in front of his thighs. His arms are almost fully straight and his elbows stay close to his sides. One straight thin cable still runs from the bar up to the top pulley. His body and feet do not move."
+    },
+    "dumbbell-overhead-extension": {
+      "pose": "dumbbell-overhead-extension.jpg",
+      "start": "He sits on a bench, seen from the side and facing right, with his back upright and his feet flat on the floor. He holds one dumbbell vertically over his head with both hands around its upper end. Both arms are almost fully straight, with his upper arms beside his ears.",
+      "end": "He has lowered the dumbbell behind his head. Only his elbows have bent, to about 90 degrees, and they point up and forward beside his ears. Both hands still hold the one dumbbell, which hangs vertically behind his head without touching it. His back stays upright."
+    },
+    "calf-raise": {
+      "pose": "calf-raise-illust.jpg",
+      "start": "He stands in the standing calf raise machine, seen from the side and facing left, with the shoulder pads on his shoulders and his hands on the handles. His legs are straight. Only the front part of each foot is on the edge of the raised step, and his heels hang clearly lower than the step.",
+      "end": "He has risen high onto his toes. His heels are lifted as high as possible, clearly higher than the step, and only the balls of his feet touch the step. His legs stay straight. His whole body and the shoulder pads have risen slightly.",
+      "photo": "/images/equipment/calf-raise.jpg",
+      "fix": {
+        "start": {
+          "after": 2,
+          "text": "He is standing on his toes. Lower his heels: only the front third of each shoe rests on the step and the rest of the shoe hangs in the air behind the edge of the step, tilted down, so his heels are clearly LOWER than his toes and lower than the top of the step. His whole body and the shoulder pads come down by the same small amount. His legs stay straight."
+        }
+      }
+    },
+    "ab-crunch": {
+      "pose": "ab-crunch-illust.jpg",
+      "start": "He sits in the abdominal crunch machine, seen from the side and facing left. His back is upright against the back pad, his ankles are behind the lower roller pads and his hands hold the handles beside his head.",
+      "end": "He has crunched forward. His upper back is rounded, his chest has moved down toward his thighs and his elbows point toward his knees. His hands still hold the handles beside his head and the upper lever arm of the machine has moved forward with him. His hips stay on the seat and his ankles stay behind the roller pads.",
+      "photo": "/images/equipment/ab-crunch.jpg"
+    },
+    "captains-chair-leg-raise": {
+      "pose": "captains-chair-leg-raise-illust-v2.jpg",
+      "start": "He is in the captain's chair, seen from the side and facing right. His back is against the vertical back pad, his forearms rest on the two arm pads and his hands hold the upright handles. His feet are off the foot steps and both legs hang straight down.",
+      "end": "He has pulled both knees up toward his chest. His knees are bent about 90 degrees and his thighs are slightly higher than parallel to the floor. His back stays against the pad, and his forearms and hands stay in place.",
+      "photo": "/images/equipment/captains-chair-leg-raise.jpg"
+    },
+    "cable-crunch": {
+      "pose": "cable-crunch-v2.jpg",
+      "start": "He kneels on the floor in front of a cable tower, seen from the side and facing left toward the tower. The pulley is at the top of the tower. He holds the two ends of a rope handle beside his face with bent elbows. His upper body is upright. One straight thin cable runs from the rope up to the top pulley.",
+      "end": "He has crunched down. His back is rounded, his head is tucked and his elbows are close to his thighs. His hands still hold the rope ends beside his head, and his hips stay above his knees at the same place. One straight thin cable still runs from the rope up to the top pulley and is longer."
+    }
+  }
+}

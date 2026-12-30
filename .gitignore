@@ -47,3 +47,6 @@ next-env.d.ts
 
 # 챗봇 평가 스크립트의 질문 벡터 캐시
 /.cache
+
+# 만들고 검수하는 중인 운동 그림 (통과한 그림만 docs/character로 옮긴다)
+/.media
