@@ -18,7 +18,7 @@
 - `app/welcome/`: 첫 방문 온보딩
 - `app/@modal/`: 홈 위 팝업. 앱 안에서 `/today`·`/equipment`·`/muscles`·`/routine`·`/gym`·`/news`로 이동하면 `(.)xxx`가 가로채 `components/PageModal.tsx` 팝업으로 띄우고, 주소로 바로 들어오면 원래 `app/xxx/page.tsx`가 열린다. `page.tsx`·`[...catchAll]`은 다른 화면으로 가면 팝업을 닫는 빈 자리. 이 화면들 안에서 주소의 검색 조건을 바꿀 때는 `router.replace` 대신 `window.history.replaceState`를 쓴다(팝업이 다시 뜨지 않게). 팝업 안 스크롤은 `window.scrollTo` 대신 `scrollToTop()`(PageModal), 하단 메뉴 위 고정 막대는 `bottom-[var(--bottom-nav-h,3.5rem)]`
 - `components/ScenePlayer.tsx`, `data/scenes.ts`: 애니를 보듯 자세를 보는 화면(64개 운동 모두). `data/scenes.ts`에 운동을 더하면 그 상세 맨 위와 목록 카드 그림이 바뀐다. 주인공 기준 그림은 `docs/character/`. 홈 포스터는 `app/SceneHero.tsx`이고 날짜별 순서는 `data/hero-posters.ts`(운동을 더하면 여기에도 넣는다). 자막은 영상 재생 시각으로 바뀌므로 장면 길이(`sceneSeconds`)를 영상과 맞춘다
-- `scripts/media-make.mjs`·`media-prompts.json`: 운동 그림을 Gemini API로 만들고 판정을 기록한다(유료, 사용자가 요청할 때만). 그림마다 최대 3번이며, 횟수 기록인 `.media/`의 JSON은 지우지 않는다. `scripts/media-cuts.py`·`media-cuts.json`: 통과한 두 그림을 만화 컷 영상으로 잇는다(무료). 순서는 `docs/exercise_video_prompts.md`
+- `scripts/media-make.mjs`·`media-prompts.json`: 운동 그림을 Gemini API로 만들고 판정을 기록한다(유료, 사용자가 요청할 때만). 그림마다 최대 3번이며, 횟수 기록인 `.media/`의 JSON은 지우지 않는다. `scripts/media-cuts.py`·`media-cuts.json`: 통과한 두 그림을 만화 컷 영상으로 잇는다(무료). 순서는 `exercise-video` 스킬, 만든 기록은 `docs/exercise_video_prompts.md`. 통과한 두 그림은 `docs/character/`에 남긴다
 - `components/Logo.tsx`: MAPSCLE 로고. 모든 화면이 어두운 바탕(`bg-paper`)이라 `tone="dark"`를 쓴다
 - `components/FavoritesPopup.tsx`: 헤더 오른쪽 위 별 버튼(`FavoritesButton`)과 즐겨찾기 팝업. 팝업은 레이아웃에서 한 번 그리고 `openFavorites()`로 연다. 예전 `/favorites` 주소는 홈으로 옮긴 뒤 팝업을 연다. "+ 기구 추가"는 팝업 위에 `FavoritePicker.tsx`(기구 고르기 창)를 겹쳐 연다
 - `app/`: 화면. 서버 컴포넌트가 기본이고, 상태·브라우저 API가 필요한 부분만 `"use client"` 파일로 분리한다 (예: `EquipmentBrowser.tsx`, `MuscleFinder.tsx`)
