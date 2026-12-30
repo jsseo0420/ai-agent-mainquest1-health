@@ -31,6 +31,7 @@
 - `lib/chat/`: 운동 물어보기(`/chat`). 실습 저장소(mapscle-rag)에서 옮긴 순수 TS 검색(`analyze`·`bm25`·`search`), 도감 → 청크(`chunks.ts`), 엄격 인용 프롬프트(`prompt.ts`), 규칙 거절(`refusal.ts`). 서버 전용은 `embed.ts`·`answer.ts`·`store.ts`·`rate-limit.ts`(`app/api/chat`에서만 import). 도감을 고치면 `npm run chat:embed`로 `vectors.json`을 다시 만들고, `npm run chat:eval`로 검색 회귀를 확인한다. 떠 있는 버튼은 `components/ChatFab.tsx`(팝업 닫힘 흡수·테두리 반짝임 신호는 `lib/chat/fab.ts`, 키프레임은 `globals.css`의 `fab-*`), 앱 안에서 열면 `app/@modal/(.)chat`이 가로채 `components/ChatModal.tsx`(반투명 전체 팝업, 닫기 오른쪽 위)로 띄운다, 대화·👍/👎·AI 질문 동의(`useChatConsent`, 동의 창 `app/chat/ChatConsent.tsx`, 철회 `app/account/ChatConsentRow.tsx`) 저장은 `lib/storage/chat.ts`. 동의 문구를 바꾸면 `CONSENT_VERSION`을 올린다
 - `lib/news/load.ts`: 이번 주 헬스 소식(`/news`, 홈 카드 `app/news/NewsCard.tsx`). 뉴스레터 에이전트가 만든 JSON(`NEWS_FEED_URL`)을 서버에서 읽고 검사한다. 못 읽으면 `null`이고 홈 카드를 숨긴다. `sample.json`은 개발용
 - `lib/today/generate.ts`: 오늘의 루틴(`/today`) 생성 규칙. LLM 없이 부위·목표·시간·기록·즐겨찾기로 고른다. 기록 입력 창은 `components/LogSheet.tsx`를 운동 기록과 함께 쓴다
+- `app/api/keepalive/`: Supabase 무료 프로젝트 멈춤 방지. Vercel Schedules(`vercel.json`)가 6시간마다 불러 `keepalive` 표의 한 줄을 읽고, 못 읽으면 500으로 실패를 남긴다
 - `supabase/migrations/`: DB 스키마와 RLS 정책 SQL
 - `supabase/email-templates/`: Supabase 인증 메일 문구. 대시보드(Authentication → Emails)에서 바꾸려면 custom SMTP가 있어야 해서 지금은 쓰지 않는다(기본 문구 사용). 비밀번호 재설정은 `getRecoveryRequestClient()`(implicit)로 요청해야 메일 링크가 다른 브라우저에서도 열린다
 
@@ -47,7 +48,7 @@
 ## 보안 규칙
 
 - 새 테이블은 반드시 RLS를 켜고 정책을 만든다. 조건은 `(select auth.uid()) = user_id` 형태로 쓴다
-- `anon` 권한은 회수하고, 정책은 `to authenticated`로 제한한다
+- `anon` 권한은 회수하고, 정책은 `to authenticated`로 제한한다. 예외는 개인정보가 없는 `keepalive` 표의 읽기뿐이다
 - Supabase Secret key(`sb_secret_`, `service_role`)는 코드·환경변수·채팅 어디에도 쓰지 않는다
 - `.env.local`은 커밋하지 않는다. 새 환경변수는 `.env.example`에 이름과 설명만 추가한다
 - 사용자 비밀번호는 Supabase Auth만 다룬다. 앱 코드나 DB에 저장하지 않는다
