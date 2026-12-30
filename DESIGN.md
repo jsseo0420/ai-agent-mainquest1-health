@@ -142,7 +142,7 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 - **주인공 캐릭터**: 모든 새 그림·영상에 같은 인물을 쓴다. 기준은 `docs/character/mapscle-hero-sheet.png`. 어두운 콘크리트 헬스장, 천장 조명, 가는 청록 테두리 빛, 차분한 표정. 자극 부위만 주황으로 빛난다.
 - **동작 그림**(`illustration`): 예전 실루엣 그림(흰 배경). 새 캐릭터 그림으로 바꿀 때까지 `.art-on-dark`(색 뒤집기)로 어두운 화면에 맞춘다. 바꾼 운동에는 이 클래스를 쓰지 않는다.
 - **기구 사진**(`equipmentPhoto`): 흰 배경 스튜디오 제품 사진, 4:3. 만드는 법은 `docs/equipment_photo_prompts.md`.
-- **동작 영상**: 상세 맨 위, 4:3, 끊김 없이 반복. 만드는 법은 `exercise-video` 스킬과 `docs/exercise_video_prompts.md`.
+- **운동 장면**(만화 컷·영상): 상세 맨 위, 720×720 정사각형, 3.5초 장면 3~5개와 자막. 자극 부위의 주황 빛은 코드로 칠한다. 목록 카드에는 4:3 그림을 쓴다. 만드는 법은 `exercise-video` 스킬.
 - 인체 지도(`BodyMap.tsx`)는 `body`/`muscle`, 고른 부위는 `accent`.
 
 ## 8. 움직임
