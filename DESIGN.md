@@ -131,6 +131,7 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | 포스터 줄 | `app/ScenePosterRow.tsx`: 옆으로 넘기는 `w-32` 4:5 그림(`rounded-2xl`) + 아래 이름 `text-sm font-bold`. 다음 그림이 살짝 잘려 보여 넘길 수 있음을 알린다 |
 | 바로가기 아이콘 | `app/QuickLinks.tsx`: 4칸 한 줄, `h-14 w-14 rounded-2xl bg-night-2` 안 주황 아이콘 + 아래 `text-xs font-bold` |
 | 화면 머리 | `components/PageHeader.tsx`: 검정 `h-14`, 왼쪽 뒤로, 제목 `text-lg font-extrabold`, 오른쪽 즐겨찾기 별 |
+| 장면 네모 칸 | `components/SceneThumb.tsx`: 4:3 장면을 네모에 꽉 차게 자른다. 달력 칸(44px, 아래 어두운 그라데이션 위 날짜), 기록 카드(76px)에 쓴다 |
 | 하단 탭바 | `components/BottomNav.tsx`: 홈·운동 기록·내 정보, `h-14`, 지금 탭은 주황 |
 | 시트·팝업 | 뒤에 `bg-black/50`, 아래에서 올라오는 `rounded-t-2xl bg-paper` 상자(높이 92dvh), 위쪽 검정 머리에 제목과 닫기(✕). Esc·바깥 터치로 닫힘 (`PageModal`, `FavoritesPopup`, `LogSheet`) |
 | 기구 타일 | `components/EquipmentTile.tsx`: 2열, 4:3 그림 + 이름 + 종류·주동근 태그, 오른쪽 위 별 |
