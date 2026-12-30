@@ -844,6 +844,21 @@ const sceneGuides: Record<string, SceneGuide> = {
     feel: { muscles: "엉덩이", rest: "에 힘이 들어와요." },
     say: "턱을 살짝 당기고 무릎 쪽을 봐요. 허리가 덜 젖혀져요.",
   },
+  "calf-raise": {
+    src: "/videos/scenes/calf-raise.mp4",
+    alt: "검은 민소매를 입은 애니 캐릭터가 카프 레이즈 머신 발판에 서서 뒤꿈치를 내렸다가 높이 들어 올리는 영상. 힘을 줄 때 종아리가 주황색으로 빛난다",
+    poster: "/images/scenes/calf-raise.jpg",
+    thumb: "/images/scenes/calf-raise-thumb.jpg",
+    sceneSeconds: 3.5,
+    captions: [
+      "어깨 패드 아래에 서서\n발 앞부분만 올려요",
+      "뒤꿈치를 천천히 내려\n종아리를 늘려요",
+      "발끝으로 서듯 뒤꿈치를\n최대한 들어 올려요",
+      "잠깐 멈췄다가\n천천히 내려요",
+    ],
+    feel: { muscles: "종아리", rest: "에 힘이 들어와요." },
+    say: "엄지발가락 쪽으로 밀어 올린다고 생각해 봐요. 무릎은 굽히지 않고요.",
+  },
 };
 
 export function getSceneGuide(slug: string): SceneGuide | undefined {
