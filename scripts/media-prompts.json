@@ -1,6 +1,7 @@
 {
   "common": {
     "start": "Use the first attached image as the character reference: the same man, with the same face, short spiky black hair, black tank top, black shorts, black training shoes and athletic build. Use the second attached image as the style and background reference: the same dark concrete gym, the same hanging lamp, the same thin teal rim light and the same clean anime line art. Use the third attached image only to understand the exercise: the camera side, the equipment layout and where the man is. Do not copy its flat style, its white background, its faceless bald figure or its orange colour. If its limbs differ from the description below, follow the description.",
+    "startAlone": "Use the first attached image as the character reference: the same man, with the same face, short spiky black hair, black tank top, black shorts, black training shoes and athletic build. Use the second attached image only as the style and background reference: the same dark concrete gym, the same hanging lamp, the same thin teal rim light and the same clean anime line art. Do not copy the pose of either image. Follow the description below for his pose, the camera side and the equipment.",
     "photo": "The fourth attached image is a photo of the real equipment. Match its construction and proportions, drawn in the same dark anime style and turned to the camera side of the third image.",
     "startFrame": "Wide 16:9 image, level camera. There is exactly one man. His whole body, from hair to shoes, and all the equipment are visible and not cropped. Everything important fits inside the middle 55 percent of the image width, with empty room on both sides, and there is clear floor below his feet. The lamp does not cover him. His anatomy is correct: two arms, two legs, five fingers on each hand, hands really gripping what they hold. The equipment is mechanically sensible: no floating parts, no bars or cables passing through his body. His expression is calm. No glowing or orange muscles, no text, no logos, no arrows, no other people.",
     "end": "Edit this image. Keep the background, the lamp, the light, the camera position and the framing exactly the same. Keep the man's face, hair, clothes, body size and line art exactly the same. Keep every part of the equipment that does not move in exactly the same place. Change only his pose and the parts that move with him.",
@@ -378,6 +379,50 @@
       "pose": "cable-crunch-v2.jpg",
       "start": "He kneels on the floor in front of a cable tower, seen from the side and facing left toward the tower. The pulley is at the top of the tower. He holds the two ends of a rope handle beside his face with bent elbows. His upper body is upright. One straight thin cable runs from the rope up to the top pulley.",
       "end": "He has crunched down. His back is rounded, his head is tucked and his elbows are close to his thighs. His hands still hold the rope ends beside his head, and his hips stay above his knees at the same place. One straight thin cable still runs from the rope up to the top pulley and is longer."
+    },
+    "dumbbell-bench-press": {
+      "start": "He lies on his back on a flat, level padded bench, seen from a front-side angle, with his feet flat on the floor. His head, upper back and hips rest on the bench. There is no rack and no barbell. He holds one dumbbell in each hand beside his chest. His elbows are bent and slightly below the bench top, his upper arms are about 50 degrees away from his body and his forearms are vertical.",
+      "end": "He has pressed both dumbbells straight up above his chest. Both arms are almost fully straight and vertical, and the dumbbells are close to each other but do not touch. His head, back and hips stay on the bench and his feet do not move."
+    },
+    "straight-arm-pulldown": {
+      "start": "He stands seen from the side, facing left toward a single cable tower, about one step away from it. The pulley is at the top of the tower, higher than his head. His knees are slightly bent and his flat back leans forward about 25 degrees from the hips. Both arms reach forward and up toward the tower, almost straight with a tiny bend in the elbows, and both hands hold a short straight bar at the height of his face with his palms facing down. One straight thin cable runs from the middle of the bar up to the top pulley.",
+      "end": "He has pulled the bar down in a wide arc until it is just in front of his upper thighs. Both arms are still almost straight, with the same tiny bend in the elbows, and now point down beside his body. One straight thin cable still runs from the middle of the bar up to the top pulley. His upper body, legs and feet do not move."
+    },
+    "barbell-row": {
+      "start": "He stands in a bent-over barbell row, seen from a side angle and facing right. His feet are hip-width apart, his knees are slightly bent and his hips are pushed back. His back is completely flat and leans forward to about 40 degrees above the floor. His neck is in line with his back. Both arms hang straight down and his hands hold a barbell with one medium plate on each end, slightly wider than his shoulders. The bar hangs just in front of his knees and does not touch the floor.",
+      "end": "He has pulled the barbell up until the bar lightly touches his belly. His elbows are bent and point up and back, higher than his back. His flat back keeps exactly the same forward lean, and his head, hips, knees and feet do not move."
+    },
+    "glute-bridge": {
+      "start": "He lies on his back on a thin black exercise mat on the floor, seen exactly from the side, with his head on the left. His knees are bent and point up, and both feet are flat on the mat on the right, close to his hips. His arms lie on the mat beside his body with the palms down. His head, shoulders, whole back and bottom rest on the mat.",
+      "end": "He has pushed his hips up high. His shoulders, hips and knees form one straight slanted line that rises from his shoulders to his knees, with no fold at the hips. His bottom is far above the mat. Only his head, shoulders, arms and feet touch the mat. His shins are vertical and his feet stay flat on the same spots."
+    },
+    "lying-triceps-extension": {
+      "start": "He lies on his back on a flat, level padded bench, seen from the side, with his head on the left and his feet flat on the floor on the right. There is no rack. Both hands hold a short zigzag EZ curl bar with one small plate on each end, slightly narrower than his shoulders. Both arms are straight and vertical, so the bar is directly above his shoulders.",
+      "end": "He has tilted both upper arms back toward his head, about 25 degrees from vertical, and bent his elbows to about 90 degrees. His forearms slope down past the top of his head. The short bar with its small plates is now behind the crown of his head, at about the height of his forehead, with a clear gap, and does not touch his head or the bench. His body and feet do not move."
+    },
+    "dumbbell-calf-raise": {
+      "start": "He stands upright on a flat floor, seen from the side and facing right, with his feet hip-width apart. He holds one dumbbell in each hand at the sides of his thighs with straight arms. His knees are straight. The full soles of both shoes, heels and toes, are flat on the floor.",
+      "end": "He has risen high onto the balls of both feet. Both heels are clearly lifted far off the floor, about the length of a hand, and only the front part of each shoe touches the floor on the same spot. His whole body and both dumbbells are higher by the same amount. His knees and arms stay straight and his body stays vertical.",
+      "fix": {
+        "end": {
+          "after": 1,
+          "text": "His heels are almost on the floor. Make him stand on tiptoe as high as a ballet dancer in flat shoes: both feet are steep, about 55 degrees to the floor, the shoes bend at the toes, only the toes and the ball of each foot touch the floor, and there is a big empty gap under both heels, as tall as his fist. His legs, body, head, arms and both dumbbells all move straight up by the same amount, so the top of his head is clearly higher than before. His knees stay straight."
+        }
+      }
+    },
+    "crunch": {
+      "start": "He lies on his back on a thin black exercise mat on the floor, seen exactly from the side, with his head on the left. His knees are bent and point up, and both feet are flat on the mat on the right. His fingertips lightly touch the sides of his head beside his ears and his elbows point outward. His head, both shoulders and his whole back rest on the mat.",
+      "end": "He has curled his upper body up by rounding his spine. His head and both shoulder blades are clearly off the mat, about 30 degrees, while his lower back and hips stay pressed on the mat. This is a small crunch, not a full sit-up. His fingertips stay beside his ears without pulling his head, and there is a gap between his chin and his chest. His knees and feet do not move.",
+      "fix": {
+        "start": {
+          "after": 1,
+          "text": "His hands lie on his forehead and his elbows point at the ceiling. Move both hands to the sides of his head: the fingertips of the near hand lightly touch the side of his head just behind his near ear, and the elbow of that arm is low, pointing outward toward the viewer and slightly up. The far arm mirrors it behind his head. His forehead and face are completely free and visible. His head, shoulders, back, legs and the mat stay exactly the same."
+        }
+      }
+    },
+    "lying-leg-raise": {
+      "start": "He lies on his back on a thin black exercise mat on the floor, seen exactly from the side, with his head on the left. His arms lie on the mat beside his hips with the palms down. His head, shoulders and whole back rest flat on the mat. Both legs are together and straight, held just above the floor and pointing to the right, with the heels about the height of one shoe above the floor.",
+      "end": "He has raised both straight legs together until they point almost straight up at the ceiling, at about 85 degrees to the floor. His knees are straight and his feet are together above his hips. His head, shoulders, back, hips and arms stay on the mat in exactly the same place."
     }
   }
 }

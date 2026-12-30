@@ -67,9 +67,11 @@ function request(slug, kind) {
     if (start.name !== "passed") return null;
     return { refs: [imagePath(slug, "start", start.n)], text: `${common.end}\n\n${ex.end}\n\n${common.endFrame}${fix}` };
   }
-  const refs = [HERO, ROOM, `public/images/equipment/${ex.pose}`];
+  // 예전 동작 그림(pose)이 없는 새 운동은 글로만 자세를 알려 준다.
+  const refs = [HERO, ROOM];
+  if (ex.pose) refs.push(`public/images/equipment/${ex.pose}`);
   if (ex.photo) refs.push(`public${ex.photo}`);
-  return { refs, text: [common.start, ex.photo ? common.photo : "", ex.start, common.startFrame + fix].filter(Boolean).join("\n\n") };
+  return { refs, text: [ex.pose ? common.start : common.startAlone, ex.photo ? common.photo : "", ex.start, common.startFrame + fix].filter(Boolean).join("\n\n") };
 }
 
 let stop = false;

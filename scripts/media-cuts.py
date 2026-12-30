@@ -5,6 +5,8 @@
 #
 # 장면 구도와 빛나는 근육 위치는 scripts/media-cuts.json에 적는다. 좌표는 그림을 1344x756으로 줄였을 때 기준이다.
 #   muscle 근육 테두리들, D 움직이는 방향, bbox 사람과 기구 [x0, x1, y0, y1], f0·f1 1·2번째 장면에서 볼 곳,
+#   move 움직이는 범위 [x0, x1, y0, y1] (없으면 전체). 두 그림이 조금 다른 탓에 가만히 있어야 할 다리·발이 번질 때 쓴다
+#   f2 근육을 가까이 보는 3번째 장면에서 볼 곳(없으면 근육 근처). 기구가 잘릴 때 쓴다
 #   on "A"이면 시작 자세에서 빛난다(데드리프트)
 import json,os,subprocess,sys
 from math import cos,pi
@@ -64,12 +66,16 @@ def small(a):return a[:H//2*2:2,:W//2*2:2]
 class Cut:
     def __init__(z,s,cfg):
         z.A=load(passed(s,'start'));B=load(passed(s,'end'))
-        d=np.abs(z.A-B).max(2);d=box(d,3);m=sm((d-12)/14);m=np.maximum(box(m,14)*3,0).clip(0,1);m=box(m,10);z.stat=float((m>.5).mean())
+        d=np.abs(z.A-B).max(2);d=box(d,3);m=sm((d-12)/14);m=np.maximum(box(m,14)*3,0).clip(0,1);m=box(m,10)
+        if "move" in cfg:
+            a0,a1,b0,b1=cfg["move"];xx=np.arange(W)/2;yy=np.arange(H)/2
+            m=m*(sm((xx-a0)/30)*sm((a1-xx)/30)*(sm((yy-b0)/30)*sm((b1-yy)/30))[:,None]).astype(np.float32)
+        z.stat=float((m>.5).mean())
         z.M=m[...,None];z.B=z.A*(1-z.M)+B*z.M;z.Mb=box(m,60)[...,None].clip(0,.34)/.34
         z.D=cfg['D'];z.G=pm([p for p in cfg['muscle']],cfg.get('soft',14))
         x0,x1,y0,y1=cfg['bbox'];z.bb=cfg['bbox'];z.on=cfg.get('on','B');s=min(max((y1-y0)/.78,x1-x0+40,620),900);z.F=view((x0+x1)/2,y0,s,.05)
         z.c0=view(*cfg['f0'],max(.52*s,330));z.c1=view(*cfg['f1'],max(.56*s,350))
-        pts=np.concatenate([np.array(p,float) for p in cfg['muscle']]);q=(pts.min(0)+pts.max(0))/2;z.c2=view(q[0]*.8+(x0+x1)/2*.2,q[1],max(.6*s,380))
+        pts=np.concatenate([np.array(p,float) for p in cfg['muscle']]);q=(pts.min(0)+pts.max(0))/2;z.c2=view(*cfg.get("f2",(q[0]*.8+(x0+x1)/2*.2,q[1])),max(.6*s,380))
         z.Bg=glow(z.B,z.G,.95) if z.on=='B' else z.B;z.Ag=glow(z.A,z.G,.95) if z.on=='A' else z.A
         z.As,z.Bs,z.Bgs,z.Ms=[small(q) for q in(z.Ag,z.B,z.Bg,z.Mb)]
     def smear(z,I,p,L,n=16):
