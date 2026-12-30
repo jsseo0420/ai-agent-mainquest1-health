@@ -642,6 +642,7 @@ type WorkoutLog = {
 | `GEMINI_API_KEY` | **노출 금지** (서버 전용) | 결과지로 루틴 추천(S8)의 수치 추출·루틴 구성, 사진으로 기구 찾기, 운동 물어보기(S11)의 질문 임베딩·답변에 쓰는 Gemini API 키. 챗봇은 새 환경변수가 없다 |
 | `GEMINI_MODEL` | 서버 전용, 선택 | 쓸 Gemini 모델 이름. 기본값 `gemini-3.5-flash` |
 | `GEMINI_FALLBACK_MODEL` | 서버 전용, 선택 | 기본 모델이 바쁘거나 25초 안에 답이 없을 때 쓸 모델. 기본값 `gemini-3.5-flash-lite` (PoC에서 정확도를 검증하지 않은 모델) |
+| `CRON_SECRET` | **노출 금지** (서버 전용) | Supabase 멈춤 방지 자동 작업(10.7)을 Vercel만 부를 수 있게 하는 비밀 값 |
 
 - 로컬: `.env.local` (`.gitignore`에 포함되어 커밋되지 않음)
 - 배포: Vercel 대시보드의 Environment Variables에 등록
@@ -704,14 +705,15 @@ erDiagram
 | `favorites` | `(user_id, equipment_id)` 기본키로 중복 즐겨찾기 방지 |
 | `workout_logs` | 화면의 입력 검사(R5-2)를 DB 제약조건으로도 적용. `(user_id, date)` 인덱스로 날짜별 조회 |
 | `chat_feedback` | 운동 물어보기(R11-9)의 👍/👎. 로그인한 사람만 남기고 본인 것만 본다. 운영자는 SQL Editor에서 모아 본다 (`20261208120000_chat_feedback.sql`) |
+| `keepalive` | 멈춤 방지 자동 작업(10.7)이 읽는 고정된 한 줄. 개인정보 없음 (`20261230130000_keepalive.sql`) |
 
-- 모든 테이블은 `auth.users` 삭제 시 `on delete cascade`로 함께 삭제된다.
+- 사용자 데이터 테이블은 모두 `auth.users` 삭제 시 `on delete cascade`로 함께 삭제된다.
 - `equipment_id`는 외래키 대신 형식(`^[a-z0-9-]{1,64}$`)만 DB에서 검사하고, 실제 존재 여부는 앱에서 검사한다.
 - SQL: `supabase/migrations/20261103000000_init.sql`
 
 ### 10.4 RLS 정책
 
-조건은 모두 `(select auth.uid()) = user_id` (profiles는 `= id`)이며, 비로그인 사용자(`anon`)는 테이블 권한 자체를 회수한다.
+조건은 모두 `(select auth.uid()) = user_id` (profiles는 `= id`)이며, 비로그인 사용자(`anon`)는 테이블 권한 자체를 회수한다. 예외는 개인정보가 없는 `keepalive`뿐이며 `anon`에게 조회만 허용한다.
 
 | 테이블 | 조회 | 추가 | 수정 | 삭제 |
 |---|---|---|---|---|
@@ -719,6 +721,7 @@ erDiagram
 | favorites | 본인 | 본인 | ✕ | 본인 |
 | workout_logs | 본인 | 본인 | 본인 | 본인 |
 | chat_feedback | 본인 | 본인 | ✕ | ✕ (계정 삭제 시 cascade) |
+| keepalive | 비로그인(`anon`) | ✕ | ✕ | ✕ |
 
 ### 10.5 확인할 조건
 
@@ -733,9 +736,19 @@ erDiagram
 | B-8 | 키 300cm, 몸무게 0, 성별 'X', 31자 헬스장 이름, 대문자·공백이 섞인 기구 id를 profiles에 넣으면 DB가 거부한다 (`23514`) |
 | B-9 | 비로그인으로 `chat_feedback`을 읽거나 쓸 수 없고, 다른 `user_id`로 추가하면 거부되며, rating 0이나 201자 질문은 DB가 거부한다 (`23514`) |
 | B-7 | `delete_my_account()`는 로그인한 사용자만 호출할 수 있고(anon 실행 권한 없음), 호출한 본인 계정만 지운다 (`20261125090000_delete_my_account.sql`) |
+| B-10 | 비로그인으로 `keepalive`는 한 줄을 읽을 수만 있고 추가·수정·삭제는 거부된다 |
 
 ### 10.6 로그인 전 데이터 처리
 
 로그인 전에는 지금처럼 `localStorage`를 사용한다. 처음 로그인하면 `localStorage`의 즐겨찾기·기록을 서버로 옮기고 브라우저 데이터를 비운다. (4.3 참고)
 
 온보딩 답(`health-dogam:me`)은 계정의 같은 항목이 비어 있을 때만 옮기고(계정 값이 이김), 옮긴 뒤 브라우저 데이터를 비운다. 운동 목표·시간(`health-dogam:today-prefs`)은 계속 이 기기에만 둔다.
+
+### 10.7 멈춤 방지 자동 작업
+
+Supabase 무료 프로젝트는 7일 동안 DB 사용이 적으면 멈출 수 있다. 그래서 Vercel Schedules(베타, 무료 요금제에서 15분 간격까지 가능)가 6시간마다 `/api/keepalive`를 불러 `keepalive` 테이블의 한 줄을 실제로 읽는다.
+
+- 설정은 `vercel.json`, 코드는 `app/api/keepalive/route.ts`. 공개 키로 읽으며 데이터를 바꾸지 않는다.
+- `CRON_SECRET`이 맞지 않는 요청은 401로 거절한다.
+- 연결 오류, 시간 초과, 빈 결과는 모두 500으로 끝나 Vercel 실행 기록(Observability > Schedules)에 실패로 남는다. 자동 재시도는 없고 다음 6시간 뒤에 다시 실행한다.
+- 멈춤을 줄이는 방법이며, 완전히 보장되는 것은 Supabase 유료 요금제뿐이다.
