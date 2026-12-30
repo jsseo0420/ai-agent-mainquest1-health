@@ -40,7 +40,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/lunge.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 손을 허리에 두고 서 있다가 한 발을 크게 내디디며 앉고 다시 일어서는 만화 컷 영상. 앉았을 때 앞 허벅지와 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/lunge.jpg",
-    thumb: "/images/scenes/lunge-thumb.jpg",
+    thumb: "/images/scenes/lunge-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "발을 골반 너비로 벌리고\n손은 허리에 둬요",
@@ -84,7 +84,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/plank.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 팔꿈치와 발끝으로 몸을 받치고 머리부터 발뒤꿈치까지 일직선으로 버티는 영상. 마지막 장면에서 배가 주황색으로 빛난다",
     poster: "/images/scenes/plank.jpg",
-    thumb: "/images/scenes/plank-thumb.jpg",
+    thumb: "/images/scenes/plank-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "팔꿈치를 어깨 바로 아래에 두고\n아래팔로 받쳐요",
@@ -111,9 +111,9 @@ const sceneGuides: Record<string, SceneGuide> = {
   },
   "decline-dumbbell-press": {
     src: "/videos/scenes/decline-dumbbell-press.mp4",
-    alt: "검은 민소매를 입은 애니 캐릭터가 머리 쪽이 낮은 벤치에 누워 양손 덤벨을 아랫가슴 옆으로 내렸다가 밀어 올리는 만화 컷 영상. 힘을 줄 때 아랫가슴이 주황색으로 빛난다",
+    alt: "검은 민소매를 입은 애니 캐릭터가 머리 쪽이 낮은 벤치에 누워 양손 덤벨을 아랫가슴 옆으로 내렸다가 밀어 올리는 만화 컷 영상. 팔을 펴고 있을 때 아랫가슴이 주황색으로 빛난다",
     poster: "/images/scenes/decline-dumbbell-press.jpg",
-    thumb: "/images/scenes/decline-dumbbell-press-thumb.jpg",
+    thumb: "/images/scenes/decline-dumbbell-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "발목을 패드 아래에 걸고\n천천히 등을 대고 누워요",
@@ -128,7 +128,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/chest-dips.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 평행봉을 잡고 상체를 기울인 채 내려갔다가 밀고 올라오는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/chest-dips.jpg",
-    thumb: "/images/scenes/chest-dips-thumb.jpg",
+    thumb: "/images/scenes/chest-dips-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "평행봉을 잡고 팔을 펴서\n몸을 들어 올려요",
@@ -158,7 +158,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/lat-pulldown.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 랫풀다운 머신에 앉아 머리 위의 바를 윗가슴까지 당겼다가 올리는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/lat-pulldown.jpg",
-    thumb: "/images/scenes/lat-pulldown-thumb.jpg",
+    thumb: "/images/scenes/lat-pulldown-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "허벅지 패드를 맞추고 앉아\n바를 넓게 잡아요",
@@ -173,7 +173,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-row.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 한 손과 무릎을 대고 덤벨을 허리 옆으로 당겼다가 내리는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-row.jpg",
-    thumb: "/images/scenes/dumbbell-row-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-row-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "벤치에 한쪽 무릎과\n같은 쪽 손을 올려요",
@@ -188,7 +188,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/t-bar-row.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 가슴 패드에 기대 티바 손잡이를 배 쪽으로 당겼다가 팔을 펴는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/t-bar-row.jpg",
-    thumb: "/images/scenes/t-bar-row-thumb.jpg",
+    thumb: "/images/scenes/t-bar-row-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "발판에 올라서서\n가슴을 패드에 기대요",
@@ -203,7 +203,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/seated-row-machine.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 시티드 로우 머신에 가슴을 대고 앉아 손잡이를 몸 쪽으로 당겼다가 팔을 펴는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/seated-row-machine.jpg",
-    thumb: "/images/scenes/seated-row-machine-thumb.jpg",
+    thumb: "/images/scenes/seated-row-machine-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "손잡이가 가슴 높이에 오게\n시트를 맞춰요",
@@ -218,7 +218,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/back-extension.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 45도 벤치에 골반을 대고 숙인 상체를 일직선까지 들어 올렸다가 다시 숙이는 만화 컷 영상. 힘을 줄 때 허리가 주황색으로 빛난다",
     poster: "/images/scenes/back-extension.jpg",
-    thumb: "/images/scenes/back-extension-thumb.jpg",
+    thumb: "/images/scenes/back-extension-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "패드를 골반 바로 아래에 맞추고\n발목을 고정해요",
@@ -263,7 +263,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-front-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 서서 팔을 앞으로 어깨 높이까지 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-front-raise.jpg",
-    thumb: "/images/scenes/dumbbell-front-raise-thumb-v2.jpg",
+    thumb: "/images/scenes/dumbbell-front-raise-thumb-v3.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨을 허벅지 앞에 두고\n손등이 앞을 보게 해요",
@@ -276,9 +276,9 @@ const sceneGuides: Record<string, SceneGuide> = {
   },
   "face-pull": {
     src: "/videos/scenes/face-pull.mp4",
-    alt: "검은 민소매를 입은 애니 캐릭터가 케이블 로프를 얼굴 쪽으로 당겨 귀 옆으로 벌렸다가 팔을 펴는 만화 컷 영상. 힘을 줄 때 어깨 뒤쪽이 주황색으로 빛난다",
+    alt: "검은 민소매를 입은 애니 캐릭터가 케이블 로프를 얼굴 쪽으로 당겨 귀 옆으로 벌렸다가 팔을 펴는 만화 컷 영상. 팔을 앞으로 폈을 때 어깨 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/face-pull.jpg",
-    thumb: "/images/scenes/face-pull-thumb-v2.jpg",
+    thumb: "/images/scenes/face-pull-thumb-v3.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 얼굴 높이에 맞추고\n로프를 달아요",
@@ -338,7 +338,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/smith-machine-squat.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 스미스 머신의 바를 등에 얹고 앉았다가 일어서는 만화 컷 영상. 힘을 줄 때 허벅지 앞쪽과 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/smith-machine-squat.jpg",
-    thumb: "/images/scenes/smith-machine-squat-thumb.jpg",
+    thumb: "/images/scenes/smith-machine-squat-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "바를 어깨 높이로 맞추고\n등 위쪽에 올려요",
@@ -353,7 +353,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/leg-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 레그 프레스 머신에 앉아 발판을 몸 쪽으로 내렸다가 밀어 올리는 만화 컷 영상. 힘을 줄 때 허벅지 앞쪽과 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/leg-press.jpg",
-    thumb: "/images/scenes/leg-press-thumb.jpg",
+    thumb: "/images/scenes/leg-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "등과 엉덩이를 붙이고 앉아\n발을 어깨너비로 올려요",
@@ -368,7 +368,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/leg-extension.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 레그 익스텐션 머신에 앉아 다리를 앞으로 폈다가 내리는 만화 컷 영상. 힘을 줄 때 허벅지 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/leg-extension.jpg",
-    thumb: "/images/scenes/leg-extension-thumb.jpg",
+    thumb: "/images/scenes/leg-extension-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "무릎이 머신 회전축과\n나란하게 등받이를 맞춰요",
@@ -413,7 +413,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-squat.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 가슴 앞에 덤벨 하나를 들고 앉았다가 일어서는 만화 컷 영상. 힘을 줄 때 허벅지 앞쪽과 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-squat.jpg",
-    thumb: "/images/scenes/dumbbell-squat-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-squat-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨 하나를 세워 잡고\n가슴 앞에 붙여요",
@@ -428,7 +428,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-romanian-deadlift.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 엉덩이를 뒤로 빼며 상체를 숙였다가 일어서는 만화 컷 영상. 힘을 줄 때 허벅지 뒤쪽과 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-romanian-deadlift.jpg",
-    thumb: "/images/scenes/dumbbell-romanian-deadlift-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-romanian-deadlift-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "양손에 덤벨을 들고\n발을 골반 너비로 벌려요",
@@ -443,7 +443,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/barbell-deadlift.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 바닥의 바벨을 잡고 똑바로 일어섰다가 다시 내려놓는 만화 컷 영상. 시작 자세에서 엉덩이와 허벅지 뒤쪽, 허리가 주황색으로 빛난다",
     poster: "/images/scenes/barbell-deadlift.jpg",
-    thumb: "/images/scenes/barbell-deadlift-thumb.jpg",
+    thumb: "/images/scenes/barbell-deadlift-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "바가 발 중앙 위에 오게 서고\n발은 골반 너비로 벌려요",
@@ -458,7 +458,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/standing-hip-abduction.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 머신에 서서 한쪽 다리를 옆으로 들었다가 내리는 만화 컷 영상. 힘을 줄 때 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/standing-hip-abduction.jpg",
-    thumb: "/images/scenes/standing-hip-abduction-thumb.jpg",
+    thumb: "/images/scenes/standing-hip-abduction-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "회전축이 골반 옆에 오게 서고\n무릎 위 바깥쪽에 패드를 대요",
@@ -466,14 +466,14 @@ const sceneGuides: Record<string, SceneGuide> = {
       "다리를 곧게 편 채\n옆으로 들어 올려요",
       "천천히 내린 뒤\n반대쪽도 해요",
     ],
-    feel: { muscles: "엉덩이", rest: "에 힘이 들어와요." },
+    feel: { muscles: "엉덩이 옆쪽", rest: "에 힘이 들어와요." },
     say: "높이 드는 것보다 엉덩이 옆쪽이 조여지는 만큼만 들어 봐요.",
   },
   "hammer-curl": {
     src: "/videos/scenes/hammer-curl.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 세워 들고 어깨 쪽으로 들어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 팔 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/hammer-curl.jpg",
-    thumb: "/images/scenes/hammer-curl-thumb.jpg",
+    thumb: "/images/scenes/hammer-curl-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨을 세워 잡고\n손바닥이 몸 쪽을 보게 해요",
@@ -488,7 +488,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/cable-curl.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 낮은 케이블 바를 잡고 서서 가슴 쪽으로 당겨 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 팔 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/cable-curl.jpg",
-    thumb: "/images/scenes/cable-curl-thumb.jpg",
+    thumb: "/images/scenes/cable-curl-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 가장 낮게 맞추고\n짧은 바를 달아요",
@@ -503,7 +503,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/cable-pushdown.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 높은 케이블 바를 잡고 서서 허벅지 앞까지 눌렀다가 돌아오는 만화 컷 영상. 힘을 줄 때 팔 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/cable-pushdown.jpg",
-    thumb: "/images/scenes/cable-pushdown-thumb.jpg",
+    thumb: "/images/scenes/cable-pushdown-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 가장 높게 맞추고\n짧은 바를 달아요",
@@ -518,7 +518,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-overhead-extension.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 앉아 양손으로 든 덤벨을 머리 뒤로 내렸다가 들어 올리는 만화 컷 영상. 힘을 줄 때 팔 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-overhead-extension.jpg",
-    thumb: "/images/scenes/dumbbell-overhead-extension-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-overhead-extension-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨 하나를 양손으로 감싸 쥐고\n머리 위로 들어요",
@@ -533,7 +533,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/captains-chair-leg-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 팔뚝으로 몸을 받치고 무릎을 가슴 쪽으로 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 배가 주황색으로 빛난다",
     poster: "/images/scenes/captains-chair-leg-raise.jpg",
-    thumb: "/images/scenes/captains-chair-leg-raise-thumb.jpg",
+    thumb: "/images/scenes/captains-chair-leg-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "등을 등받이에 붙이고\n팔뚝을 패드에 올려요",
@@ -548,7 +548,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/cable-crunch.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 케이블 앞에 무릎을 꿇고 로프를 얼굴 옆에 든 채 상체를 말았다가 돌아오는 만화 컷 영상. 힘을 줄 때 배가 주황색으로 빛난다",
     poster: "/images/scenes/cable-crunch.jpg",
-    thumb: "/images/scenes/cable-crunch-thumb.jpg",
+    thumb: "/images/scenes/cable-crunch-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 가장 높게 맞추고\n로프를 달아요",
@@ -563,7 +563,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/chest-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 체스트 프레스 머신에 앉아 가슴 높이의 손잡이를 앞으로 밀었다가 되돌아오는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/chest-press.jpg",
-    thumb: "/images/scenes/chest-press-thumb.jpg",
+    thumb: "/images/scenes/chest-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "손잡이가 가슴 중간에 오게\n시트 높이를 맞춰요",
@@ -576,9 +576,9 @@ const sceneGuides: Record<string, SceneGuide> = {
   },
   "flat-bench-press": {
     src: "/videos/scenes/flat-bench-press.mp4",
-    alt: "검은 민소매를 입은 애니 캐릭터가 평평한 벤치에 누워 바벨을 가슴까지 내렸다가 밀어 올리는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
+    alt: "검은 민소매를 입은 애니 캐릭터가 평평한 벤치에 누워 바벨을 가슴까지 내렸다가 밀어 올리는 만화 컷 영상. 팔을 펴고 있을 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/flat-bench-press.jpg",
-    thumb: "/images/scenes/flat-bench-press-thumb.jpg",
+    thumb: "/images/scenes/flat-bench-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "바를 어깨보다 조금 넓게 잡고\n날개뼈를 모아 가슴을 펴요",
@@ -591,9 +591,9 @@ const sceneGuides: Record<string, SceneGuide> = {
   },
   "incline-bench-press": {
     src: "/videos/scenes/incline-bench-press.mp4",
-    alt: "검은 민소매를 입은 애니 캐릭터가 비스듬한 벤치에 누워 바벨을 윗가슴까지 내렸다가 밀어 올리는 만화 컷 영상. 힘을 줄 때 윗가슴이 주황색으로 빛난다",
+    alt: "검은 민소매를 입은 애니 캐릭터가 비스듬한 벤치에 누워 바벨을 윗가슴까지 내렸다가 밀어 올리는 만화 컷 영상. 팔을 펴고 있을 때 윗가슴이 주황색으로 빛난다",
     poster: "/images/scenes/incline-bench-press.jpg",
-    thumb: "/images/scenes/incline-bench-press-thumb.jpg",
+    thumb: "/images/scenes/incline-bench-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "벤치를 30~45도로 맞추고\n누워요",
@@ -608,7 +608,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/incline-dumbbell-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 비스듬한 벤치에 기대 양손 덤벨을 윗가슴 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 윗가슴이 주황색으로 빛난다",
     poster: "/images/scenes/incline-dumbbell-press.jpg",
-    thumb: "/images/scenes/incline-dumbbell-press-thumb.jpg",
+    thumb: "/images/scenes/incline-dumbbell-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "벤치를 30~45도로 맞추고\n등을 기대요",
@@ -623,7 +623,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/cable-crossover.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양쪽 케이블 손잡이를 잡고 벌린 팔을 가슴 앞에서 모았다가 돌아가는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/cable-crossover.jpg",
-    thumb: "/images/scenes/cable-crossover-thumb.jpg",
+    thumb: "/images/scenes/cable-crossover-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "양쪽 도르래를 어깨 높이에 맞추고\n손잡이를 잡아요",
@@ -638,7 +638,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/assisted-dip.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 보조 머신 패드에 무릎을 대고 딥스 손잡이를 잡은 채 내려갔다가 올라오는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/assisted-dip.jpg",
-    thumb: "/images/scenes/assisted-dip-thumb.jpg",
+    thumb: "/images/scenes/assisted-dip-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "보조 무게를 정해요\n클수록 쉬워져요",
@@ -653,7 +653,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/seated-cable-row.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 긴 의자에 앉아 케이블 손잡이를 배꼽 쪽으로 당겼다가 팔을 뻗는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/seated-cable-row.jpg",
-    thumb: "/images/scenes/seated-cable-row-thumb.jpg",
+    thumb: "/images/scenes/seated-cable-row-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "발판에 발을 올리고\n무릎을 살짝 굽혀요",
@@ -668,7 +668,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/assisted-pullup.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 보조 머신 패드에 무릎을 대고 위쪽 손잡이를 잡은 채 몸을 끌어올렸다가 내려가는 만화 컷 영상. 힘을 줄 때 등 양옆이 주황색으로 빛난다",
     poster: "/images/scenes/assisted-pullup.jpg",
-    thumb: "/images/scenes/assisted-pullup-thumb.jpg",
+    thumb: "/images/scenes/assisted-pullup-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "보조 무게를 정해요\n클수록 쉬워져요",
@@ -683,7 +683,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-shrug.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 서서 어깨를 귀 쪽으로 으쓱 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 목과 어깨 사이가 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-shrug.jpg",
-    thumb: "/images/scenes/dumbbell-shrug-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-shrug-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "양손에 덤벨을 들고\n팔을 몸 옆에 늘어뜨려요",
@@ -743,7 +743,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-rear-delt-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 상체를 숙이고 양손 덤벨을 옆으로 벌려 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-rear-delt-raise.jpg",
-    thumb: "/images/scenes/dumbbell-rear-delt-raise-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-rear-delt-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "무릎을 살짝 굽히고\n등을 곧게 편 채 숙여요",
@@ -756,9 +756,9 @@ const sceneGuides: Record<string, SceneGuide> = {
   },
   "hip-abduction-adduction": {
     src: "/videos/scenes/hip-abduction-adduction.mp4",
-    alt: "검은 민소매를 입은 애니 캐릭터가 힙 어브덕션 머신에 앉아 모은 무릎을 바깥으로 벌렸다가 돌아오는 만화 컷 영상. 힘을 줄 때 엉덩이 바깥쪽이 주황색으로 빛난다",
+    alt: "검은 민소매를 입은 애니 캐릭터가 힙 어브덕션 머신에 앉아 모은 무릎을 바깥으로 벌렸다가 돌아오는 만화 컷 영상. 다리를 벌렸을 때 안쪽 허벅지가 주황색으로 빛난다",
     poster: "/images/scenes/hip-abduction-adduction.jpg",
-    thumb: "/images/scenes/hip-abduction-adduction-thumb.jpg",
+    thumb: "/images/scenes/hip-abduction-adduction-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "패드를 다리 바깥에 두고\n앉아요",
@@ -767,13 +767,13 @@ const sceneGuides: Record<string, SceneGuide> = {
       "천천히\n처음 자리로 돌아와요",
     ],
     feel: { muscles: "엉덩이 바깥쪽", rest: "에 힘이 들어와요." },
-    say: "패드를 안쪽에 두고 다리를 모으면 안쪽 허벅지 운동이 돼요.",
+    say: "벌릴 땐 엉덩이 바깥쪽이 일해요. 주황색 안쪽 허벅지는 패드를 안쪽에 두고 모을 때 써요.",
   },
   "preacher-curl": {
     src: "/videos/scenes/preacher-curl.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 프리처 컬 머신에 앉아 손잡이를 얼굴 쪽으로 당겨 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 팔 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/preacher-curl.jpg",
-    thumb: "/images/scenes/preacher-curl-thumb.jpg",
+    thumb: "/images/scenes/preacher-curl-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "겨드랑이가 패드 위 끝에 닿게\n시트를 맞춰요",
@@ -803,7 +803,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/ab-crunch.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 복근 머신에 앉아 상체를 앞으로 말았다가 돌아오는 만화 컷 영상. 힘을 줄 때 배가 주황색으로 빛난다",
     poster: "/images/scenes/ab-crunch.jpg",
-    thumb: "/images/scenes/ab-crunch-thumb.jpg",
+    thumb: "/images/scenes/ab-crunch-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "시트를 맞추고 앉아\n발을 패드 아래에 걸어요",
@@ -818,7 +818,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/behind-neck-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 앉아 머리 뒤의 바벨을 머리 위로 밀어 올렸다가 귀 높이까지 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/behind-neck-press.jpg",
-    thumb: "/images/scenes/behind-neck-press-thumb-v2.jpg",
+    thumb: "/images/scenes/behind-neck-press-thumb-v3.jpg",
     sceneSeconds: 3.5,
     captions: [
       "벤치에 앉아 바를 넓게 잡고\n머리 뒤에 둬요",
@@ -833,7 +833,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/hip-thrust-machine.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 힙 쓰러스트 머신에 등을 기대고 골반을 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 엉덩이가 주황색으로 빛난다",
     poster: "/images/scenes/hip-thrust-machine.jpg",
-    thumb: "/images/scenes/hip-thrust-machine-thumb.jpg",
+    thumb: "/images/scenes/hip-thrust-machine-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "날개뼈 아래쪽을 패드에 기대고\n골반 위에 패드를 맞춰요",
@@ -863,7 +863,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-bench-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 평평한 벤치에 누워 양손 덤벨을 가슴 옆에서 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 가슴이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-bench-press.jpg",
-    thumb: "/images/scenes/dumbbell-bench-press-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-bench-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨을 허벅지에 세워 두고\n가슴 쪽으로 가져오며 누워요",
@@ -968,7 +968,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-calf-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 서서 뒤꿈치를 높이 들어 발끝으로 섰다가 천천히 내리는 만화 컷 영상. 힘을 줄 때 종아리가 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-calf-raise.jpg",
-    thumb: "/images/scenes/dumbbell-calf-raise-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-calf-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "발을 골반 너비로 벌리고\n바르게 서요",
