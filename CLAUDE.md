@@ -22,7 +22,7 @@
 - `components/Logo.tsx`: MAPSCLE 로고. 모든 화면이 어두운 바탕(`bg-paper`)이라 `tone="dark"`를 쓴다
 - `components/FavoritesPopup.tsx`: 헤더 오른쪽 위 별 버튼(`FavoritesButton`)과 즐겨찾기 팝업. 팝업은 레이아웃에서 한 번 그리고 `openFavorites()`로 연다. 예전 `/favorites` 주소는 홈으로 옮긴 뒤 팝업을 연다. "+ 기구 추가"는 팝업 위에 `FavoritePicker.tsx`(기구 고르기 창)를 겹쳐 연다
 - `app/`: 화면. 서버 컴포넌트가 기본이고, 상태·브라우저 API가 필요한 부분만 `"use client"` 파일로 분리한다 (예: `EquipmentBrowser.tsx`, `MuscleFinder.tsx`)
-- `components/`: 공통 컴포넌트. 인체 그림은 `BodyMap.tsx`
+- `components/`: 공통 컴포넌트. 부위로 찾기의 주인공 앞·뒷모습은 `CharacterMap.tsx`(그림은 `public/images/muscle-map/`, 원본은 `docs/character/muscle-map-*.webp`), 기구 상세의 작은 인체 그림은 `BodyMap.tsx`
 - `data/equipment.ts`, `data/muscles.ts`: 기구·부위 데이터. 기구는 DB가 아니라 이 파일에 있다
 - `lib/auth.ts`: 로그인 상태(`useAuth`)와 로그인·가입·로그아웃
 - `lib/storage/`: 즐겨찾기·운동 기록 저장소. 로그인 전은 `localStorage`, 로그인 후는 Supabase. 닉네임은 `profile.ts`. 비밀번호 재설정·회원 탈퇴(`delete_my_account` RPC)는 `lib/auth.ts`
