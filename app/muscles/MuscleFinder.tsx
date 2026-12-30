@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import BodyMap from "@/components/BodyMap";
+import { useEffect, useRef, useState } from "react";
+import CharacterMap from "@/components/CharacterMap";
 import EquipmentTile from "@/components/EquipmentTile";
 import { equipmentForMuscle } from "@/data/equipment";
 import { getMuscle, muscles, type BodyView, type MuscleId } from "@/data/muscles";
@@ -9,6 +9,9 @@ import { getMuscle, muscles, type BodyView, type MuscleId } from "@/data/muscles
 export default function MuscleFinder() {
   const [view, setView] = useState<BodyView>("front");
   const [selected, setSelected] = useState<MuscleId | null>(null);
+
+  const scrollTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
 
   const visibleMuscles = muscles.filter((m) => m.view === view);
   const results = selected ? equipmentForMuscle(selected) : [];
@@ -21,15 +24,17 @@ export default function MuscleFinder() {
   function select(muscle: MuscleId) {
     setSelected(muscle);
     // 모바일에서는 그림 아래 목록이 화면 밖에 있으므로 목록으로 내려준다.
-    requestAnimationFrame(() => {
+    // 근육이 주황색으로 켜지는 모습을 잠깐 보여 준 뒤에 내린다.
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
       document.getElementById("muscle-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    }, 700);
   }
 
   return (
     <>
       <div className="-mx-4 bg-night px-4 pb-2 pt-2 text-white">
-        <div role="group" aria-label="인체 방향" className="grid grid-cols-2 rounded-2xl bg-night-2 p-1">
+        <div role="group" aria-label="보는 방향" className="grid grid-cols-2 rounded-2xl bg-night-2 p-1">
           {(["front", "back"] as const).map((v) => (
             <button
               key={v}
@@ -47,13 +52,7 @@ export default function MuscleFinder() {
 
         <p className="mt-3 text-center text-sm text-night-sub">운동하고 싶은 부위를 눌러 보세요</p>
         <div className="mt-2 flex justify-center">
-          <BodyMap
-            view={view}
-            tone="dark"
-            primary={selected ? [selected] : []}
-            onSelect={select}
-            className="h-[340px] w-auto max-w-full"
-          />
+          <CharacterMap view={view} selected={selected} onSelect={select} className="h-[420px] w-auto max-w-full" />
         </div>
       </div>
 
