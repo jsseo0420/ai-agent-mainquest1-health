@@ -127,7 +127,7 @@ MAPSCLE 화면을 만들거나 고칠 때 따르는 디자인 기준이다. 지�
 | 칩 | `h-11 rounded-full px-4 text-sm font-bold`. 꺼짐: `border` / 켜짐: `bg-accent text-on-accent` + 체크 아이콘, `aria-pressed` |
 | 카드 | `rounded-2xl border border-line bg-paper`, 도드라져야 하면 `bg-night-2`, 안쪽 `p-4`~`p-5` |
 | 입력칸 | `h-12 w-full rounded-2xl border border-line px-3 text-base focus:border-accent`, 오류 `aria-invalid` → `border-red-400` |
-| 홈 포스터 | `app/SceneHero.tsx`: 인사말 아래 4:5 큰 그림, 아래쪽 어두운 그라데이션 위에 운동 이름(`text-3xl font-extrabold`)·주황 버튼 |
+| 홈 포스터 | `app/SceneHero.tsx`: 인사말 아래 4:5 큰 그림(하루에 하나씩 바뀜, 목록용 4:3 그림을 얼굴과 자극 부위가 보이게 자른다. 위치는 `data/hero-posters.ts`), 아래쪽 어두운 그라데이션 위에 운동 이름(`text-3xl font-extrabold`)·주황 버튼 |
 | 화면 머리 | `components/PageHeader.tsx`: 검정 `h-14`, 왼쪽 뒤로, 제목 `text-lg font-extrabold`, 오른쪽 즐겨찾기 별 |
 | 하단 탭바 | `components/BottomNav.tsx`: 홈·운동 기록·내 정보, `h-14`, 지금 탭은 주황 |
 | 시트·팝업 | 뒤에 `bg-black/50`, 아래에서 올라오는 `rounded-t-2xl bg-paper` 상자(높이 92dvh), 위쪽 검정 머리에 제목과 닫기(✕). Esc·바깥 터치로 닫힘 (`PageModal`, `FavoritesPopup`, `LogSheet`) |

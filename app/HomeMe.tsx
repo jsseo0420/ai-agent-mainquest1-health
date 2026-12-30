@@ -13,7 +13,7 @@ import { useMe } from "@/lib/storage/me";
 // 날짜는 브라우저 시간으로 정해야 하므로 서버가 그릴 때는 비워 두고 화면이 뜬 뒤 채운다.
 
 const noop = () => () => {};
-function useToday(): string | null {
+export function useToday(): string | null {
   return useSyncExternalStore(noop, today, () => null);
 }
 
