@@ -233,7 +233,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-shoulder-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 앉아 귀 옆의 덤벨을 머리 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-shoulder-press.jpg",
-    thumb: "/images/scenes/dumbbell-shoulder-press-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-shoulder-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "등받이를 세운 벤치에 앉아\n등을 붙여요",
@@ -248,7 +248,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-side-lateral-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 서서 팔을 옆으로 어깨 높이까지 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-side-lateral-raise.jpg",
-    thumb: "/images/scenes/dumbbell-side-lateral-raise-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-side-lateral-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨을 양손에 들고\n발을 골반 너비로 벌려요",
@@ -263,7 +263,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/dumbbell-front-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 양손에 덤벨을 들고 서서 팔을 앞으로 어깨 높이까지 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽이 주황색으로 빛난다",
     poster: "/images/scenes/dumbbell-front-raise.jpg",
-    thumb: "/images/scenes/dumbbell-front-raise-thumb.jpg",
+    thumb: "/images/scenes/dumbbell-front-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "덤벨을 허벅지 앞에 두고\n손등이 앞을 보게 해요",
@@ -278,7 +278,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/face-pull.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 케이블 로프를 얼굴 쪽으로 당겨 귀 옆으로 벌렸다가 팔을 펴는 만화 컷 영상. 힘을 줄 때 어깨 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/face-pull.jpg",
-    thumb: "/images/scenes/face-pull-thumb.jpg",
+    thumb: "/images/scenes/face-pull-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 얼굴 높이에 맞추고\n로프를 달아요",
@@ -293,7 +293,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/barbell-overhead-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 바벨을 쇄골 높이에 들고 서서 머리 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/barbell-overhead-press.jpg",
-    thumb: "/images/scenes/barbell-overhead-press-thumb.jpg",
+    thumb: "/images/scenes/barbell-overhead-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "바를 쇄골 높이에 맞추고\n어깨보다 조금 넓게 잡아요",
@@ -308,7 +308,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/arnold-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 앉아 턱 앞의 덤벨을 손목을 돌리며 머리 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/arnold-press.jpg",
-    thumb: "/images/scenes/arnold-press-thumb.jpg",
+    thumb: "/images/scenes/arnold-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "등받이를 세운 벤치에 앉아\n등을 붙여요",
@@ -323,7 +323,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/cable-lateral-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 케이블 기둥 옆에 서서 한 팔을 옆으로 어깨 높이까지 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/cable-lateral-raise.jpg",
-    thumb: "/images/scenes/cable-lateral-raise-thumb.jpg",
+    thumb: "/images/scenes/cable-lateral-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "도르래를 가장 낮게 맞추고\n손잡이를 달아요",
@@ -698,7 +698,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/shoulder-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 숄더 프레스 머신에 앉아 손잡이를 머리 위로 밀어 올렸다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/shoulder-press.jpg",
-    thumb: "/images/scenes/shoulder-press-thumb.jpg",
+    thumb: "/images/scenes/shoulder-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "손잡이가 어깨 높이에 오게\n시트를 맞춰요",
@@ -713,7 +713,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/lateral-raise.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 레터럴 레이즈 머신에 앉아 양팔을 옆으로 어깨 높이까지 들었다가 내리는 만화 컷 영상. 힘을 줄 때 어깨 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/lateral-raise.jpg",
-    thumb: "/images/scenes/lateral-raise-thumb.jpg",
+    thumb: "/images/scenes/lateral-raise-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "어깨가 머신 회전축과\n나란하게 시트를 맞춰요",
@@ -728,7 +728,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/reverse-pec-deck-fly.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 머신을 보고 앉아 앞으로 뻗은 양팔을 옆으로 벌렸다가 모으는 만화 컷 영상. 힘을 줄 때 어깨 뒤쪽이 주황색으로 빛난다",
     poster: "/images/scenes/reverse-pec-deck-fly.jpg",
-    thumb: "/images/scenes/reverse-pec-deck-fly-thumb.jpg",
+    thumb: "/images/scenes/reverse-pec-deck-fly-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "가슴을 패드에 대고\n머신을 보고 앉아요",
@@ -818,7 +818,7 @@ const sceneGuides: Record<string, SceneGuide> = {
     src: "/videos/scenes/behind-neck-press.mp4",
     alt: "검은 민소매를 입은 애니 캐릭터가 벤치에 앉아 머리 뒤의 바벨을 머리 위로 밀어 올렸다가 귀 높이까지 내리는 만화 컷 영상. 힘을 줄 때 어깨 앞쪽과 옆쪽이 주황색으로 빛난다",
     poster: "/images/scenes/behind-neck-press.jpg",
-    thumb: "/images/scenes/behind-neck-press-thumb.jpg",
+    thumb: "/images/scenes/behind-neck-press-thumb-v2.jpg",
     sceneSeconds: 3.5,
     captions: [
       "벤치에 앉아 바를 넓게 잡고\n머리 뒤에 둬요",
