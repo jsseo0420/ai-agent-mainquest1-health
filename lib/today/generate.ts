@@ -1,6 +1,6 @@
 // 오늘의 루틴: 고른 부위, 목표, 운동 시간, 내 운동 기록·즐겨찾기로 도감 운동을 골라 순서와 세트를 정한다.
 // LLM 없이 코드 규칙만 쓰므로 무료이고 바로 나온다. 같은 조건과 seed면 항상 같은 루틴이 나온다.
-import { equipmentList, type Equipment } from "@/data/equipment";
+import { equipmentList, isTimed, type Equipment } from "@/data/equipment";
 import { getMuscle, muscleGroups, type MuscleGroupId } from "@/data/muscles";
 
 export type Goal = "muscle" | "fatloss" | "maintain";
@@ -133,12 +133,14 @@ function reasonOf(c: Candidate, input: TodayInput): string {
 
 function toItem(c: Candidate, input: TodayInput): TodayItem {
   const plan = PLAN[input.goal];
+  const timed = isTimed(c.equipment);
   return {
     equipment: c.equipment,
     group: c.group,
     sets: plan.sets,
-    reps: plan.reps,
-    repsLow: plan.repsLow,
+    // 화면에 그대로 보이는 글자. 플랭크처럼 버티는 운동은 초로 권한다.
+    reps: timed ? "20~40초" : `${plan.reps}회`,
+    repsLow: timed ? 30 : plan.repsLow,
     reason: reasonOf(c, input),
     last: c.last,
     secondary: c.secondary,

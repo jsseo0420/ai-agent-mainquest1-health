@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { closeDetailIntoTile } from "@/lib/detail-morph";
 
 // 화면 왼쪽 위 뒤로 버튼. 앱 안에서 이동해 왔으면 브라우저 뒤로 가기처럼 바로 전 화면으로 돌아간다.
 // 예: 홈 → 기구로 찾기 팝업 → 기구 상세 → 뒤로 = 팝업이 다시 열린 홈.
@@ -22,14 +21,12 @@ export function NavTracker() {
   return null;
 }
 
-// morph: 기구 slug. 주면 돌아갈 때 화면이 그 기구 카드로 줄어들며 닫힌다.
 export default function BackLink({
   href,
-  morph,
   className,
   children,
   ...rest
-}: React.ComponentProps<typeof Link> & { href: string; morph?: string }) {
+}: React.ComponentProps<typeof Link> & { href: string }) {
   const router = useRouter();
   return (
     <Link
@@ -38,8 +35,7 @@ export default function BackLink({
       onClick={(e) => {
         if (!navigated) return;
         e.preventDefault();
-        if (morph) closeDetailIntoTile(morph, () => router.back());
-        else router.back();
+        router.back();
       }}
       {...rest}
     >

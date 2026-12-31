@@ -16,8 +16,6 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      // 기구 상세를 닫을 때 덮개(lib/detail-morph.ts)에 함께 복사된다
-      data-morph-keep
       className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
     >
       <ul className="mx-auto flex max-w-xl">

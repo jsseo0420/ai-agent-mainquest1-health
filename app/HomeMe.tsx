@@ -6,6 +6,7 @@ import EquipmentImage from "@/components/EquipmentImage";
 import { formatDate, toKey, today, WEEKDAYS } from "@/components/LogSheet";
 import { getEquipmentById } from "@/data/equipment";
 import { getMuscle, muscleGroups } from "@/data/muscles";
+import { setText } from "@/lib/log-format";
 import { useWorkoutLogs } from "@/lib/storage/logs";
 
 // 홈 대시보드에서 내 정보·기록에 따라 바뀌는 부분 (이번 주 운동, 지난 운동).
@@ -114,7 +115,7 @@ export function WeekCard() {
               <p className="truncate font-bold">{firstEquipment.nameKo}</p>
               <p className="text-sm">
                 <span className="font-extrabold text-accent">
-                  {first.weightKg}kg × {first.reps}회
+                  {setText(first, firstEquipment)}
                 </span>
                 {lastLogs.length > 1 && <span className="text-night-sub"> · 외 {lastLogs.length - 1}개 운동</span>}
               </p>
