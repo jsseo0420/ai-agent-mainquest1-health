@@ -5,8 +5,9 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import EquipmentImage from "@/components/EquipmentImage";
 import LogSheet, { today } from "@/components/LogSheet";
-import { equipmentTypeName } from "@/data/equipment";
+import { equipmentTypeName, isTimed } from "@/data/equipment";
 import { isMuscleGroupId, muscleGroups, type MuscleGroupId } from "@/data/muscles";
+import { setText } from "@/lib/log-format";
 import { useFavorites } from "@/lib/storage/favorites";
 import { gymEquipmentIds, useMe } from "@/lib/storage/me";
 import { useWorkoutLogs } from "@/lib/storage/logs";
@@ -171,7 +172,7 @@ export default function TodayRoutine() {
         )}
 
         <p className="mt-4 text-sm text-night-sub">
-          운동 {items.length}개 · 세트마다 {items[0]?.reps ?? "-"}회 · {routine.rest}
+          운동 {items.length}개 · 세트마다 {(items.find((i) => !isTimed(i.equipment)) ?? items[0])?.reps ?? "-"} · {routine.rest}
         </p>
       </div>
 
@@ -236,7 +237,7 @@ export default function TodayRoutine() {
                         {item.equipment.nameKo}
                       </p>
                       <p className="font-extrabold text-accent-strong">
-                        {item.sets}세트 × {item.reps}회
+                        {item.sets}세트 × {item.reps}
                       </p>
                       <p className="text-xs text-sub">
                         {groupName}
@@ -247,7 +248,7 @@ export default function TodayRoutine() {
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2 pl-14">
                   <p className="min-w-0 text-sm text-sub">
-                    {item.last ? `지난번 ${item.last.weightKg}kg × ${item.last.reps}회 · ` : ""}
+                    {item.last ? `지난번 ${setText(item.last, item.equipment)} · ` : ""}
                     {item.reason}
                   </p>
                   <button

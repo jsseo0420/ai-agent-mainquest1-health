@@ -40,6 +40,17 @@ export function equipmentTypeName(type: EquipmentType): string {
   return equipmentTypes.find((t) => t.id === type)!.name;
 }
 
+// 무게 없이도 하는 운동. 기록할 때 무게를 비워 둘 수 있다.
+// 캡틴스 체어는 기구(머신)로 분류하지만 무게판 없이 몸무게로 한다.
+export function isBodyweight(e: Equipment): boolean {
+  return e.type === "bodyweight" || e.id === "captains-chair-leg-raise";
+}
+
+// 횟수 대신 버틴 시간(초)으로 기록하는 운동
+export function isTimed(e: Equipment): boolean {
+  return e.id === "plank";
+}
+
 export type Equipment = {
   id: string;
   slug: string;

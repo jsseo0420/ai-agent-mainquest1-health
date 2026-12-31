@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { equipmentList, getEquipmentById } from "@/data/equipment";
+import { equipmentList, getEquipmentById, isBodyweight, isTimed } from "@/data/equipment";
+import { setText } from "@/lib/log-format";
 import { addWorkoutLog, type WorkoutLog } from "@/lib/storage/logs";
 
 export const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -29,6 +30,12 @@ export function byNewest(a: WorkoutLog, b: WorkoutLog) {
 }
 
 
+// 플랭크처럼 버티는 운동은 횟수 칸에 초를 적으므로 30초부터 시작한다.
+function defaultReps(equipmentId: string): number {
+  const e = getEquipmentById(equipmentId);
+  return e && isTimed(e) ? 30 : 10;
+}
+
 type Errors = Partial<Record<"equipment" | "weight" | "reps" | "sets", string>>;
 
 // 아래에서 올라오는 빠른 입력 창. 지난번 기록을 불러오고 −/+ 버튼으로 값을 바꾼다.
@@ -51,7 +58,7 @@ export default function LogSheet({
 }) {
   const [equipmentId, setEquipmentId] = useState(initialEquipmentId);
   const [weight, setWeight] = useState(initial?.weight ? String(initial.weight) : "");
-  const [reps, setReps] = useState(String(initial?.reps ?? 10));
+  const [reps, setReps] = useState(String(initial?.reps ?? defaultReps(initialEquipmentId)));
   const [sets, setSets] = useState(String(initial?.sets ?? 3));
   const [date, setDate] = useState(initialDate);
   const [memo, setMemo] = useState("");
@@ -65,6 +72,9 @@ export default function LogSheet({
     closeRef.current = onClose;
   });
 
+  const equipment = getEquipmentById(equipmentId);
+  const bodyweight = equipment ? isBodyweight(equipment) : false;
+  const timed = equipment ? isTimed(equipment) : false;
   const last = equipmentId ? logs.filter((l) => l.equipmentId === equipmentId).sort(byNewest)[0] : undefined;
 
   useEffect(() => {
@@ -86,10 +96,12 @@ export default function LogSheet({
     const s = Number(sets);
 
     const next: Errors = {};
-    if (!getEquipmentById(equipmentId)) next.equipment = "기구를 선택해 주세요.";
-    if (!weight || !Number.isFinite(w) || w <= 0) next.weight = "무게를 0보다 크게 입력해 주세요.";
+    if (!equipment) next.equipment = "기구를 선택해 주세요.";
+    // 맨몸 운동은 무게를 비우면 0(맨몸)으로 저장한다.
+    if (!Number.isFinite(w) || w < 0) next.weight = "무게는 0 이상 숫자로 입력해 주세요.";
+    else if (w === 0 && !bodyweight) next.weight = "무게를 0보다 크게 입력해 주세요.";
     else if (w >= 10000) next.weight = "무게가 너무 커요.";
-    if (!Number.isInteger(r) || r <= 0) next.reps = "횟수는 1 이상 정수로 입력해 주세요.";
+    if (!Number.isInteger(r) || r <= 0) next.reps = timed ? "시간은 1초 이상 정수로 입력해 주세요." : "횟수는 1 이상 정수로 입력해 주세요.";
     if (!Number.isInteger(s) || s <= 0) next.sets = "세트는 1 이상 정수로 입력해 주세요.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -137,7 +149,13 @@ export default function LogSheet({
             <select
               id="log-equipment"
               value={equipmentId}
-              onChange={(e) => setEquipmentId(e.target.value)}
+              onChange={(e) => {
+                const id = e.target.value;
+                // 횟수로 세는 운동과 초로 세는 운동을 오가면 앞의 값이 맞지 않으므로 기본값으로 바꾼다.
+                if (defaultReps(id) !== defaultReps(equipmentId)) setReps(String(defaultReps(id)));
+                setEquipmentId(id);
+                setErrors({});
+              }}
               aria-invalid={Boolean(errors.equipment)}
               className={`${inputClass} font-bold`}
             >
@@ -153,12 +171,12 @@ export default function LogSheet({
           {last && (
             <div className="flex items-center justify-between gap-2 rounded-2xl bg-accent-bg px-3 py-1 text-sm text-accent-strong">
               <span className="min-w-0">
-                지난번 {formatDate(last.date)}: {last.weightKg}kg × {last.reps}회 × {last.sets}세트
+                지난번 {formatDate(last.date)}: {setText(last, equipment)} × {last.sets}세트
               </span>
               <button
                 type="button"
                 onClick={() => {
-                  setWeight(String(last.weightKg));
+                  setWeight(last.weightKg > 0 ? String(last.weightKg) : "");
                   setReps(String(last.reps));
                   setSets(String(last.sets));
                 }}
@@ -169,9 +187,24 @@ export default function LogSheet({
             </div>
           )}
 
-          <Stepper label="무게 (kg)" id="log-weight" value={weight} onChange={setWeight} step={2.5} decimal error={errors.weight} />
+          <Stepper
+            label={bodyweight ? "더한 무게 (kg) · 맨몸이면 비워 두세요" : "무게 (kg)"}
+            id="log-weight"
+            value={weight}
+            onChange={setWeight}
+            step={2.5}
+            decimal
+            error={errors.weight}
+          />
           <div className="grid grid-cols-2 gap-2">
-            <Stepper label="횟수" id="log-reps" value={reps} onChange={setReps} step={1} error={errors.reps} />
+            <Stepper
+              label={timed ? "버틴 시간 (초)" : "횟수"}
+              id="log-reps"
+              value={reps}
+              onChange={setReps}
+              step={timed ? 5 : 1}
+              error={errors.reps}
+            />
             <Stepper label="세트" id="log-sets" value={sets} onChange={setSets} step={1} error={errors.sets} />
           </div>
 

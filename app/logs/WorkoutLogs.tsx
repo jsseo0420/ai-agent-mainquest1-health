@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import SceneThumb from "@/components/SceneThumb";
 import LogSheet, { byNewest, formatDate, today, toKey, WEEKDAYS } from "@/components/LogSheet";
 import { getEquipmentById, type Equipment } from "@/data/equipment";
+import { repUnit, setText } from "@/lib/log-format";
 import {
   deleteWorkoutLog,
   useWorkoutLogs,
@@ -231,16 +232,29 @@ function MonthCalendar({
   );
 }
 
-// 같은 기구를 이 날보다 전에 마지막으로 한 날의 가장 무거운 기록과 비교한다.
-function growth(log: WorkoutLog, logs: WorkoutLog[]): { text: string; up: boolean } {
+// 같은 기구를 이 날보다 전에 마지막으로 한 날의 가장 좋은 기록(무게, 같으면 횟수)과 비교한다.
+// 둘 다 맨몸이면 횟수(플랭크는 초)로 비교한다.
+function growth(log: WorkoutLog, logs: WorkoutLog[], equipment: Equipment | undefined): { text: string; up: boolean } {
   const past = logs.filter((l) => l.equipmentId === log.equipmentId && l.date < log.date);
   if (past.length === 0) return { text: "처음 기록했어요", up: false };
   const lastDate = past.reduce((max, l) => (l.date > max ? l.date : max), past[0].date);
-  const last = Math.max(...past.filter((l) => l.date === lastDate).map((l) => l.weightKg));
-  const diff = Number((log.weightKg - last).toFixed(2));
+  const last = past
+    .filter((l) => l.date === lastDate)
+    .reduce((best, l) => (l.weightKg > best.weightKg || (l.weightKg === best.weightKg && l.reps > best.reps) ? l : best));
+
+  if (log.weightKg === 0 && last.weightKg === 0) {
+    const unit = repUnit(equipment);
+    const verb = unit === "초" ? "버텼어요" : "했어요";
+    const diff = log.reps - last.reps;
+    if (diff > 0) return { text: `지난번보다 ${diff}${unit} 더 ${verb}`, up: true };
+    if (diff === 0) return { text: `지난번만큼 ${verb}`, up: false };
+    return { text: `지난번에는 ${last.reps}${unit} ${verb}`, up: false };
+  }
+
+  const diff = Number((log.weightKg - last.weightKg).toFixed(2));
   if (diff > 0) return { text: `지난번보다 ${diff}kg 더 들었어요`, up: true };
   if (diff === 0) return { text: "지난번과 같은 무게예요", up: false };
-  return { text: `지난번에는 ${last}kg 들었어요`, up: false };
+  return { text: `지난번에는 ${last.weightKg}kg 들었어요`, up: false };
 }
 
 function LogItem({ log, logs }: { log: WorkoutLog; logs: WorkoutLog[] }) {
@@ -248,7 +262,7 @@ function LogItem({ log, logs }: { log: WorkoutLog; logs: WorkoutLog[] }) {
   const [asking, setAsking] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { text, up } = growth(log, logs);
+  const { text, up } = growth(log, logs, equipment);
 
   const body = (
     <>
@@ -258,7 +272,7 @@ function LogItem({ log, logs }: { log: WorkoutLog; logs: WorkoutLog[] }) {
       <span className="min-w-0 flex-1">
         <span className={`block break-keep font-bold ${equipment ? "" : "text-sub"}`}>{equipment?.nameKo ?? "삭제된 기구"}</span>
         <span className="mt-0.5 block font-extrabold text-accent-strong">
-          {log.weightKg}kg × {log.reps}회 × {log.sets}세트
+          {setText(log, equipment)} × {log.sets}세트
         </span>
         <span className={`mt-0.5 block text-xs ${up ? "font-bold text-ink" : "text-sub"}`}>{text}</span>
       </span>
