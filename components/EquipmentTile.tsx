@@ -12,14 +12,14 @@ import { openDetailFromTile } from "@/lib/detail-morph";
 // 기구로 찾기의 2열 격자 카드. 사진을 크게 보여주고, 오른쪽 위에서 바로 즐겨찾기할 수 있다.
 // 즐겨찾기 버튼은 링크 안에 넣을 수 없어서(버튼 중첩 금지) 카드 위에 겹쳐 둔다.
 //
-// morph: 누르면 기구 상세 화면이 이 카드에서 커지며 열리고, 상세의 V를 누르면 이 카드로 줄어들며 닫힌다
+// morph: 누르면 기구 상세 화면이 이 카드에서 커지며 열린다
 // (lib/detail-morph.ts). 기구로 찾기·부위로 찾기 목록에서만 켠다.
 export default function EquipmentTile({ equipment, morph = false }: { equipment: Equipment; morph?: boolean }) {
   const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
   const href = `/equipment/${equipment.slug}`;
   return (
-    <div ref={cardRef} className="relative h-full" data-morph-tile={morph ? equipment.slug : undefined}>
+    <div ref={cardRef} className="relative h-full">
       <Link
         href={href}
         onClick={(e) => {

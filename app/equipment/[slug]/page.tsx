@@ -170,7 +170,7 @@ async function EquipmentDetail({
   );
 
   return (
-    // data-morph-detail: 기구로 찾기·부위로 찾기에서 누른 카드에서 커지며 열리고, V를 누르면 그 카드로 줄어든다
+    // data-morph-detail: 기구로 찾기·부위로 찾기에서 누른 카드에서 커지며 열린다
     // (lib/detail-morph.ts). 다른 곳(즐겨찾기·오늘의 루틴 등)에서 오면 짝이 없어서 바로 바뀐다.
     <main
       className="bg-paper pb-20"
@@ -181,7 +181,6 @@ async function EquipmentDetail({
         backHref="/equipment"
         backLabel="기구 목록으로"
         backIcon="down"
-        backMorph={equipment.slug}
         tone="dark"
       />
 

@@ -7,13 +7,11 @@ type Props = {
   backLabel?: string;
   // down: 아래 화살표(V). 카드에서 커져 열린 기구 상세처럼 "접어서 닫는" 화면에서 쓴다.
   backIcon?: "left" | "down";
-  // 기구 slug. 주면 뒤로 갈 때 화면이 그 기구 카드로 줄어들며 닫힌다(lib/detail-morph.ts).
-  backMorph?: string;
   // dark: 홈처럼 검정 배경. 기구로 찾기처럼 브랜드 느낌을 이어 가는 화면에서 쓴다.
   tone?: "light" | "dark";
 };
 
-export default function PageHeader({ title, backHref, backLabel = "뒤로", backIcon = "left", backMorph, tone = "light" }: Props) {
+export default function PageHeader({ title, backHref, backLabel = "뒤로", backIcon = "left", tone = "light" }: Props) {
   const dark = tone === "dark";
   return (
     <header
@@ -24,7 +22,6 @@ export default function PageHeader({ title, backHref, backLabel = "뒤로", back
       {backHref && (
         <BackLink
           href={backHref}
-          morph={backMorph}
           aria-label={backLabel}
           className={`flex h-11 w-11 items-center justify-center rounded-full ${
             dark ? "text-white hover:bg-night-2" : "text-ink hover:bg-surface"
